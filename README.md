@@ -91,7 +91,7 @@ Suggested phases:
 
 ## Current repository state
 
-The repository was confirmed empty before documentation preparation. This initial commit is intended to establish project documentation only. No code, database schema, infrastructure, deployment, provider integrations, production service or tests are claimed.
+The current checkout contains the TEKORA discovery, pricing, design, architecture and OpenCode workflow documents. The Phase 00 audit found no application source, build manifest, database migration, automated test suite, container definition, infrastructure code or CI workflow. No application capability, provider integration, production service or passing test suite is claimed. See the dated audit and Phase 01 report for the exact inspected branch, files and evidence.
 
 ## Getting started
 
@@ -172,7 +172,7 @@ The repository now includes an OpenCode-ready engineering workflow:
 - [OpenCode project configuration](opencode.json)
 - Project commands under `.opencode/commands/`: `/tekora-audit`, `/tekora-prepare`, `/tekora-implement`, `/tekora-verify`.
 
-**Current implementation status:** documentation and implementation preparation only. The inspected repository baseline contains no application source code, build manifests, migrations, automated test suite or CI workflow. Re-audit the current checkout before implementation. Proposed technology decisions remain subject to explicit approval. OpenCode must begin with Phase 00 audit and must not infer authorization for paid services, production DNS, live payments, external messaging or public deployment.
+**Current implementation status:** discovery and documentation only. Phase 00 repository audit and the approved Phase 01 Master Service Catalog & Gap Analysis are recorded; Phase 01 is DONE as a catalog/gap-analysis deliverable. Product-level discovery remains PARTIAL where evidence gaps are recorded. No application source, build manifests, migrations, automated test suite or CI workflow exists in the audited baseline. Proposed technology decisions remain subject to explicit approval. Phase 01 did not authorize application scaffolding, paid services, production DNS, live payments, external messaging or public deployment.
  
 ## Mandatory pricing and freemium strategy
 
@@ -212,6 +212,10 @@ Research evidence and limitations for Waves 02–04 are recorded in [SKU Pricing
 - [Pricing Research Completion & OpenCode Handoff](docs/reports/2026-11-26-PRICING-RESEARCH-OPENCODE-HANDOFF.md).
 
 **Important:** all pricing research remains provisional. Public competitor prices are not TEKORA wholesale costs or approved selling prices. See the Master SKU Catalogue for launch gates and explicit non-authorizations.
+
+## Phase 01 catalog and gap register
+
+See [Phase 01 Master Service Catalog & Gap Register](docs/PHASE_01_MASTER_SERVICE_CATALOG_GAP_REGISTER.md) for the consolidated candidate families and 18-field specification gap assessment across all 22 categories. The Phase 01 catalog/gap-analysis deliverable is **DONE**. Product-level discovery remains **PARTIAL** where unknowns are explicitly mapped to owners and later phases; this does not approve an MVP, validate providers, or authorize application implementation. The dated Phase 01 report records evidence and remaining work.
 
 ## OpenCode single entry point
 

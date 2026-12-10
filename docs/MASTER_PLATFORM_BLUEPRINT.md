@@ -1264,3 +1264,10 @@ The companion [SKU-Level Competitive Pricing Analysis, Wave 01](SKU_LEVEL_COMPET
 ## Pricing research and implementation source of truth
 
 The all-category pricing evidence and SKU definitions are maintained in `docs/MASTER_SKU_PRICING_CATALOGUE.md`, supported by Wave 01 (categories 01/02/09), Wave 02 (03–08), Wave 03 (10–22), and `docs/COMPETITOR_PRICING_BENCHMARK_MATRIX.md`. These documents are additive to this Blueprint and do not reduce the 22-category scope. Pricing remains provisional; no customer-facing price, margin, provider cost, control-number fee, supplier commitment or launch authorization is implied. OpenCode must read them before pricing-related implementation and preserve the approval, legal, supplier, security and operational gates.
+
+
+## Section 39 — Phase 01 master service catalog and gap analysis
+
+The owner authorized Phase 01 documentation and discovery on 10 December 2026 after reviewing the Phase 00 repository audit. The additive [Phase 01 Master Service Catalog & Gap Register](PHASE_01_MASTER_SERVICE_CATALOG_GAP_REGISTER.md) consolidates candidate families and SKU labels across CAT-01–CAT-22, maps the Section 26.0 specification contract, and records shared evidence gaps and dependencies.
+
+**Phase 01 status: DONE** for the approved catalog and gap-analysis deliverable. **Product-discovery status remains PARTIAL**: per-SKU specification detail, demand evidence, provider E2–E5 validation, legal/commercial verification, pricing approval, measurable acceptance and MVP selection remain open and are mapped in the register. No application implementation or provider launch is authorized by Phase 01. Do not advance to Phase 02 without separate explicit owner approval.
