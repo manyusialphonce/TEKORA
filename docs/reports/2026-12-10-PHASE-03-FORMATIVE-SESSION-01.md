@@ -1,7 +1,7 @@
 # Phase 03 — Formative Session 01 (Developer Context)
 
 **Date:** 2026-12-10
-**Status:** PARTIAL — one consented participant contributed; the session is unfinished and no phase exit is recommended.
+**Status:** PARTIAL — one consented participant contributed; the task walkthroughs are complete, but the session wrap-up is unanswered and the sample is not representative.
 **Mode:** Moderated asynchronously in this chat against static SVG concept sheets. No recording, external system, live credential, provider account or real payment was used.
 **Participant:** P-01, self-selected developer context. This anonymized code is used in this report; no identifying participant details are included.
 
@@ -49,12 +49,24 @@ The participant explained that a control number is a payment reference, not proo
 
 **Observation:** Strong comprehension of independent payment, control-number and fulfilment decisions in this task. The participant identified authorization evidence, matching, idempotency and audit needs without a follow-up. This is one self-reported task response, not proof of a functioning design or general user understanding.
 
+### Task 5 — Operations finance exception
+
+**Outcome:** COMPLETED independently.
+
+For an unmatched settlement, the participant would verify the settlement reference/transaction ID, provider settlement report, amount/currency/date, associated customer or merchant account, success/reversal/duplicate/delay status, reconciliation logs and API responses. They would not manually mark paid/matched, alter amounts or balances, delete/overwrite records, trigger refunds/transfers/provisioning, or remove audit history. Before correcting an exception, they require official provider confirmation, a bank/settlement statement, matching references and amounts, reconciliation evidence, authorized finance/operations approval and an audit record of the decision. Their summary was “Verify first, preserve financial integrity, obtain approval, and only then make an auditable correction.”
+
+**Observation:** Strong stated safeguards for this synthetic finance exception. This single response does not validate the screen or operational policy with finance users generally.
+
 ### Remaining tasks
 
-**MISSING:** operations finance-exception task, wrap-up, time/confidence measures, complete observation sheet, synthesis, design iteration and retest. Task 1 remained partial and Task 2 did not match the displayed customer-token concept. No other participant sessions have been run.
+**MISSING:** session wrap-up, time/confidence measures, complete observation sheet, synthesis, design iteration and retest. Task 1 remained partial and Task 2 did not match the displayed customer-token concept. No other participant sessions have been run.
 
 ## Implications and evidence status
 
 This session surfaces two high-value design risks: sandbox labeling can be read as an overall API/product limitation, and “API credential” can refer either to a customer credential or an underlying provider secret. A static screen cannot validate responsive behavior, keyboard access, screen-reader semantics, theme changes or actual revocation. The findings are qualitative signals from P-01 only; they do not approve personas, product scope, provider capability or design.
 
 **Phase 03 remains PARTIAL.** Continue with the remaining tasks and recruit 4–7 additional consenting participants per the study protocol. Product/design owner review and the documented responsive, accessibility, theme and typography verification remain open.
+
+## Publication status
+
+This participant report is stored in the local workspace. Automatic review rejected publishing participant-session observations and quotations to the public GitHub repository because anonymous-note consent did not authorize public release. The rejection is respected; no alternate upload route was attempted. Public branch documentation therefore remains at its earlier pre-session state until the owner authorizes an appropriate publication approach or the private research data is excluded from the public update.
