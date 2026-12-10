@@ -1271,3 +1271,12 @@ The all-category pricing evidence and SKU definitions are maintained in `docs/MA
 The owner authorized Phase 01 documentation and discovery on 10 December 2026 after reviewing the Phase 00 repository audit. The additive [Phase 01 Master Service Catalog & Gap Register](PHASE_01_MASTER_SERVICE_CATALOG_GAP_REGISTER.md) consolidates candidate families and SKU labels across CAT-01–CAT-22, maps the Section 26.0 specification contract, and records shared evidence gaps and dependencies.
 
 **Phase 01 status: DONE** for the approved catalog and gap-analysis deliverable. **Product-discovery status remains PARTIAL**: per-SKU specification detail, demand evidence, provider E2–E5 validation, legal/commercial verification, pricing approval, measurable acceptance and MVP selection remain open and are mapped in the register. No application implementation or provider launch is authorized by Phase 01. Do not advance to Phase 02 without separate explicit owner approval.
+
+
+## Section 40 — Phase 02 Requirements Engineering baseline
+
+The proposed category-level requirements baseline is maintained in [`docs/requirements/PHASE_02_REQUIREMENTS_BASELINE.md`](requirements/PHASE_02_REQUIREMENTS_BASELINE.md). It decomposes the shared PLT requirements, all 22 CAT parent categories, WF-01–WF-18 workflows and the additive free developer hostname scope into stable child IDs, actors, flows, failure/recovery expectations, tenant/security/commercial invariants and candidate acceptance evidence.
+
+The owner accepted the requirements baseline on 10 December 2026. Acceptance closes the Phase 02 baseline approval gate; it does not approve individual product requirements, MVP scope, candidate segments, SKU boundaries, providers, pricing, legal interpretations, technical stack, performance objectives, APIs or data schemas. Those remain PROPOSED or TBD pending their separate evidence and decisions.
+
+**Phase 02 status: DONE** for the accepted Requirements Engineering baseline. SKU-specific contracts, detailed transition tables, API/event schemas, UX states, measurable runtime targets and external evidence remain open for later authorized work. Phase 03 UX research/design is now active under the user's instruction to continue. Application implementation remains NOT STARTED and NOT AUTHORIZED.

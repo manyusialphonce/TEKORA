@@ -172,7 +172,7 @@ The repository now includes an OpenCode-ready engineering workflow:
 - [OpenCode project configuration](opencode.json)
 - Project commands under `.opencode/commands/`: `/tekora-audit`, `/tekora-prepare`, `/tekora-implement`, `/tekora-verify`.
 
-**Current implementation status:** discovery and documentation only. Phase 00 repository audit and the approved Phase 01 Master Service Catalog & Gap Analysis are recorded; Phase 01 is DONE as a catalog/gap-analysis deliverable. Product-level discovery remains PARTIAL where evidence gaps are recorded. No application source, build manifests, migrations, automated test suite or CI workflow exists in the audited baseline. Proposed technology decisions remain subject to explicit approval. Phase 01 did not authorize application scaffolding, paid services, production DNS, live payments, external messaging or public deployment.
+**Current implementation status:** discovery and documentation only. Phase 00 audit and Phase 01 catalog/gap analysis are recorded; Phase 01 is DONE for its approved scope, with product evidence gaps still PARTIAL. Phase 02 Requirements Engineering is DONE for the owner-accepted baseline in [Phase 02 Requirements Baseline](docs/requirements/PHASE_02_REQUIREMENTS_BASELINE.md); individual requirements and unresolved decisions remain PROPOSED/TBD where noted. Phase 03 UX research/design is active. No application source, build manifests, migrations, automated test suite or CI workflow exists in the audited baseline. Proposed technology decisions remain subject to explicit approval. Application implementation, provider activation, paid services, production DNS, live payments, external messaging and public deployment remain unauthorized.
  
 ## Mandatory pricing and freemium strategy
 
