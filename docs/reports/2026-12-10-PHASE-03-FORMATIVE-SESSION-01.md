@@ -23,6 +23,8 @@ The task asked the participant to set up a project for safe API testing, identif
 
 **Retest A with P-01:** The participant expected a complete API reference after selecting a search result and correctly read mode support as API-specific, including sandbox-only, both, or live access subject to approval. This matches the revised concept. The retest is one participant's interpretation, not general validation.
 
+**Post-retest refinement:** The screen concept was then expanded to depict the opened reference itself, including endpoint/methods, authentication/scope, parameters/headers, request/response examples, error codes, rate-limit/version guidance, and API-specific mode/provider approval information. P-01 has not yet retested this latest visual refinement.
+
 ### Task 2 — Credential scope and revocation
 
 **Outcome:** NOT COMPLETED against the displayed concept; interpretation mismatch surfaced.
