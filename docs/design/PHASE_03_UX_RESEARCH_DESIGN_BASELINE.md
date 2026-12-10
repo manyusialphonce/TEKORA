@@ -5,7 +5,7 @@
 **Scope:** public research, information architecture, journeys, design-system direction and acceptance inventory.
 **Research date:** 2026-12-10.
 
-The four critical-flow low-fidelity concepts are rendered in [`prototypes/phase-03-core-flow-concepts.svg`](prototypes/phase-03-core-flow-concepts.svg). All account, resource, payment and event values in that concept sheet are explicitly synthetic illustrations; they are not real customer/provider data or a live screenshot.
+Four critical-flow concepts are rendered in [`prototypes/phase-03-core-flow-concepts.svg`](prototypes/phase-03-core-flow-concepts.svg), and the rest of the screen inventory is covered in [`prototypes/phase-03-screen-inventory.svg`](prototypes/phase-03-screen-inventory.svg). All account, resource, payment, event and queue values in those concept sheets are explicitly synthetic illustrations; they are not real customer/provider data or live screenshots. [`PHASE_03_USABILITY_STUDY_PROTOCOL.md`](PHASE_03_USABILITY_STUDY_PROTOCOL.md) contains the participant session plan and evidence sheet.
 
 ## 1. Purpose and boundaries
 
@@ -163,11 +163,39 @@ Rework semantic border and focus tokens to darker/multi-ring combinations and ca
 
 ### Theme proposal
 
-Support Light, Dark and System preference. Define semantic surfaces and foregrounds per theme; never mechanically invert. Validate focus, borders, status, code, charts, data density, maps and forced colors in both themes. The exact dark palette and full pair matrix are not yet prepared, so theme acceptance is BLOCKED/NEEDS VERIFICATION.
+Support Light, Dark and System preference. Define semantic surfaces and foregrounds per theme; never mechanically invert. The following dark values are calculation candidates, not approved final tokens:
+
+| Dark token | Candidate value | Use |
+|---|---|---|
+| Canvas | #101828 | Main app background |
+| Surface | #1D2939 | Panels, menus, tables |
+| Elevated surface | #344054 | Nested/emphasized panel only |
+| Primary text | #F2F4F7 | Headings/body |
+| Secondary text | #D0D5DD | Supporting body/UI |
+| Muted text | #98A2B3 | Non-critical metadata |
+| Border / control outline | #7F8B9C | Inputs and boundaries where needed |
+| Link / focus | #84ADFF | Links and 2px keyboard-focus outline |
+| Primary action fill | #315EFB with #FFFFFF text and #84ADFF outline | Main action button on dark surface |
+| Teal accent | #5FE9D0 | Decorative accent only, never sole status cue |
+| Success / warning / danger / info | #6CE9A6 / #FEDF89 / #FDA29B / #84CAFF | Semantic state text/icons with labels |
+
+Candidate contrast calculations use the WCAG relative-luminance formula. Text ratios are `#F2F4F7` on canvas 16.11:1/surface 13.34:1; `#D0D5DD` 12.04:1/9.97:1; `#98A2B3` 6.89:1/5.71:1. Link/focus `#84ADFF` is 7.95:1 on canvas and 6.58:1 on surface. Semantic state colors are 7.57:1 or higher on the surface. The border `#7F8B9C` is 5.13:1 on canvas and 4.25:1 on surface. A primary action button uses a distinct outline because the fill alone is only 2.89:1 against the dark surface; the white label on blue is 5.09:1. Teal `#5FE9D0` is 11.88:1 on canvas and 9.84:1 on surface, but category/status meaning must still include text/icon labels.
+
+Light controls should use `#667085` for borders where the boundary is needed (4.97:1 on white, 4.69:1 on canvas) and `#175CD3` for visible focus (5.99:1 on white, 5.64:1 on canvas); the earlier pale border/focus proposals fail when used as the only boundary. The exact production theme still needs pair review on real components, charts, hover/active/disabled states, forced colors and actual rendered surfaces. These calculations reduce the known candidate gaps but do not constitute the full WCAG audit.
 
 ### Typography proposal
 
-Candidate role mapping for specimen testing: Manrope variable for headings; Source Sans 3 for body/UI; IBM Plex Mono for code/identifiers/numeric columns. The exact projects publish open-font license information (Adobe Source Sans 3 OFL-1.1; IBM Plex repository says OFL; Manrope source documents the OFL reference), but no exact font files, pinned versions, language subsets or redistribution packaging have been selected or inspected. Therefore no font is approved. Compare role alternatives in real screens, especially narrow data tables and low-bandwidth mobile.
+Candidate role mapping after specimen review: Manrope variable for headings; Source Sans 3 variable for body/UI; IBM Plex Mono regular/semibold for code/identifiers/numeric columns. Official sources record the font software under SIL Open Font License 1.1: [Adobe Source Sans 3 license](https://github.com/adobe-fonts/source-sans/blob/release/LICENSE.md), [Manrope license](https://github.com/google/fonts/blob/main/ofl/manrope/OFL.txt) and [IBM Plex license](https://github.com/IBM/plex/blob/master/LICENSE.txt). The exact candidate source files and current Google Fonts WOFF2 assets were inspected from temporary copies on 2026-12-10; no font files were added to the repository.
+
+| Candidate file/weight | Observed sample coverage | Temporary file size and web payload | Finding |
+|---|---|---|---|
+| Manrope variable, wght 200–800 | 678 codepoints in Google Fonts TTF; includes precomposed Western accented letters but the file cmap lacks U+0301/U+0303 combining marks. Google CSS serves other subset files containing some such marks. | Variable TTF 164,700 bytes; Latin WOFF2 24,532 bytes; Latin-ext WOFF2 15,160 bytes (39,692 bytes combined before compression/transfer protocol). | Distinctive, clear display face at weight 600. Must use a cross-font fallback for decomposed combining-mark sequences and evaluate subset loading. |
+| Source Sans 3 variable, wght 200–900 | 1,615 codepoints; all sampled English/Swahili, Latin Extended, currency, combining marks, punctuation and code strings present. | Variable TTF 646,340 bytes; Latin WOFF2 28,872 bytes; Latin-ext WOFF2 60,088 bytes. | Strong candidate for body/UI and reliable fallback; test subset payload and table density in context. |
+| IBM Plex Mono regular, plus semibold subset | 930 codepoints for regular; all sampled code/currency/punctuation and Latin Extended strings present. | Regular TTF 135,580 bytes; Latin WOFF2 14,648 bytes and Latin-ext 13,356 bytes. Semibold Latin WOFF2 15,588 bytes and Latin-ext 14,320 bytes. | Clear identifier/code role; fixed-width layout needs short previews and overflow behavior on mobile. |
+
+WOFF2 subset file sizes above come from Google Fonts CSS responses using a modern browser user agent (weights requested: Manrope/Source Sans 3 400+600; IBM Plex Mono 400+600). The four common Latin font files total 83,640 bytes; loading the Latin Extended versions for all required weights raises this selected set to 186,564 bytes, before HTTP headers and stylesheet overhead. The exact font package, requested weights, unicode ranges, fallback behavior, cold-cache transfer and LCP/CLS are still not approved/measured. Manrope's missing combining-mark behavior in one source TTF is a test item, not a failure of its full subset CSS family.
+
+The local temporary specimen was rendered from instantiated 400/600 TTF files. It showed a useful heading/body/code separation and legible sample text at the rendered desktop size. It is a specimen only: no narrow mobile/table test, browser shaping/fallback test, screen reader, or real application performance measurement occurred.
 
 Specimen strings: “Huduma za TEKORA”; “Mabadiliko ya usajili”; “Namba ya malipo”; “Shughuli zilizokamilika”; “TZS 1,250,000.50”; “M-Pesa / Airtel Money”; “DNSSEC, IPv6, OAuth 2.0, webhook_id”; “Müller, José, Łukasz”; “@#$%&/()[]{}<>”. Evaluate glyphs/combining marks, line wrapping, clipping, numeral/tabular alignment, 12–16px readability, zoom to 200%, fallbacks, variable/static axis, exact license file, WOFF2 subsets and cold-load payload/LCP/CLS before choosing. Font evidence is currently NEEDS VERIFICATION.
 
@@ -175,7 +203,7 @@ Specimen strings: “Huduma za TEKORA”; “Mabadiliko ya usajili”; “Namba 
 
 Target WCAG 2.2 AA; this is a design target, not a conformance claim. Validate all semantic text, interactive boundaries, focus indicators, charts, data/status colors and themes. All functionality must work by keyboard with visible logical focus; screen-reader names, landmarks, headings, validation summaries, async announcements, dialog focus, and error association must be specified. Reflow at 320 CSS px and 200% zoom; respect reduced motion and forced-colors; avoid horizontal scrolling except for data that needs two-dimensional comparison, with an accessible alternative. Use 44×44 CSS px touch targets where practical.
 
-Usability sessions are not yet run. Recruit consenting representatives across the candidate roles in §3; test PUB-02, J-01, J-02, J-03 and OPS-02 using no real payment/provider account. Record task completion, critical errors, time-on-task, comprehension of delivery responsibility/price/state, confidence, device, assistive-tech barriers and anonymized observations. Do not claim results or segment approval before sessions occur.
+Usability sessions are not yet run. Follow [`PHASE_03_USABILITY_STUDY_PROTOCOL.md`](PHASE_03_USABILITY_STUDY_PROTOCOL.md): recruit consenting formative participants across the candidate roles in §3; test PUB-02, J-01, J-02, J-03 and OPS-02 with synthetic data and no real payment/provider account. Record task completion, critical errors, time-on-task, comprehension of delivery responsibility/price/state, confidence, device, assistive-tech barriers and anonymized observations. Do not claim results or segment approval before sessions occur.
 
 ## 9. Decisions, ownership and exit gaps
 
@@ -183,9 +211,9 @@ Usability sessions are not yet run. Recruit consenting representatives across th
 |---|---|---|
 | Public benchmark patterns and adoption rationale | DONE for public-source review | Product design owner to challenge adaptations during prototype review. |
 | Four-surface IA, candidate roles, journeys and screen inventory | PROPOSED | Product owner and representative users validate terms and priority. |
-| Palette Light text pairs shown in §7 | PARTIAL | Design/accessibility reviewer completes all states, backgrounds, non-text/focus and dark/system pairs. |
-| Dark/system themes, responsive prototypes and full screen states | NEEDS VERIFICATION | Design owner creates/reviews screens across viewport/theme matrix. |
-| Fonts / glyphs / exact licenses / payload | NEEDS VERIFICATION | Design/engineering verifies exact pinned font artifacts and specimens before approval. |
+| Proposed text/status/border/focus pairs in §7 | PARTIAL | Candidate pair calculations performed for main Light and Dark surfaces; design/accessibility reviewer verifies real component adjacency, opacity, charts, states and forced colors. |
+| Dark/system theme, 15 screen concepts, responsive states | PARTIAL | Two SVG concept sheets now cover all 15 inventory screens and 4 critical flows; only desktop concepts rendered. Review all screens at mobile/tablet/desktop, 200% zoom, and Light/Dark/System. |
+| Fonts / glyphs / exact licenses / payload | PARTIAL | Exact candidate font files, license texts, sample cmap and WOFF2 subset sizes inspected in `/tmp`; decide whether Manrope's combining-mark subset fallback and 186,564-byte full role/subset package are acceptable, then verify in browser on actual screens and measure cold-load performance. |
 | User usability evidence | MISSING | Recruit participants, obtain consent, run tasks, report findings and revise design. |
 | Design baseline approval | PENDING | Owner accepts only after evidence gaps are resolved or explicitly scoped as approved follow-on work. |
 
