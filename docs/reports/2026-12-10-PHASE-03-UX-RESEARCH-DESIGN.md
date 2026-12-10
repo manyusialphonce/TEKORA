@@ -2,14 +2,14 @@
 
 **Date:** 2026-12-10
 **Branch:** `codex/phase-03-ux-design`
-**Status:** PARTIAL — public benchmark review and proposed design baseline prepared; prototype, user, full accessibility, typography and owner approval evidence remain open.
+**Status:** PARTIAL — public benchmark review, two synthetic concept sheets, candidate contrast calculations, font specimen evidence and a study protocol are prepared; user sessions, full accessibility/browser validation and owner approval remain open.
 **Scope:** design research and documentation only; no application UI implementation.
 
 ## 1. Objective and acceptance criteria
 
-Phase 03 requires honest UX research, role journeys, information architecture, coherent design tokens, deliberate typography, responsive/accessibility behavior, prototypes, and usability evidence. This pass prepares the research record, a four-surface IA, four critical journeys, a 15-screen acceptance inventory, preliminary color calculations, typography candidates and validation methods.
+Phase 03 requires honest UX research, role journeys, information architecture, coherent design tokens, deliberate typography, responsive/accessibility behavior, prototypes, and usability evidence. This pass prepares the research record, a four-surface IA, four critical journeys, a 15-screen acceptance inventory, two concept sheets covering that inventory, candidate light/dark contrast calculations, inspected font candidates and a study protocol.
 
-The gate is not met: no TEKORA prototypes were rendered/reviewed at mobile/tablet/desktop or Light/Dark/System; authenticated reference consoles were not accessed; user research sessions were not run; the complete contrast matrix, exact font-artifact/specimen/performance verification and assistive-technology review are outstanding. These gaps are recorded as such rather than treated as done.
+The gate is not met: concepts were rendered only as desktop SVG artifacts, not reviewed as interactive prototypes at mobile/tablet/desktop or Light/Dark/System; authenticated reference consoles were not accessed; user research sessions were not run; the complete component/state contrast matrix, browser font shaping/fallback and product performance verification, keyboard/screen-reader/forced-colors/reflow review, and owner approval are outstanding. These gaps are recorded as such rather than treated as done.
 
 ## 2. Baseline and plan
 
@@ -35,6 +35,8 @@ The research supports design patterns, not TEKORA provider approval or business 
 
 - `docs/design/PHASE_03_UX_RESEARCH_DESIGN_BASELINE.md` — source log, adopt/adapt/reject rationale, candidate roles, four-surface IA, four journeys, 15-screen matrix, preliminary color calculation, typography proposal and validation gates.
 - `docs/design/prototypes/phase-03-core-flow-concepts.svg` — four low-fidelity concepts for marketplace discovery, workspace overview, pending payment/control number and operations UNKNOWN recovery. All sample data is explicitly synthetic and marked as such.
+- `docs/design/prototypes/phase-03-screen-inventory.svg` — eleven additional low-fidelity concepts covering the rest of the 15-screen inventory: public home/quote, workspace setup/provisioning timeline, API catalogue/credential/webhook history, operations queue/finance exception, preferences and mobile navigation. Synthetic sample content is marked as such.
+- `docs/design/PHASE_03_USABILITY_STUDY_PROTOCOL.md` — consent, synthetic-data safeguards, task scripts, observation sheet, analysis guidance and stop conditions. No sessions are claimed.
 - `docs/reports/2026-12-10-PHASE-03-UX-RESEARCH-DESIGN.md` — this report.
 - `README.md` — current Phase 03 status.
 - `docs/MASTER_PLATFORM_BLUEPRINT.md` — Phase 03 progress entry.
@@ -45,10 +47,12 @@ No app/module README applies. Phase 00 report remains untouched.
 
 - Runtime, app/API/database/provider/configuration effects: **none**.
 - Automated product tests/build/lint/typecheck: **not run**; the audited baseline has no application source or test suite and this is design research.
-- `convert -background white docs/design/prototypes/phase-03-core-flow-concepts.svg -resize 1600x1040 /tmp/tekora-phase03-concepts.png` — rendered the SVG for visual review; all four flow concepts are legible at the rendered size. The rendering is a synthetic design artifact, not a captured product screenshot.
-- `python3 -c 'import xml.etree.ElementTree as ET; ET.parse("docs/design/prototypes/phase-03-core-flow-concepts.svg"); print("SVG XML: valid")'` — exit code 0; SVG is well-formed XML.
-- `git diff --check` — exit code 0; no whitespace errors reported. Final changed-file review is complete; the pre-existing untracked Phase 00 report and unrelated root PNG are not included.
-- A local script calculated the stated foreground/background WCAG ratios using relative luminance for proposed tokens. Example results: brand #315EFB on white 5.09:1; teal #14B8A6 on white 2.49:1; border #E4E7EC on white 1.24:1; focus #84ADFF on white 2.23:1. Teal fails as text, while border/focus candidates need replacement or different treatment. The calculations cover only listed pairs, not complete component/theme compliance.
+- `convert -background white docs/design/prototypes/phase-03-core-flow-concepts.svg -resize 1600x1040 /tmp/tekora-phase03-concepts.png` — rendered and visually reviewed the four-flow sheet.
+- `convert -background white docs/design/prototypes/phase-03-screen-inventory.svg -resize 1600x2040 /tmp/tekora-phase03-screen-inventory.png` — exit code 0; visually reviewed all eleven additional concepts at the rendered size. Both are synthetic artifacts, not captured product screenshots.
+- `python3` with `xml.etree.ElementTree` parsed both SVG files — exit code 0 for each.
+- `fontTools` inspected temporary candidate TTF cmap tables, variable axes, specimen coverage and SHA-256; candidate sizes, license links and WOFF2 subset payload sizes are recorded in the UX baseline. A local specimen was rendered and visually reviewed at desktop size. These are candidate artifacts only; no fonts were packaged in the repository and no browser/product performance test was run.
+- A local script calculated listed foreground/background WCAG relative-luminance ratios for candidate Light and Dark tokens. The baseline records successful pairs and known failures. This is not the complete adjacency/component/state matrix or an accessibility conformance result.
+- `git diff --check` — run during final review; outcome will be recorded after the final documentation update.
 - No visual regression, prototype inspection, screen-reader/keyboard session, usability session, performance measurement or real-device viewport review was completed.
 
 ## 6. Security, privacy, performance, accessibility and reliability
@@ -59,10 +63,11 @@ No executable code or user data was added. The proposed UX surfaces tenant/proje
 
 - Public reference research: **DONE** for cited official public documentation/changelogs; authenticated console and full visual inspection are **NEEDS VERIFICATION**.
 - Candidate roles, four-surface IA, journey maps and screen acceptance inventory: **PROPOSED**; user validation is **MISSING**.
-- Light text-pair sample: **PARTIAL**; #14B8A6 on white/canvas is a documented failure; focus and border candidate pairs also fail their relevant contrast target.
-- Dark/system themes, all interactive/focus/chart pairs, responsive prototypes and component states: **NEEDS VERIFICATION**.
-- Fonts: **PROPOSED / NEEDS VERIFICATION**; sources indicate OFL-1.1 for Source Sans 3 and OFL information for IBM Plex/Manrope, but exact file/license/version, Swahili glyph specimens, fallbacks and payload have not been checked.
-- Usability sessions and design-owner approval: **MISSING / PENDING**.
+- Light/Dark sample text/status/border/focus calculations: **PARTIAL**; failures are documented and candidate replacements calculated. Real token adjacency, non-text controls, all states, charts, opacity and forced-colors remain **NEEDS VERIFICATION**.
+- Screen inventory visual concepts: **DONE** for desktop static SVG coverage of 15 listed screens across two sheets; responsive interactive prototypes, theme states and component behavior remain **NEEDS VERIFICATION**.
+- Fonts: **PARTIAL** for exact temporary candidate font files, source license text, sampled glyph coverage, desktop specimen and WOFF2 subset sizes. Browser fallback/shaping, mobile/table usability, final pinned files and LCP/CLS remain **NEEDS VERIFICATION**.
+- Usability protocol: **DONE** as a proposed research instrument; recruitment, sessions, analysis and design iteration are **MISSING**.
+- Design-owner approval: **PENDING**.
 - Phase 03 exit gate: **PARTIAL**; Phase 04 remains inactive.
 
 Residual risks include unvalidated role terminology, finance/control-number comprehension, insufficient mobile treatment for high-density operations, inaccessible token combinations, and assuming vendor-specific concepts map to TEKORA. Owners: product/design owner for research and design approval; accessibility reviewer for contrast/assistive review; engineering/design for font packaging and performance evidence.
@@ -71,8 +76,8 @@ Residual risks include unvalidated role terminology, finance/control-number comp
 
 The design baseline records all observed patterns with source URLs and explicitly marks authenticated workflow and empirical UX gaps. README and Blueprint must record Phase 03 as PARTIAL and Phase 04 inactive until the design gate passes. No implementation or launch is claimed.
 
-**Commit:** `0cba730` (`docs(phase-03): document UX research baseline`). The authorized push attempt for Phase 01, Phase 02 and Phase 03 branches failed because GitHub HTTPS authentication could not obtain a username (`could not read Username for 'https://github.com': No such device or address`). No credential was requested or added.
+**Prior commits:** `0cba730` (`docs(phase-03): document UX research baseline`), `d896287` (`docs(phase-03): record push blocker`). The remaining Phase 03 evidence described here is to be committed after final review. The authorized push attempt for Phase 01, Phase 02 and Phase 03 branches failed because GitHub HTTPS authentication could not obtain a username (`could not read Username for 'https://github.com': No such device or address`). No credential was requested or added.
 
 ## 9. Exit-gate recommendation
 
-**PARTIAL — do not advance to Phase 04 yet.** The research and design direction are reviewable, but the required prototypes, full theme/accessibility review, exact font validation, usability evidence and owner approval remain. Complete those inputs, update the evidence register, then request approval to close Phase 03.
+**PARTIAL — do not advance to Phase 04 yet.** The research, static screen concepts, candidate font/contrast evidence and study protocol are reviewable, but interactive responsive/theme prototypes, full accessibility review, in-browser font/performance verification, participant evidence and owner approval remain. Complete those inputs and update the evidence register before closing Phase 03.

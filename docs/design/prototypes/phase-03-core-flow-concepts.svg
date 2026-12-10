@@ -82,7 +82,7 @@
   <!-- Panel 4: operations unknown -->
   <g transform="translate(822 566)">
     <rect class="panel" width="730" height="420" rx="12"/>
-    <text x="24" y="38" class="tiny muted">SAMPLE OPERATIONS CASE  /  CASE ID EXAMPLE-02</text>
+    <text x="24" y="38" class="tiny muted">OPS-02 · SAMPLE PROVIDER HEALTH / RECONCILIATION CASE · CASE EXAMPLE-02</text>
     <text x="24" y="76" class="h1 ink">Upstream outcome unknown</text>
     <rect x="24" y="94" width="682" height="61" rx="8" class="paleRed"/>
     <text x="42" y="119" class="small red bold">Do not retry yet</text><text x="42" y="140" class="tiny red">Illustrative timeout after submission. A real case needs verified provider evidence.</text>
