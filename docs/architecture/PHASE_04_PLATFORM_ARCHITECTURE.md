@@ -118,6 +118,96 @@ The existing `ARCHITECTURE_API_EVENT_DATA_CONTRACTS.md` remains the proposed bas
 
 Candidate bounded API groups: identity/session; organizations/memberships; workspaces/projects/environments; catalog/offers/quotes; orders/resources/provisioning operations; invoices/payments/control numbers/subscriptions/usage; API applications/credentials/webhooks; support/incidents; and operator-only provider, approvals, reconciliation and audit tools. Exact paths and request/response schemas require endpoint-level contracts; resource names in earlier docs are not implementation commitments.
 
+Candidate command/read boundaries for contract review (no route is implemented or final):
+
+| Capability | Candidate operation | Required scope and security | Idempotency / concurrency | Failure and recovery semantics |
+|---|---|---|---|---|
+| Catalog discovery | `GET /api/v1/catalog/categories`, `/products`, `/offers` | Public fields only; unpublished/contract-only offers filtered by policy | Read-only cursor pagination | Return provider/mode/eligibility limitations; do not expose unsupported regions or claims |
+| Quote | `POST /api/v1/quotes` | Authenticated organization/project; quote eligibility and price version checked server-side | Idempotency key per principal and quote operation | Preserve submitted inputs; return validation/availability reasons; do not create order on timeout without lookup |
+| Order submission | `POST /api/v1/orders` | Organization role with order permission; environment and offer eligibility enforced | Idempotency key; immutable quote snapshot | Ambiguous acceptance is UNKNOWN and resolved by operation lookup; no duplicate order |
+| Payment initiation | `POST /api/v1/invoices/{id}/payment-attempts` | Finance-capable organization role; invoice ownership; verified payment route | Idempotency key per invoice/attempt; provider key if supported | Pending/unknown remain explicit; no entitlement until authoritative final evidence |
+| Control-number request | `POST /api/v1/invoices/{id}/control-numbers` | Invoice and payer scope verified; route-specific authorization | Idempotent issuance/replacement intent; uniqueness per provider reference | Provider pending/unknown is reconciled; issuing a reference is not payment |
+| Resource view | `GET /api/v1/projects/{id}/resources` | Project membership and resource policy checked for every item | Read-only cursor | Redact provider/internal data; no cross-tenant enumeration |
+| Provisioning command | `POST /api/v1/resources/{id}/operations` | Resource owner and operation permission; policy/approval where consequential | Idempotency key and resource version/ETag | Persist operation identity before provider call; UNKNOWN reconciled before retry |
+| Developer credential | `POST /api/v1/projects/{id}/api-credentials` / revoke route | Project owner/admin with narrow credential permissions; environment-specific scopes | Idempotent create/revoke; one-time reveal | Secret shown once, audit reveal; revocation must invalidate authorization and be verifiable |
+| Webhook delivery inspection | `GET /api/v1/projects/{id}/webhook-deliveries` | Project-scoped role; payload redaction and retention policy | Read-only cursor | Replay is a separate elevated command requiring evidence, policy and audit |
+| Operator reconciliation | internal-only settlement/reconciliation command | Finance role plus independent approval for sensitive correction; dual control | Idempotent decision reference and optimistic version | Preserve original records; represent unmatched/disputed; never force a match |
+
+All mutations require stable validation errors and safe correlation IDs. Exact OAuth scopes, role names, rate limits, retention, payload schemas, pagination limits and deprecation policy remain TBD until the permission matrix and endpoint contracts are approved. The customer-facing TEKORA API token and provider credential are separate trust domains; no customer endpoint may reveal underlying provider secret material.
+
+### 3.5.1 Candidate event contract
+
+The candidate envelope is:
+
+```json
+{
+  "event_id": "opaque-id",
+  "event_type": "payment.status_observed.v1",
+  "schema_version": 1,
+  "occurred_at": "RFC3339 timestamp",
+  "received_at": "RFC3339 timestamp",
+  "producer": "payments-context",
+  "tenant_id": "opaque-tenant-id",
+  "aggregate_type": "payment_attempt",
+  "aggregate_id": "opaque-id",
+  "aggregate_version": 3,
+  "correlation_id": "opaque-id",
+  "causation_id": "opaque-id",
+  "idempotency_key": "opaque-key-reference",
+  "data_classification": "CONFIDENTIAL",
+  "payload": {
+    "normalized_status": "PENDING",
+    "provider_reference": "redacted-reference",
+    "evidence_reference": "restricted-evidence-id"
+  }
+}
+```
+
+The sample uses synthetic placeholders and is not a final schema. Provider secrets, raw authorization data and unnecessary personal data are excluded. Preserve raw provider observations in a restricted evidence store only when necessary and contractually permitted; customer-visible state derives from a versioned normalization mapping and evidence strength. Delivery is at-least-once where a broker/webhook requires retry; consumers must be idempotent. Ordering is guaranteed only per aggregate if the selected transport supports it. Dead-letter replay requires an operator, reason, policy check and audit event.
+
+### 3.5.2 Core sequence and state boundaries
+
+```mermaid
+sequenceDiagram
+  actor Customer
+  participant API as TEKORA API
+  participant Order as Orders
+  participant Finance as Payments/Control Numbers
+  participant Provider as Provider Adapter
+  participant Provision as Provisioning
+  participant Resource as Provider Service
+  Customer->>API: Submit accepted quote (idempotency key)
+  API->>Order: Validate tenant, eligibility, immutable quote
+  Order-->>API: Order accepted / stable order ID
+  API->>Finance: Apply approved payment or credit path
+  Finance->>Provider: Initiate payment/control-number operation
+  Provider-->>Finance: Pending, success, failure or ambiguous timeout
+  Finance->>Finance: Record provider observation; reconcile UNKNOWN
+  Finance-->>Provision: Eligibility signal only after verified policy condition
+  Provision->>Provider: Idempotent provisioning command
+  Provider->>Resource: Create/configure supported resource
+  Provider-->>Provision: Authoritative operation result
+  Provision->>Provision: Verify health; compensate or manual review on partial failure
+  Provision-->>API: Resource state and evidence reference
+  API-->>Customer: Separate order, payment, control-number and fulfilment states
+```
+
+```mermaid
+stateDiagram-v2
+  [*] --> Pending
+  Pending --> Succeeded: authoritative provider evidence
+  Pending --> Failed: authoritative provider failure
+  Pending --> Unknown: timeout / ambiguous response
+  Unknown --> Reconciling: status query / report / operator evidence
+  Reconciling --> Succeeded: matched final success
+  Reconciling --> Failed: matched final failure / not processed
+  Reconciling --> Pending: provider still processing
+  Reconciling --> ManualReview: conflicting or insufficient evidence
+  ManualReview --> Reconciling: additional evidence / approved decision
+```
+
+The state diagram is for an external operation observation only; it does not merge payment, control number, invoice, order, entitlement or provisioning state machines. Retry and entitlement transitions must be specified per provider contract and product policy.
+
 Events are versioned, tenant-scoped and emitted through an outbox if asynchronous messaging is approved. Each event includes unique event ID/type/schema version, occurred/received timestamps, producer, tenant, aggregate/version, correlation/causation, idempotency and data classification. Consumers deduplicate through inbox records. Webhooks verify signatures over raw bytes, enforce supported timestamp/replay controls, persist delivery identity and attempt state, and redact payloads. Poison events go to a controlled dead-letter/manual-review path; replay requires authorization and audit.
 
 First contract set for detailed Phase 04 review: `order.submitted`, `provisioning.requested`, `provisioning.observed`, `payment.status_observed`, `control_number.status_observed`, `invoice.issued`, `settlement.imported`, `settlement.match_decided`, `entitlement.state_changed`, `usage.recorded`, `provider.health_changed`, `webhook.delivery_changed`, `approval.decided`, and `audit.recorded`. Schema, ordering, retention, delivery guarantees and provider mappings remain TBD. Do not promise exactly-once delivery; require idempotent effects and reconciliation.
