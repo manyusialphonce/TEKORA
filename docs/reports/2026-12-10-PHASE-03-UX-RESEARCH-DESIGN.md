@@ -1,0 +1,78 @@
+# Phase 03 — UX Research & Design
+
+**Date:** 2026-12-10
+**Branch:** `codex/phase-03-ux-design`
+**Status:** PARTIAL — public benchmark review and proposed design baseline prepared; prototype, user, full accessibility, typography and owner approval evidence remain open.
+**Scope:** design research and documentation only; no application UI implementation.
+
+## 1. Objective and acceptance criteria
+
+Phase 03 requires honest UX research, role journeys, information architecture, coherent design tokens, deliberate typography, responsive/accessibility behavior, prototypes, and usability evidence. This pass prepares the research record, a four-surface IA, four critical journeys, a 15-screen acceptance inventory, preliminary color calculations, typography candidates and validation methods.
+
+The gate is not met: no TEKORA prototypes were rendered/reviewed at mobile/tablet/desktop or Light/Dark/System; authenticated reference consoles were not accessed; user research sessions were not run; the complete contrast matrix, exact font-artifact/specimen/performance verification and assistive-technology review are outstanding. These gaps are recorded as such rather than treated as done.
+
+## 2. Baseline and plan
+
+Work started from Phase 02 commit `2e19437` on `codex/phase-03-ux-design`. The Phase 00 untracked repository report was preserved. Reviewed the required global design specification, 22-category deep dive, UX validation, Comprehensive Discovery Addendum, accepted requirements baseline, free developer hostname scope, Blueprint, provider due diligence, SKU/pricing framework and architecture contracts.
+
+The plan was to research Stripe, Vercel, Cloudflare, DigitalOcean, Supabase, Twilio and Linear through public official product documentation/changelogs, record observed patterns and limitations, map them into TEKORA IA and journeys, assess the proposed type/color direction, and leave unresolved tests and design decisions visible.
+
+## 3. Research performed and evidence
+
+Public vendor material was opened and reviewed on 2026-12-10. No authenticated vendor account was accessed. Evidence and adoption decisions are detailed in `docs/design/PHASE_03_UX_RESEARCH_DESIGN_BASELINE.md` §2.
+
+- Vercel documents a resizable/collapsible sidebar, consistent team/project tabs, project filters and a mobile bottom bar ([navigation redesign](https://vercel.com/changelog/dashboard-navigation-redesign-rollout)); project pages link deployments, configuration and observability ([project docs](https://vercel.com/docs/projects)).
+- Cloudflare documents profile/account/zone separation and context-based navigation ([accounts and zones](https://developers.cloudflare.com/fundamentals/concepts/accounts-and-zones/)); its 2026 changelog documents keyboard search, context switching, pinning and navigation shortcuts ([shortcuts](https://developers.cloudflare.com/changelog/post/2026-05-04-keyboard-shortcuts/)).
+- DigitalOcean describes project purpose/environment and resource organization ([projects](https://docs.digitalocean.com/products/projects/details/features/)) and pre-order configuration/cost summaries ([Droplet creation](https://docs.digitalocean.com/products/droplets/how-to/create/)).
+- Supabase documents distinct organization and project navigation, member/billing context, service setting placement and compatibility redirects ([organization/project navigation](https://supabase.com/changelog/33670-upcoming-breaking-change-to-dashboard-navigation), [service settings](https://supabase.com/changelog/37655-dashboard-navigation-updates-project-settings)).
+- Twilio documents filterable message logs and a drill-down delivery timeline with errors and request inspector ([messaging logs](https://www.twilio.com/docs/messaging/features/messaging-logs)).
+- Linear documents favorites, command-menu navigation and saved view preferences ([favorites](https://linear.app/docs/favorites), [display options](https://linear.app/docs/display-options), [issue actions](https://linear.app/docs/creating-issues)).
+- Stripe describes its dashboard as the place for payments, refunds, disputes and integration monitoring ([dashboard](https://support.stripe.com/topics/dashboard?locale=en-GB)); Workbench groups API exploration, shell, event destinations and integration health ([Workbench](https://docs.stripe.com/workbench)).
+
+The research supports design patterns, not TEKORA provider approval or business commitments. Product marketing pages and public docs do not establish actual customer-specific behavior, accessibility conformance or Tanzania eligibility.
+
+## 4. Files changed
+
+- `docs/design/PHASE_03_UX_RESEARCH_DESIGN_BASELINE.md` — source log, adopt/adapt/reject rationale, candidate roles, four-surface IA, four journeys, 15-screen matrix, preliminary color calculation, typography proposal and validation gates.
+- `docs/design/prototypes/phase-03-core-flow-concepts.svg` — four low-fidelity concepts for marketplace discovery, workspace overview, pending payment/control number and operations UNKNOWN recovery. All sample data is explicitly synthetic and marked as such.
+- `docs/reports/2026-12-10-PHASE-03-UX-RESEARCH-DESIGN.md` — this report.
+- `README.md` — current Phase 03 status.
+- `docs/MASTER_PLATFORM_BLUEPRINT.md` — Phase 03 progress entry.
+
+No app/module README applies. Phase 00 report remains untouched.
+
+## 5. Technical effects and verification
+
+- Runtime, app/API/database/provider/configuration effects: **none**.
+- Automated product tests/build/lint/typecheck: **not run**; the audited baseline has no application source or test suite and this is design research.
+- `convert -background white docs/design/prototypes/phase-03-core-flow-concepts.svg -resize 1600x1040 /tmp/tekora-phase03-concepts.png` — rendered the SVG for visual review; all four flow concepts are legible at the rendered size. The rendering is a synthetic design artifact, not a captured product screenshot.
+- `python3 -c 'import xml.etree.ElementTree as ET; ET.parse("docs/design/prototypes/phase-03-core-flow-concepts.svg"); print("SVG XML: valid")'` — exit code 0; SVG is well-formed XML.
+- `git diff --check` — exit code 0; no whitespace errors reported. Final changed-file review is complete; the pre-existing untracked Phase 00 report and unrelated root PNG are not included.
+- A local script calculated the stated foreground/background WCAG ratios using relative luminance for proposed tokens. Example results: brand #315EFB on white 5.09:1; teal #14B8A6 on white 2.49:1; border #E4E7EC on white 1.24:1; focus #84ADFF on white 2.23:1. Teal fails as text, while border/focus candidates need replacement or different treatment. The calculations cover only listed pairs, not complete component/theme compliance.
+- No visual regression, prototype inspection, screen-reader/keyboard session, usability session, performance measurement or real-device viewport review was completed.
+
+## 6. Security, privacy, performance, accessibility and reliability
+
+No executable code or user data was added. The proposed UX surfaces tenant/project/resource context, safe action/permission framing, provider-vs-platform health, secret redaction, financial lifecycle separation and explicit UNKNOWN states. Security/authz behavior still requires architecture and implementation evidence. The WCAG 2.2 AA target remains a target; the incomplete contrast, focus, theme and responsive matrices are not a conformance claim. Font payload, LCP/CLS, offline/slow-network behavior and recovery UX remain unmeasured.
+
+## 7. Statuses, blockers and risks
+
+- Public reference research: **DONE** for cited official public documentation/changelogs; authenticated console and full visual inspection are **NEEDS VERIFICATION**.
+- Candidate roles, four-surface IA, journey maps and screen acceptance inventory: **PROPOSED**; user validation is **MISSING**.
+- Light text-pair sample: **PARTIAL**; #14B8A6 on white/canvas is a documented failure; focus and border candidate pairs also fail their relevant contrast target.
+- Dark/system themes, all interactive/focus/chart pairs, responsive prototypes and component states: **NEEDS VERIFICATION**.
+- Fonts: **PROPOSED / NEEDS VERIFICATION**; sources indicate OFL-1.1 for Source Sans 3 and OFL information for IBM Plex/Manrope, but exact file/license/version, Swahili glyph specimens, fallbacks and payload have not been checked.
+- Usability sessions and design-owner approval: **MISSING / PENDING**.
+- Phase 03 exit gate: **PARTIAL**; Phase 04 remains inactive.
+
+Residual risks include unvalidated role terminology, finance/control-number comprehension, insufficient mobile treatment for high-density operations, inaccessible token combinations, and assuming vendor-specific concepts map to TEKORA. Owners: product/design owner for research and design approval; accessibility reviewer for contrast/assistive review; engineering/design for font packaging and performance evidence.
+
+## 8. Documentation and change-set review
+
+The design baseline records all observed patterns with source URLs and explicitly marks authenticated workflow and empirical UX gaps. README and Blueprint must record Phase 03 as PARTIAL and Phase 04 inactive until the design gate passes. No implementation or launch is claimed.
+
+Commit and push: pending final review. Phase 01 and Phase 02 push attempts remain blocked by GitHub HTTPS authentication (`could not read Username for 'https://github.com': No such device or address`).
+
+## 9. Exit-gate recommendation
+
+**PARTIAL — do not advance to Phase 04 yet.** The research and design direction are reviewable, but the required prototypes, full theme/accessibility review, exact font validation, usability evidence and owner approval remain. Complete those inputs, update the evidence register, then request approval to close Phase 03.

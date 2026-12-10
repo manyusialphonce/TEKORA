@@ -1280,3 +1280,10 @@ The proposed category-level requirements baseline is maintained in [`docs/requir
 The owner accepted the requirements baseline on 10 December 2026. Acceptance closes the Phase 02 baseline approval gate; it does not approve individual product requirements, MVP scope, candidate segments, SKU boundaries, providers, pricing, legal interpretations, technical stack, performance objectives, APIs or data schemas. Those remain PROPOSED or TBD pending their separate evidence and decisions.
 
 **Phase 02 status: DONE** for the accepted Requirements Engineering baseline. SKU-specific contracts, detailed transition tables, API/event schemas, UX states, measurable runtime targets and external evidence remain open for later authorized work. Phase 03 UX research/design is now active under the user's instruction to continue. Application implementation remains NOT STARTED and NOT AUTHORIZED.
+
+
+## Section 41 — Phase 03 UX research and design
+
+Phase 03 research and design progress is recorded in [`docs/design/PHASE_03_UX_RESEARCH_DESIGN_BASELINE.md`](design/PHASE_03_UX_RESEARCH_DESIGN_BASELINE.md), with evidence in [`docs/reports/2026-12-10-PHASE-03-UX-RESEARCH-DESIGN.md`](reports/2026-12-10-PHASE-03-UX-RESEARCH-DESIGN.md). It records official public benchmark research for Stripe, Vercel, Cloudflare, DigitalOcean, Supabase, Twilio and Linear; the proposed four-surface information architecture; candidate role needs; core journeys; a screen acceptance inventory; preliminary contrast calculations; font candidates; and a set of four synthetic low-fidelity flow concepts.
+
+**Status: PARTIAL / PROPOSED.** Authenticated dashboard screens were not accessed; user sessions, screen-reader/keyboard and responsive/theme prototype review, the complete contrast matrix, exact font file/license/glyph/payload verification and owner design approval remain open. The concept sheet uses synthetic data, clearly marked as illustrative. Phase 04 architecture remains inactive until Phase 03 exit approval. No application implementation is authorized.
