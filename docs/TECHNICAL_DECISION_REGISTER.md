@@ -195,3 +195,7 @@ The mandatory 22-category pricing and freemium strategy is defined in `docs/PROD
 **Required architecture:** versioned price books and immutable price snapshots; benchmark/provider cost evidence; FX snapshots; SKU-level margin policies; free-tier/trial/credit entitlements; usage budgets and spend caps; price approvals; price-change notices; promotions; and separate billing components for provider pass-through, TEKORA fees, taxes and payment/payout fees.
 
 **Decision status:** pricing capability requirements are mandatory for design. All TEKORA retail prices, discounts, margins, free quotas and payment fees remain unapproved until market, supplier, finance and legal validation.
+
+## 11. Phase 04 architecture package cross-reference
+
+The proposed platform boundaries, logical ERD, API/event strategy, threat inventory, and deployment/recovery/cost evidence requirements are maintained in `docs/architecture/PHASE_04_PLATFORM_ARCHITECTURE.md`, `docs/architecture/PHASE_04_THREAT_MODEL.md`, and `docs/architecture/PHASE_04_DEPLOYMENT_RECOVERY_COST.md`. These documents do not change approval status: DEC-TECH-001–012 remain PROPOSED; DEC-TECH-013/014/017/018 remain PENDING; DEC-TECH-015/016 remain BLOCKED. Phase 05 requires explicit owner decisions and evidence listed in the Phase 04 report.
