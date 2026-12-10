@@ -52,7 +52,7 @@ No app/module README applies. Phase 00 report remains untouched.
 - `python3` with `xml.etree.ElementTree` parsed both SVG files — exit code 0 for each.
 - `fontTools` inspected temporary candidate TTF cmap tables, variable axes, specimen coverage and SHA-256; candidate sizes, license links and WOFF2 subset payload sizes are recorded in the UX baseline. A local specimen was rendered and visually reviewed at desktop size. These are candidate artifacts only; no fonts were packaged in the repository and no browser/product performance test was run.
 - A local script calculated listed foreground/background WCAG relative-luminance ratios for candidate Light and Dark tokens. The baseline records successful pairs and known failures. This is not the complete adjacency/component/state matrix or an accessibility conformance result.
-- `git diff --check` — run during final review; outcome will be recorded after the final documentation update.
+- `git diff --check` — exit code 0 on the final staged package before commit; no whitespace errors reported.
 - No visual regression, prototype inspection, screen-reader/keyboard session, usability session, performance measurement or real-device viewport review was completed.
 
 ## 6. Security, privacy, performance, accessibility and reliability
@@ -74,9 +74,9 @@ Residual risks include unvalidated role terminology, finance/control-number comp
 
 ## 8. Documentation and change-set review
 
-The design baseline records all observed patterns with source URLs and explicitly marks authenticated workflow and empirical UX gaps. README and Blueprint must record Phase 03 as PARTIAL and Phase 04 inactive until the design gate passes. No implementation or launch is claimed.
+The design baseline records all observed patterns with source URLs and explicitly marks authenticated workflow and empirical UX gaps. README and Blueprint record Phase 03 as PARTIAL and Phase 04 inactive until the design gate passes. No application implementation or launch is claimed.
 
-**Prior commits:** `0cba730` (`docs(phase-03): document UX research baseline`), `d896287` (`docs(phase-03): record push blocker`). The remaining Phase 03 evidence described here is to be committed after final review. The authorized push attempt for Phase 01, Phase 02 and Phase 03 branches failed because GitHub HTTPS authentication could not obtain a username (`could not read Username for 'https://github.com': No such device or address`). No credential was requested or added.
+**Phase 03 commits:** `0cba730` (`docs(phase-03): document UX research baseline`), `d896287` (`docs(phase-03): record push blocker`), and `a0682c9` (`docs(phase-03): complete concept and validation package`). The working tree changes in scope are committed. Push remains **BLOCKED**: the default sandbox retry could not resolve `github.com`; the elevated Git transport retry could not obtain HTTPS credentials. The authenticated GitHub connector confirms repository `manyusialphonce/TEKORA` and push permission, but no remote ref was changed. No credential was requested or added. Earlier local-only Phase 01/02 branches are also not published.
 
 ## 9. Exit-gate recommendation
 
