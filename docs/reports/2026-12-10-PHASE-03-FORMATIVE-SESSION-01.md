@@ -73,4 +73,4 @@ This session surfaces two high-value design risks: sandbox labeling can be read 
 
 ## Publication status
 
-This participant report is stored in the local workspace only. Automatic review rejected publishing participant-session observations and quotations to the public GitHub repository because anonymous-note consent did not authorize public release. The rejection is respected; no alternate upload route was attempted. The participant has not explicitly authorized public release. Public branch documentation therefore remains at its earlier pre-session state.
+The initial attempt to publish participant-session observations was rejected because consent to anonymous notes did not authorize public release. The participant later explicitly authorized publication of the anonymized report on the public TEKORA GitHub repository. The report and related Phase 03 status files were then published through the authenticated GitHub API. Remote file blob hashes match the local versions. No other participant identities or data were included.
