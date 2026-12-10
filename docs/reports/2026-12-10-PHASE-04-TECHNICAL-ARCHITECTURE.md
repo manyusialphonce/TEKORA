@@ -32,6 +32,8 @@ Repository baseline: documentation-only in the inspected audit; no application s
 | ADR/decision status | Phase architecture doc §4 and Technical Decision Register | PROPOSED/PENDING/BLOCKED; no owner approvals implied |
 | Phase 03 carry-forward | Phase 03 report and Blueprint Section 41 | Recorded; remains PARTIAL |
 
+**Acceptance criteria for this architecture package:** logical contexts and ownership boundaries are explicit; customer and operator scopes and trust boundaries are visible; independent commercial/financial/fulfilment state is preserved; provider uncertainty has a reconciliation path; API/event contracts are labeled candidate; security, data governance, operational recovery and cost evidence are addressed; and unresolved decisions have status/owner action. These documentation criteria are met at proposal level. The Phase 04 exit criterion—owner-approved architecture and stack—is not met.
+
 Traceability focus: PLT-001–PLT-024; CAT-01–CAT-22; WF-01–WF-18; TST-001–TST-035; RSK-001–RSK-026; DEC-001–DEC-014; and DEC-TECH-001–018. The category-specific contracts remain discovery work; this architecture does not mark CAT requirements DONE.
 
 ## 4. Plan performed
@@ -73,6 +75,7 @@ Privacy and data residency need qualified Tanzania and contractual review. Relia
 - Documentation changed, so `git diff --check` and lightweight trace/link/heading review are required before publication.
 - No application tests were run because no application exists in this baseline and the user did not request tests. No provider calls, security testing, builds, benchmarks, browser review or deployment occurred.
 - Local Git metadata is read-only, so normal staging/commit/push cannot update the checkout. If authorized GitHub API publication is used, verify remote file contents and branch head independently; do not claim a local commit.
+- The seven initial Phase 04 artifacts/tracker updates were published through the connected GitHub API to `codex/phase-04-technical-architecture`; all seven remote files were fetched and matched byte-for-byte against the local versions. This is remote branch publication, not a local Git commit. The subsequent endpoint/event/sequence detail is included in the architecture document and must be republished and reverified before delivery.
 
 ## 9. Open decisions, blockers and next actions
 
