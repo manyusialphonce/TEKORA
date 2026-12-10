@@ -1,0 +1,60 @@
+# Phase 03 — Formative Session 01 (Developer Context)
+
+**Date:** 2026-12-10
+**Status:** PARTIAL — one consented participant contributed; the session is unfinished and no phase exit is recommended.
+**Mode:** Moderated asynchronously in this chat against static SVG concept sheets. No recording, external system, live credential, provider account or real payment was used.
+**Participant:** P-01, self-selected developer context. This anonymized code is used in this report; no identifying participant details are included.
+
+## Consent and limits
+
+The participant consented to one 15–20 minute formative session using synthetic scenarios and anonymous task notes. This is one participant, not representative research or market-segment validation. The concepts are static images, so clicks, task time, completion path, device behavior and actual interaction were not observable. Confidence rating, device, assistive technology and accessibility preferences were not collected. Do not infer any of these.
+
+## Task observations
+
+### Task 1 — Safe project setup and API documentation
+
+**Outcome:** PARTIAL / not completed against the task acceptance criteria.
+
+The task asked the participant to set up a project for safe API testing, identify the sandbox-only signal and locate API documentation. The participant said to “do for all not sandbox only,” and would search for the API documentation, expecting “the complete page.” When asked what “all” meant, the participant clarified: “dont work only for sandbox work for all possible.” They did not describe how they would choose a safe environment or verify that a project was sandbox-only.
+
+**Observation:** The participant read the sandbox framing as potentially limiting product/API coverage. Search was expected to lead to the complete documentation page, not a fragment or sandbox-only documentation subset.
+
+**Design follow-up:** Show the full documented API catalogue and each API’s verified supported modes/capabilities; keep sandbox/live access state explicit per API and avoid implying universal live eligibility. Make search lead to the complete API reference with clear in-page navigation. Retest with other participants; provider and approval constraints must remain visible.
+
+### Task 2 — Credential scope and revocation
+
+**Outcome:** NOT COMPLETED against the displayed concept; interpretation mismatch surfaced.
+
+The participant described a “dedicated least-privileged API token,” checking exact scope/permissions, revoking it in the provider dashboard, and verifying it was disabled and requests using it failed authentication. The participant clarified that they meant an underlying provider token, not a TEKORA-issued token. They expected the result to include an updated TEKORA API catalogue, verified changes and no unnecessary credential access.
+
+**Observation:** The concept depicts a customer-facing sandbox credential with TEKORA reveal/revoke controls. The participant described a provider-held integration secret and provider-dashboard revocation. These are different credentials, actors and control planes. No provider token was exposed or used in the concept. The expected relationship between token revocation and API catalogue updates remains unclear.
+
+**Design follow-up:** Separate customer-issued TEKORA API credentials from provider integration credentials held by authorized TEKORA operators. Never show provider secrets in a customer credential inspector. Identify credential owner and authority on screen, document provider-side revocation/verification, and explain what catalog metadata changes when provider capability or access changes. Ask what the participant meant by an API catalogue update during a later session.
+
+### Task 3 — Unknown provider outcome and safe recovery
+
+**Outcome:** COMPLETED WITH NEUTRAL FOLLOW-UP.
+
+The participant would check the provider dashboard/API logs, webhook delivery history and transaction status. After a neutral probe about retry safety, they said they would avoid retrying to prevent duplicates and check transaction status. They did not specify the exact provider evidence/state needed to establish that a retry is safe.
+
+**Observation:** The participant identified relevant evidence sources and avoided an immediate retry while the outcome was unknown. Their mention of transaction status may refer to an upstream operation; it must not conflate payment transaction and provisioning state.
+
+**Design follow-up:** Preserve distinct provider request, webhook, payment transaction and TEKORA fulfilment timelines. Explain that UNKNOWN requires reconciliation; describe the provider-confirmed outcome or idempotency evidence required before a retry. Retest without prompting on a broader sample.
+
+### Task 4 — Payment/control-number understanding
+
+**Outcome:** COMPLETED independently.
+
+The participant explained that a control number is a payment reference, not proof of payment, and that PENDING means submitted/initiated but not confirmed successful. Before provisioning, they would verify that the reference maps to the correct customer/invoice/service; obtain provider or authoritative API confirmation; match transaction ID, amount, currency and reference; require a final provider-confirmed paid/success state; prevent duplicate provisioning; and record confirmation, timestamp, reference and decision in an audit trail. They explicitly rejected control numbers, screenshots and pending status as sufficient evidence. If payment remains pending, they would wait, recheck and notify the customer without activating service.
+
+**Observation:** Strong comprehension of independent payment, control-number and fulfilment decisions in this task. The participant identified authorization evidence, matching, idempotency and audit needs without a follow-up. This is one self-reported task response, not proof of a functioning design or general user understanding.
+
+### Remaining tasks
+
+**MISSING:** operations finance-exception task, wrap-up, time/confidence measures, complete observation sheet, synthesis, design iteration and retest. Task 1 remained partial and Task 2 did not match the displayed customer-token concept. No other participant sessions have been run.
+
+## Implications and evidence status
+
+This session surfaces two high-value design risks: sandbox labeling can be read as an overall API/product limitation, and “API credential” can refer either to a customer credential or an underlying provider secret. A static screen cannot validate responsive behavior, keyboard access, screen-reader semantics, theme changes or actual revocation. The findings are qualitative signals from P-01 only; they do not approve personas, product scope, provider capability or design.
+
+**Phase 03 remains PARTIAL.** Continue with the remaining tasks and recruit 4–7 additional consenting participants per the study protocol. Product/design owner review and the documented responsive, accessibility, theme and typography verification remain open.
