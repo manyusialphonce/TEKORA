@@ -5,7 +5,7 @@
 **Scope:** public research, information architecture, journeys, design-system direction and acceptance inventory.
 **Research date:** 2026-12-10.
 
-Four critical-flow concepts are rendered in [`prototypes/phase-03-core-flow-concepts.svg`](prototypes/phase-03-core-flow-concepts.svg), and the rest of the screen inventory is covered in [`prototypes/phase-03-screen-inventory.svg`](prototypes/phase-03-screen-inventory.svg). All account, resource, payment, event and queue values in those concept sheets are explicitly synthetic illustrations; they are not real customer/provider data or live screenshots. [`PHASE_03_USABILITY_STUDY_PROTOCOL.md`](PHASE_03_USABILITY_STUDY_PROTOCOL.md) contains the participant session plan and evidence sheet.
+Four critical-flow concepts are rendered in [`prototypes/phase-03-core-flow-concepts.svg`](prototypes/phase-03-core-flow-concepts.svg), and the rest of the screen inventory is covered in [`prototypes/phase-03-screen-inventory.svg`](prototypes/phase-03-screen-inventory.svg). All account, resource, payment, event and queue values in those concept sheets are explicitly synthetic illustrations; they are not real customer/provider data or live screenshots. The API catalogue and credential concepts were revised after one participant's feedback; they have not yet been retested. [`PHASE_03_USABILITY_STUDY_PROTOCOL.md`](PHASE_03_USABILITY_STUDY_PROTOCOL.md) contains the participant session plan and evidence sheet.
 
 ## 1. Purpose and boundaries
 
@@ -212,9 +212,9 @@ One consented participant contributed partial asynchronous task observations, re
 | Public benchmark patterns and adoption rationale | DONE for public-source review | Product design owner to challenge adaptations during prototype review. |
 | Four-surface IA, candidate roles, journeys and screen inventory | PROPOSED | Product owner and representative users validate terms and priority. |
 | Proposed text/status/border/focus pairs in §7 | PARTIAL | Candidate pair calculations performed for main Light and Dark surfaces; design/accessibility reviewer verifies real component adjacency, opacity, charts, states and forced colors. |
-| Dark/system theme, 15 screen concepts, responsive states | PARTIAL | Two SVG concept sheets now cover all 15 inventory screens and 4 critical flows; only desktop concepts rendered. Review all screens at mobile/tablet/desktop, 200% zoom, and Light/Dark/System. |
+| Dark/system theme, 15 screen concepts, responsive states | PARTIAL | Two SVG concept sheets cover all 15 inventory screens and 4 critical flows. The API reference and customer/provider credential distinction were revised after P-01; only desktop concepts rendered and those changes are not retested. Review all screens at mobile/tablet/desktop, 200% zoom, and Light/Dark/System. |
 | Fonts / glyphs / exact licenses / payload | PARTIAL | Exact candidate font files, license texts, sample cmap and WOFF2 subset sizes inspected in `/tmp`; decide whether Manrope's combining-mark subset fallback and 186,564-byte full role/subset package are acceptable, then verify in browser on actual screens and measure cold-load performance. |
-| User usability evidence | PARTIAL | P-01 contributed partial asynchronous task observations; finish remaining tasks, recruit 4–7 more participants, analyze, revise and retest. |
+| User usability evidence | PARTIAL | P-01 completed a chat session with incomplete protocol coverage; PUB-02/J-01 offer evaluation was not run. Recruit 4–7 additional participants, complete coverage, analyze, revise and retest. |
 | Design baseline approval | PENDING | Owner accepts only after evidence gaps are resolved or explicitly scoped as approved follow-on work. |
 
 Phase 03 remains open until the owner accepts the design baseline with truthful treatment of usability, visual, typography and accessibility gaps. Phase 04 architecture remains inactive until Phase 03 exit and separate owner authorization. Application implementation is not authorized.

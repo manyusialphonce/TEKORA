@@ -19,7 +19,7 @@ The task asked the participant to set up a project for safe API testing, identif
 
 **Observation:** The participant read the sandbox framing as potentially limiting product/API coverage. Search was expected to lead to the complete documentation page, not a fragment or sandbox-only documentation subset.
 
-**Design follow-up:** Show the full documented API catalogue and each API’s verified supported modes/capabilities; keep sandbox/live access state explicit per API and avoid implying universal live eligibility. Make search lead to the complete API reference with clear in-page navigation. Retest with other participants; provider and approval constraints must remain visible.
+**Design follow-up / prototype change:** The DEV-01 concept now presents the full API reference structure (endpoints, auth/scopes, examples and response codes), says search opens the full reference, and lists sandbox/live modes and provider constraints per API. Live support remains conditional on verified provider capability and approval. This change has not been retested with P-01 or others.
 
 ### Task 2 — Credential scope and revocation
 
@@ -29,7 +29,7 @@ The participant described a “dedicated least-privileged API token,” checking
 
 **Observation:** The concept depicts a customer-facing sandbox credential with TEKORA reveal/revoke controls. The participant described a provider-held integration secret and provider-dashboard revocation. These are different credentials, actors and control planes. No provider token was exposed or used in the concept. The expected relationship between token revocation and API catalogue updates remains unclear.
 
-**Design follow-up:** Separate customer-issued TEKORA API credentials from provider integration credentials held by authorized TEKORA operators. Never show provider secrets in a customer credential inspector. Identify credential owner and authority on screen, document provider-side revocation/verification, and explain what catalog metadata changes when provider capability or access changes. Ask what the participant meant by an API catalogue update during a later session.
+**Design follow-up / prototype change:** The DEV-02 concept now labels the credential as TEKORA-issued, shows illustrative scopes, and says provider integration secrets are managed by authorized TEKORA operators. Never show provider secrets in a customer credential inspector. Further design work must explain provider-side revocation/verification and what catalog metadata changes when provider capability or access changes. The participant's expectation of an API catalogue update remains unclear. The copy change has not been retested.
 
 ### Task 3 — Unknown provider outcome and safe recovery
 
