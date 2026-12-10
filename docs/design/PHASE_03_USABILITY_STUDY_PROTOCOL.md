@@ -1,6 +1,6 @@
 # Phase 03 — Formative Usability Study Protocol
 
-**Status:** PROPOSED protocol; one consented P-01 developer-context chat session is complete with incomplete protocol coverage. No other participants have been recruited.
+**Status:** PROPOSED protocol; three consented developer-context chat sessions are documented. P-02 and P-03 completed tasks 1–6, while P-01's CUS-01 setup task remains partial. The 4–7 additional-participant target, broader role coverage and contextual measures remain unmet.
 **Purpose:** Find comprehension and workflow problems in the Phase 03 concepts. This is formative design research, not market-segment validation or a usability benchmark.
 
 ## Scope and safeguards
@@ -47,4 +47,4 @@ Treat any critical misunderstanding of payment verification, duplicate-safe retr
 
 ## Evidence status
 
-Partial protocol coverage from P-01 is recorded in [`../reports/2026-12-10-PHASE-03-FORMATIVE-SESSION-01.md`](../reports/2026-12-10-PHASE-03-FORMATIVE-SESSION-01.md). The distinct public-offer task, 4–7 additional participants, complete analysis, design revisions and retest are **MISSING**. The protocol authorizes no participant outreach on the user's behalf; the product/design owner must arrange additional participants and approve the privacy/retention handling before sessions.
+P-01's partial coverage and P-02/P-03's completed six-task chat sessions are recorded in [`../reports/2026-12-10-PHASE-03-FORMATIVE-SESSION-01.md`](../reports/2026-12-10-PHASE-03-FORMATIVE-SESSION-01.md), [`../reports/2026-12-10-PHASE-03-FORMATIVE-SESSION-02.md`](../reports/2026-12-10-PHASE-03-FORMATIVE-SESSION-02.md) and [`../reports/2026-12-10-PHASE-03-FORMATIVE-SESSION-03.md`](../reports/2026-12-10-PHASE-03-FORMATIVE-SESSION-03.md). CUS-01, 4–7 additional participants, broader role coverage, complete synthesis, and responsive/accessibility/theme retesting remain **MISSING**. The protocol authorizes no participant outreach on the user's behalf; the product/design owner arranges participants and each participant separately consents to session notes and any public release.
