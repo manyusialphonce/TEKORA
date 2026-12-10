@@ -33,7 +33,7 @@ The participant described a “dedicated least-privileged API token,” checking
 
 **Design follow-up / prototype change:** The DEV-02 concept now labels the credential as TEKORA-issued, shows illustrative scopes, and says provider integration secrets are managed by authorized TEKORA operators. Never show provider secrets in a customer credential inspector. Further design work must explain provider-side revocation/verification and what catalog metadata changes when provider capability or access changes. The participant's expectation of an API catalogue update remains unclear.
 
-**Retest B with P-01:** The participant correctly distinguished the customer token from the provider credential and identified reveal/copy, audit, revoke and sandbox status. They also noted that the roles permitted to reveal it are unspecified. Add explicit role/permission details and retest with other participants.
+**Retest B with P-01:** The participant correctly distinguished the customer token from the provider credential and identified reveal/copy, audit, revoke and sandbox status. The concept states reveal requires permission, is audited, and request history redacts secrets. The participant noted that the specific customer roles permitted to reveal it are unspecified. Define the organization/project role mapping under IAM and retest with other participants.
 
 ### Task 3 — Unknown provider outcome and safe recovery
 
@@ -79,7 +79,7 @@ The participant identified API documentation completeness, credential scope/revo
 
 ## Implications and evidence status
 
-This session surfaced two high-value design risks: sandbox labeling can be read as an overall API/product limitation, and “API credential” can refer either to a customer credential or an underlying provider secret. The revised concepts addressed these issues for P-01 on retest, but a static screen cannot validate responsive behavior, keyboard access, screen-reader semantics, theme changes or actual revocation. The findings are qualitative signals from P-01 only; they do not approve personas, product scope, provider capability or design.
+This session surfaced two high-value design risks: sandbox labeling can be read as an overall API/product limitation, and “API credential” can refer either to a customer credential or an underlying provider secret. The revised concepts addressed these issues for P-01 on retest and clarified audited, permission-gated reveal and request-history redaction; exact role mapping still needs definition. A static screen cannot validate responsive behavior, keyboard access, screen-reader semantics, theme changes or actual revocation. The findings are qualitative signals from P-01 only; they do not approve personas, product scope, provider capability or design.
 
 **Phase 03 remains PARTIAL.** Recruit 4–7 additional consenting participants per the study protocol, capture time/confidence and accessibility/device context, synthesize findings into design revisions and retest. Product/design owner review and the documented responsive, accessibility, theme and typography verification remain open.
 
