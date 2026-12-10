@@ -19,7 +19,11 @@ The task asked the participant to set up a project for safe API testing, identif
 
 **Observation:** The participant read the sandbox framing as potentially limiting product/API coverage. Search was expected to lead to the complete documentation page, not a fragment or sandbox-only documentation subset.
 
-**Design follow-up / prototype change:** The DEV-01 concept now presents the full API reference structure (endpoints, auth/scopes, examples and response codes), says search opens the full reference, and lists sandbox/live modes and provider constraints per API. Live support remains conditional on verified provider capability and approval. This change has not been retested with P-01 or others.
+**Design follow-up / prototype change:** The DEV-01 concept now presents the full API reference structure (endpoints, auth/scopes, examples and response codes), says search opens the full reference, and lists sandbox/live modes and provider constraints per API. Live support remains conditional on verified provider capability and approval.
+
+**Retest A with P-01:** The participant expected a complete API reference after selecting a search result and correctly read mode support as API-specific, including sandbox-only, both, or live access subject to approval. This matches the revised concept. The retest is one participant's interpretation, not general validation.
+
+**Retest A2 with P-01:** After the full-page visual refinement, the participant reviewed the updated concept and said, “Looks complete.” This closes the participant's completeness concern for this static illustration. It does not establish provider-specific documentation completeness or general usability; those require actual API contracts and broader user evidence.
 
 ### Task 2 — Credential scope and revocation
 
@@ -29,7 +33,9 @@ The participant described a “dedicated least-privileged API token,” checking
 
 **Observation:** The concept depicts a customer-facing sandbox credential with TEKORA reveal/revoke controls. The participant described a provider-held integration secret and provider-dashboard revocation. These are different credentials, actors and control planes. No provider token was exposed or used in the concept. The expected relationship between token revocation and API catalogue updates remains unclear.
 
-**Design follow-up / prototype change:** The DEV-02 concept now labels the credential as TEKORA-issued, shows illustrative scopes, and says provider integration secrets are managed by authorized TEKORA operators. Never show provider secrets in a customer credential inspector. Further design work must explain provider-side revocation/verification and what catalog metadata changes when provider capability or access changes. The participant's expectation of an API catalogue update remains unclear. The copy change has not been retested.
+**Design follow-up / prototype change:** The DEV-02 concept now labels the credential as TEKORA-issued, shows illustrative scopes, and says provider integration secrets are managed by authorized TEKORA operators. Never show provider secrets in a customer credential inspector. Further design work must explain provider-side revocation/verification and what catalog metadata changes when provider capability or access changes. The participant's expectation of an API catalogue update remains unclear.
+
+**Retest B with P-01:** The participant correctly distinguished the customer token from the provider credential and identified reveal/copy, audit, revoke and sandbox status. The concept states reveal requires permission, is audited, and request history redacts secrets. The participant noted that the specific customer roles permitted to reveal it are unspecified. Define the organization/project role mapping under IAM and retest with other participants.
 
 ### Task 3 — Unknown provider outcome and safe recovery
 
@@ -57,9 +63,17 @@ For an unmatched settlement, the participant would verify the settlement referen
 
 **Observation:** Strong stated safeguards for this synthetic finance exception. This single response does not validate the screen or operational policy with finance users generally.
 
+### Task 6 — Public service offer (PUB-02 / J-01)
+
+**Outcome:** COMPLETED independently.
+
+The participant would establish the actual operator, accountable service/support parties, scope, eligibility, requirements, geographic coverage, terms, implementation timeline, escalation path, security/privacy/data responsibilities and an authorized provider. They would treat any amount as indicative until the authorized operator confirms it as approved, and would not quote, invoice or collect payment from the displayed amount alone. Their next actions were to contact the operator through an official channel, request complete documentation, verify the amount and written pricing approval, confirm contractual responsibilities, and obtain authorization before proceeding.
+
+**Observation:** The participant used the concept's unconfirmed operator and quote-required status appropriately and required verification before commercial commitment. This is one participant's stated response.
+
 ### Remaining tasks
 
-**MISSING:** the distinct PUB-02/J-01 public offer-evaluation task, time/confidence measures, a complete structured observation sheet, synthesis, design iteration and retest. The CUS-01 setup task remained partial and DEV-02 did not match the displayed customer-token concept. No other participant sessions have been run.
+**MISSING:** time/confidence measures, structured observation measures for every task, independent accessibility/device contexts, synthesis across a larger sample and broader retest. The CUS-01 setup task remained partial. No other participant sessions have been run.
 
 ### Session wrap-up
 
@@ -67,9 +81,9 @@ The participant identified API documentation completeness, credential scope/revo
 
 ## Implications and evidence status
 
-This session surfaces two high-value design risks: sandbox labeling can be read as an overall API/product limitation, and “API credential” can refer either to a customer credential or an underlying provider secret. A static screen cannot validate responsive behavior, keyboard access, screen-reader semantics, theme changes or actual revocation. The findings are qualitative signals from P-01 only; they do not approve personas, product scope, provider capability or design.
+This session surfaced two high-value design risks: sandbox labeling can be read as an overall API/product limitation, and “API credential” can refer either to a customer credential or an underlying provider secret. The revised concepts addressed these issues for P-01 on retest and clarified audited, permission-gated reveal and request-history redaction; exact role mapping still needs definition. A static screen cannot validate responsive behavior, keyboard access, screen-reader semantics, theme changes or actual revocation. The findings are qualitative signals from P-01 only; they do not approve personas, product scope, provider capability or design.
 
-**Phase 03 remains PARTIAL.** Complete the distinct public-offer task, recruit 4–7 additional consenting participants per the study protocol, and synthesize findings into design revisions and retest. Product/design owner review and the documented responsive, accessibility, theme and typography verification remain open.
+**Phase 03 remains PARTIAL.** Recruit 4–7 additional consenting participants per the study protocol, capture time/confidence and accessibility/device context, synthesize findings into design revisions and retest. Product/design owner review and the documented responsive, accessibility, theme and typography verification remain open.
 
 ## Publication status
 

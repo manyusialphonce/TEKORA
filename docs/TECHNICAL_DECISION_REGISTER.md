@@ -148,18 +148,18 @@ Use the following template for every decision:
 
 | ID | Decision | Recommended direction | State |
 |---|---|---|---|
-| DEC-TECH-001 | Application topology | Modular monolith | PROPOSED |
-| DEC-TECH-002 | Frontend framework | Next.js + React + TypeScript | PROPOSED |
-| DEC-TECH-003 | Backend framework | Java LTS + Spring Boot + Maven | PROPOSED |
-| DEC-TECH-004 | Primary database | PostgreSQL | PROPOSED |
-| DEC-TECH-005 | Cache/coordination | Redis only for proven use cases | PROPOSED |
-| DEC-TECH-006 | Async messaging | RabbitMQ when needed | PROPOSED |
-| DEC-TECH-007 | API style | REST + OpenAPI | PROPOSED |
-| DEC-TECH-008 | Event consistency | Outbox/inbox + versioned events | PROPOSED |
-| DEC-TECH-009 | Local environment | Docker Compose for disposable dependencies | PROPOSED |
-| DEC-TECH-010 | CI | GitHub Actions | PROPOSED |
-| DEC-TECH-011 | E2E browser tests | Playwright | PROPOSED |
-| DEC-TECH-012 | Observability | OpenTelemetry-compatible instrumentation | PROPOSED |
+| DEC-TECH-001 | Application topology | Modular monolith | APPROVED conceptual baseline |
+| DEC-TECH-002 | Frontend framework | Next.js + React + TypeScript | APPROVED conceptual baseline; exact versions pinned in Phase 05 |
+| DEC-TECH-003 | Backend framework | Java LTS + Spring Boot + Maven | APPROVED conceptual baseline; exact versions pinned in Phase 05 |
+| DEC-TECH-004 | Primary database | PostgreSQL | APPROVED conceptual baseline; hosting remains undecided |
+| DEC-TECH-005 | Cache/coordination | Redis only for proven use cases | APPROVED conditional; omit absent measured need |
+| DEC-TECH-006 | Async messaging | RabbitMQ when needed | APPROVED conditional; omit absent measured need |
+| DEC-TECH-007 | API style | REST + OpenAPI | APPROVED conceptual baseline; schemas remain contract work |
+| DEC-TECH-008 | Event consistency | Outbox/inbox + versioned events | APPROVED pattern; schemas/transport remain open |
+| DEC-TECH-009 | Local environment | Docker Compose for disposable dependencies | APPROVED for local/test only |
+| DEC-TECH-010 | CI | GitHub Actions | APPROVED baseline; hardening remains |
+| DEC-TECH-011 | E2E browser tests | Playwright | APPROVED baseline; suite remains phase-scoped |
+| DEC-TECH-012 | Observability | OpenTelemetry-compatible instrumentation | APPROVED baseline; data/cost controls remain |
 | DEC-TECH-013 | Cloud/hosting provider | Compare based on region, legal terms, cost and exit | PENDING |
 | DEC-TECH-014 | Identity provider/build-vs-buy | OIDC-compatible; complete threat and cost review | PENDING |
 | DEC-TECH-015 | DNS/domain provider | Verified ownership, API, region and contractual route | BLOCKED |
@@ -185,7 +185,7 @@ OpenCode may not:
 
 ## 9. Approval record
 
-No technical decision in this document is APPROVED merely by being written here. Before Phase 05 Platform Foundation, the owner must approve the minimum stack decisions and the deployment/security boundaries. The owner may approve the recommended baseline as a set or request evidence-backed alternatives.
+Technical baseline approval record: on 2026-12-10, after the Phase 04 package was presented, the owner instructed “complete push and continue with next phase.” This is recorded as approval to proceed with DEC-TECH-001–012 at the conceptual baseline level and to open Phase 05. It does not approve exact versions, identity provider/build-buy, hosting/provider, DNS/payment routes, production topology, or paid resources.
 
  
 ## 10. Pricing strategy decision
@@ -195,3 +195,7 @@ The mandatory 22-category pricing and freemium strategy is defined in `docs/PROD
 **Required architecture:** versioned price books and immutable price snapshots; benchmark/provider cost evidence; FX snapshots; SKU-level margin policies; free-tier/trial/credit entitlements; usage budgets and spend caps; price approvals; price-change notices; promotions; and separate billing components for provider pass-through, TEKORA fees, taxes and payment/payout fees.
 
 **Decision status:** pricing capability requirements are mandatory for design. All TEKORA retail prices, discounts, margins, free quotas and payment fees remain unapproved until market, supplier, finance and legal validation.
+
+## 11. Phase 04 architecture package cross-reference
+
+The proposed platform boundaries, logical ERD, API/event strategy, threat inventory, and deployment/recovery/cost evidence requirements are maintained in `docs/architecture/PHASE_04_PLATFORM_ARCHITECTURE.md`, `docs/architecture/PHASE_04_THREAT_MODEL.md`, and `docs/architecture/PHASE_04_DEPLOYMENT_RECOVERY_COST.md`. These documents do not change approval status: DEC-TECH-001–012 remain PROPOSED; DEC-TECH-013/014/017/018 remain PENDING; DEC-TECH-015/016 remain BLOCKED. Phase 05 requires explicit owner decisions and evidence listed in the Phase 04 report.

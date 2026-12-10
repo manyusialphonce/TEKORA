@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="900" viewBox="0 0 390 900" role="img" aria-labelledby="title desc">
+  <title id="title">TEKORA mobile API reference concept</title>
+  <desc id="desc">A synthetic mobile API documentation page. Provider capabilities and examples are placeholders requiring provider evidence. This is a static design concept, not a working API or production UI.</desc>
+  <defs><style>
+    .canvas{fill:#f4f6fa}.surface{fill:#fff}.nav{fill:#f8f9fc}.line{stroke:#d5dae4;stroke-width:1}.ink{fill:#172033}.muted{fill:#5b6577}.blue{fill:#244ad6}.pale{fill:#eef2ff}.amber{fill:#8d3c09}.paleAmber{fill:#fff4e8}.control{fill:#fff;stroke:#667085;stroke-width:1.5}.panel{fill:#fff;stroke:#d5dae4;stroke-width:1.5}.mono{font:12px monospace}.tiny{font:12px Arial,sans-serif}.small{font:14px Arial,sans-serif}.label{font:700 10px Arial,sans-serif;letter-spacing:.04em}.heading{font:700 21px Arial,sans-serif}.bold{font-weight:700}
+  </style></defs>
+  <rect width="390" height="900" class="canvas"/>
+  <rect width="390" height="52" class="nav"/><path d="M0 52H390" class="line"/>
+  <text x="16" y="32" class="small bold ink">TEKORA</text><text x="276" y="32" class="tiny blue">Developer Hub</text>
+  <text x="16" y="78" class="tiny muted">APIs / Service Status API / v1</text>
+  <text x="16" y="110" class="heading ink">Service Status API</text>
+  <text x="16" y="133" class="tiny muted">Version v1 · complete reference · synthetic example</text>
+  <rect x="16" y="149" width="358" height="94" rx="8" class="pale"/>
+  <text x="30" y="172" class="small bold ink">Environment support</text>
+  <text x="30" y="193" class="tiny ink">This API's Sandbox/Live support, approval and</text>
+  <text x="30" y="211" class="tiny ink">limitations show provider evidence and checked date.</text>
+  <text x="30" y="231" class="tiny muted">Do not assume support is shared across APIs.</text>
+  <text x="16" y="276" class="label muted">ON THIS PAGE</text>
+  <text x="16" y="298" class="tiny blue">Overview · Endpoints · Auth · Examples · Errors</text>
+  <rect x="16" y="313" width="358" height="156" rx="8" class="panel"/>
+  <text x="30" y="338" class="small bold ink">Overview</text>
+  <text x="30" y="361" class="tiny ink">Read the current service status for a supported</text>
+  <text x="30" y="379" class="tiny ink">service. Confirm scope and region availability.</text>
+  <path d="M30 393H360" class="line"/>
+  <text x="30" y="416" class="small bold ink">Endpoints and methods</text>
+  <text x="30" y="440" class="mono blue">GET /v1/status</text>
+  <text x="30" y="458" class="mono blue">GET /v1/status/{service}</text>
+  <rect x="16" y="483" width="358" height="115" rx="8" class="panel"/>
+  <text x="30" y="507" class="small bold ink">Authentication and inputs</text>
+  <text x="30" y="530" class="tiny ink">Bearer token · required scope: service.read</text>
+  <text x="30" y="550" class="tiny ink">Query: region (optional)</text>
+  <text x="30" y="570" class="tiny ink">Header: Accept: application/json</text>
+  <text x="30" y="588" class="tiny muted">Use only scopes and headers in the selected API reference.</text>
+  <rect x="16" y="612" width="358" height="127" rx="8" class="panel"/>
+  <text x="30" y="636" class="small bold ink">Request and response examples</text>
+  <text x="30" y="658" class="mono muted">GET /v1/status?region=TZ</text>
+  <text x="30" y="683" class="mono ink">200 {"status":"operational"}</text>
+  <text x="30" y="709" class="tiny muted">Examples are illustrative; check this API's schema.</text>
+  <text x="30" y="729" class="tiny muted">Never use example credentials for Live access.</text>
+  <rect x="16" y="753" width="358" height="105" rx="8" class="paleAmber"/>
+  <text x="30" y="778" class="small bold amber">Errors, limits and versioning</text>
+  <text x="30" y="800" class="tiny ink">Response codes · error meanings · retry guidance</text>
+  <text x="30" y="820" class="tiny ink">Rate limits · version lifecycle · integration guide</text>
+  <text x="30" y="842" class="tiny ink">Provider limits, evidence source and approval status</text>
+  <text x="16" y="882" class="tiny muted">Mobile concept · check 320px, 200% zoom, assistive tech</text>
+</svg>
