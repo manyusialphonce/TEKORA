@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Service Status API v1 — TEKORA prototype</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #f7f8fc;
+      --surface: #ffffff;
+      --surface-muted: #eef2ff;
+      --ink: #172033;
+      --muted: #475467;
+      --link: #244ad6;
+      --border: #667085;
+      --divider: #d5dae4;
+      --code: #f2f4f7;
+      --notice: #fff4e8;
+      --notice-ink: #8d3c09;
+      --focus: #175cd3;
+      --shadow: 0 1px 2px rgb(16 24 40 / 8%);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --canvas: #101828;
+      --surface: #1d2939;
+      --surface-muted: #344054;
+      --ink: #f2f4f7;
+      --muted: #d0d5dd;
+      --link: #84adff;
+      --border: #7f8b9c;
+      --divider: #475467;
+      --code: #101828;
+      --notice: #422a12;
+      --notice-ink: #fedf89;
+      --focus: #84adff;
+      --shadow: 0 1px 2px rgb(0 0 0 / 30%);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root[data-theme="system"] {
+        color-scheme: dark;
+        --canvas: #101828;
+        --surface: #1d2939;
+        --surface-muted: #344054;
+        --ink: #f2f4f7;
+        --muted: #d0d5dd;
+        --link: #84adff;
+        --border: #7f8b9c;
+        --divider: #475467;
+        --code: #101828;
+        --notice: #422a12;
+        --notice-ink: #fedf89;
+        --focus: #84adff;
+        --shadow: 0 1px 2px rgb(0 0 0 / 30%);
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); }
+    a { color: var(--link); text-underline-offset: .15em; }
+    a:hover { text-decoration-thickness: .14em; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .skip { position: absolute; z-index: 2; top: .5rem; left: .5rem; transform: translateY(-180%); background: var(--surface); padding: .6rem .8rem; border-radius: .4rem; }
+    .skip:focus { transform: none; }
+    .topbar { display: flex; align-items: center; gap: 1rem; min-height: 3.5rem; padding: .65rem max(1rem, calc((100vw - 78rem) / 2)); background: var(--surface); border-bottom: 1px solid var(--divider); }
+    .brand { font-weight: 750; letter-spacing: -.02em; }
+    .topbar a { text-decoration: none; }
+    .topbar nav { display: flex; gap: 1rem; margin-left: auto; }
+    .theme { display: flex; align-items: center; gap: .45rem; }
+    select, input { color: var(--ink); background: var(--surface); border: 1.5px solid var(--border); border-radius: .4rem; font: inherit; padding: .45rem .6rem; }
+    .crumbs { max-width: 78rem; margin: 1.1rem auto .8rem; padding: 0 1rem; color: var(--muted); font-size: .9rem; }
+    .crumbs ol { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0; padding: 0; }
+    .crumbs li + li::before { content: "/"; margin-right: .5rem; color: var(--muted); }
+    .shell { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.25rem; max-width: 78rem; margin: 0 auto 3rem; padding: 0 1rem; align-items: start; }
+    aside, main { min-width: 0; }
+    .sidecard, .card { background: var(--surface); border: 1px solid var(--divider); border-radius: .7rem; box-shadow: var(--shadow); }
+    .sidecard { position: sticky; top: .8rem; padding: 1rem; }
+    .sidecard h2 { margin: 0 0 .7rem; font-size: 1rem; }
+    .sidecard ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .25rem; }
+    .sidecard a { display: block; padding: .35rem .5rem; border-radius: .35rem; text-decoration: none; }
+    .sidecard a:hover, .sidecard a:focus-visible { background: var(--surface-muted); }
+    .content { max-width: 58rem; }
+    .hero { padding: .35rem 0 1rem; }
+    .eyebrow { color: var(--muted); font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.55rem); letter-spacing: -.035em; line-height: 1.15; margin: .35rem 0 .5rem; }
+    h2 { font-size: 1.35rem; letter-spacing: -.015em; margin: 0 0 .65rem; }
+    h3 { font-size: 1rem; margin: 1rem 0 .45rem; }
+    p { margin: .45rem 0 .85rem; }
+    .summary { color: var(--muted); font-size: 1.05rem; max-width: 68ch; }
+    .meta { display: flex; flex-wrap: wrap; gap: .5rem; margin: .85rem 0; }
+    .badge { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 999px; padding: .18rem .6rem; font-size: .82rem; font-weight: 650; }
+    .notice { margin: 1rem 0; padding: .85rem 1rem; border-left: .25rem solid var(--notice-ink); border-radius: .45rem; color: var(--ink); background: var(--notice); }
+    .notice strong { color: var(--notice-ink); }
+    .mode-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+    .mode { border: 1px solid var(--border); border-radius: .55rem; padding: .7rem .8rem; background: var(--surface); }
+    .mode strong { display: block; }
+    .mode small { color: var(--muted); }
+    .card { margin: 1rem 0; padding: 1.1rem clamp(.85rem, 2.5vw, 1.4rem); scroll-margin-top: 1rem; }
+    .card > :last-child { margin-bottom: 0; }
+    .endpoint { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: .55rem .7rem; border: 1px solid var(--border); border-radius: .5rem; background: var(--surface-muted); }
+    .method { font-size: .78rem; font-weight: 800; }
+    code, pre { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; }
+    .endpoint code { overflow-wrap: anywhere; }
+    pre { max-width: 100%; overflow-x: auto; overflow-wrap: anywhere; white-space: pre-wrap; padding: .8rem; border: 1px solid var(--divider); border-radius: .45rem; background: var(--code); color: var(--ink); font-size: .86rem; line-height: 1.5; }
+    .tablewrap { max-width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: .45rem; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: .55rem .65rem; border-bottom: 1px solid var(--divider); vertical-align: top; }
+    th { background: var(--surface-muted); font-size: .9rem; }
+    tr:last-child td { border-bottom: 0; }
+    details { border-top: 1px solid var(--divider); padding: .7rem 0; }
+    summary { cursor: pointer; font-weight: 650; }
+    .muted { color: var(--muted); }
+    .footnote { font-size: .9rem; }
+    footer { max-width: 78rem; margin: 0 auto; padding: 1rem; border-top: 1px solid var(--divider); color: var(--muted); }
+    @media (max-width: 760px) {
+      .shell { grid-template-columns: minmax(0, 1fr); }
+      .sidecard { position: static; }
+      .sidecard ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .topbar { flex-wrap: wrap; }
+      .topbar nav { margin-left: 0; order: 3; width: 100%; }
+      .theme { margin-left: auto; }
+    }
+    @media (max-width: 420px) {
+      .topbar { gap: .7rem; }
+      .topbar nav { gap: .75rem; }
+      .theme label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .sidecard ul { grid-template-columns: minmax(0, 1fr); }
+      .mode-grid { grid-template-columns: minmax(0, 1fr); }
+      .crumbs, .shell { padding-left: .75rem; padding-right: .75rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to documentation</a>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="TEKORA Developer Hub home">TEKORA</a>
+    <nav aria-label="Main navigation"><a href="#overview">API catalog</a><a href="#guides">Guides</a><a href="#changelog">Changelog</a></nav>
+    <div class="theme"><label for="theme">Theme</label><select id="theme" aria-label="Choose color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+  </header>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <ol><li><a href="#overview">APIs</a></li><li><a href="#overview">Service Status API</a></li><li aria-current="page">v1 reference</li></ol>
+  </nav>
+  <div class="shell" id="top">
+    <aside>
+      <nav class="sidecard" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#overview">Overview</a></li><li><a href="#modes">Environments</a></li>
+          <li><a href="#endpoints">Endpoints</a></li><li><a href="#authentication">Authentication</a></li>
+          <li><a href="#parameters">Parameters and headers</a></li><li><a href="#examples">Examples</a></li>
+          <li><a href="#responses">Responses and errors</a></li><li><a href="#limits">Limits and versions</a></li>
+          <li><a href="#guides">Guides</a></li><li><a href="#changelog">Changelog</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <main id="main" class="content">
+      <header class="hero">
+        <div class="eyebrow">Complete API reference · synthetic example</div>
+        <h1>Service Status API</h1>
+        <p class="summary">Read the reported status of supported services. The examples on this page are illustrative and do not represent a live provider integration.</p>
+        <div class="meta"><span class="badge">Version v1</span><span class="badge">REST · JSON</span><span class="badge">Last checked: not verified</span></div>
+      </header>
+      <section class="notice" aria-label="Provider capability notice">
+        <strong>Provider-specific availability.</strong> Each API must show its own Sandbox and Live support, approval requirements, limitations, evidence source and last-checked date. This synthetic example has no verified provider capability. Do not assume all APIs support Live.
+      </section>
+      <section id="modes" class="card" aria-labelledby="modes-title">
+        <h2 id="modes-title">Environment support for this API</h2>
+        <div class="mode-grid">
+          <div class="mode"><strong>Sandbox</strong><small>Support status: not verified in this example</small></div>
+          <div class="mode"><strong>Live</strong><small>Support and approval: not verified in this example</small></div>
+        </div>
+        <p class="footnote muted">Production documentation should replace these placeholders with dated provider evidence and environment-specific base URLs, or clearly state that a mode is unavailable.</p>
+      </section>
+      <section id="overview" class="card" aria-labelledby="overview-title">
+        <h2 id="overview-title">Overview</h2>
+        <p>This example API returns status information for an individual service and a service collection. Confirm regional availability and data freshness in the real provider contract.</p>
+        <p><strong>Base URL:</strong> <code>https://api.example.invalid</code> <span class="muted">(reserved example domain; not a real endpoint)</span></p>
+      </section>
+      <section id="endpoints" class="card" aria-labelledby="endpoints-title">
+        <h2 id="endpoints-title">Endpoints and methods</h2>
+        <h3>List service status</h3>
+        <div class="endpoint"><span class="method">GET</span><code>/v1/status</code></div>
+        <p class="muted">Returns status entries available to the authenticated project.</p>
+        <h3>Read one service status</h3>
+        <div class="endpoint"><span class="method">GET</span><code>/v1/status/{service}</code></div>
+        <p class="muted">Returns the status record for the requested service identifier.</p>
+      </section>
+      <section id="authentication" class="card" aria-labelledby="auth-title">
+        <h2 id="auth-title">Authentication and scopes</h2>
+        <p>Send a TEKORA-issued project token in the authorization header. This example requires the illustrative <code>service.read</code> scope.</p>
+        <pre><code>Authorization: Bearer &lt;YOUR_PROJECT_TOKEN&gt;</code></pre>
+        <p class="muted">Never put a real token in source code, URLs, screenshots or support messages. Provider credentials are separate and are managed by authorized TEKORA operators.</p>
+      </section>
+      <section id="parameters" class="card" aria-labelledby="parameters-title">
+        <h2 id="parameters-title">Parameters and headers</h2>
+        <h3>Query parameters for <code>GET /v1/status</code></h3>
+        <div class="tablewrap" role="region" aria-label="Query parameter table" tabindex="0">
+          <table><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Description</th></tr></thead>
+            <tbody><tr><td><code>region</code></td><td>string</td><td>No</td><td>Optional region filter; availability depends on provider evidence.</td></tr></tbody>
+          </table>
+        </div>
+        <h3>Headers</h3>
+        <ul><li><code>Authorization</code>: Bearer token with the required scope</li><li><code>Accept</code>: <code>application/json</code></li></ul>
+      </section>
+      <section id="examples" class="card" aria-labelledby="examples-title">
+        <h2 id="examples-title">Request and response examples</h2>
+        <h3>Request</h3>
+        <pre><code>curl --request GET \
+  --url 'https://api.example.invalid/v1/status?region=TZ' \
+  --header 'Authorization: Bearer &lt;YOUR_PROJECT_TOKEN&gt;' \
+  --header 'Accept: application/json'</code></pre>
+        <h3>Successful response · <code>200 OK</code></h3>
+        <pre><code>{
+  "data": [{ "service": "example-service", "status": "operational" }],
+  "region": "TZ",
+  "updated_at": "2026-01-01T00:00:00Z"
+}</code></pre>
+        <p class="muted">All payloads and identifiers above are synthetic. Check the actual API schema and status freshness contract before integration.</p>
+      </section>
+      <section id="responses" class="card" aria-labelledby="responses-title">
+        <h2 id="responses-title">Response codes and errors</h2>
+        <div class="tablewrap" role="region" aria-label="Response code table" tabindex="0">
+          <table><thead><tr><th scope="col">Code</th><th scope="col">Meaning</th><th scope="col">Next step</th></tr></thead>
+            <tbody>
+              <tr><td><code>200</code></td><td>Request completed</td><td>Validate the response body and timestamp.</td></tr>
+              <tr><td><code>400</code></td><td>Invalid input</td><td>Check parameter names and formats.</td></tr>
+              <tr><td><code>401</code></td><td>Authentication missing or invalid</td><td>Check token environment and expiry.</td></tr>
+              <tr><td><code>403</code></td><td>Scope or access not allowed</td><td>Review the token scope and project permissions.</td></tr>
+              <tr><td><code>429</code></td><td>Rate limit reached</td><td>Follow the provider's retry guidance; do not retry blindly.</td></tr>
+              <tr><td><code>5xx</code></td><td>Upstream or service error</td><td>Check operation status before retrying to avoid duplicates.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details><summary>Error response example</summary><pre><code>{ "error": { "code": "invalid_request", "message": "Example error" } }</code></pre></details>
+      </section>
+      <section id="limits" class="card" aria-labelledby="limits-title">
+        <h2 id="limits-title">Rate limits, versions and deprecation</h2>
+        <p><strong>Rate limit:</strong> not verified for this synthetic API. The real reference must show provider-confirmed limits, reset behavior and retry guidance.</p>
+        <p><strong>Version:</strong> v1 example. The real reference must provide compatibility policy, deprecation notices, dates and migration steps.</p>
+      </section>
+      <section id="guides" class="card" aria-labelledby="guides-title">
+        <h2 id="guides-title">Integration guide</h2>
+        <ol><li>Confirm that your project is authorized to use this API.</li><li>Choose only an environment the provider supports for this API.</li><li>Use a least-privilege TEKORA project token and keep it secret.</li><li>Validate errors, rate limits and provider-specific recovery before Live use.</li></ol>
+      </section>
+      <section id="changelog" class="card" aria-labelledby="changelog-title">
+        <h2 id="changelog-title">Changelog</h2>
+        <p>This synthetic reference has no verified release history. Production entries should identify version, change, effective date and migration impact.</p>
+      </section>
+      <p class="footnote muted">Design prototype only · no network calls, provider credentials or live API capabilities are present.</p>
+    </main>
+  </div>
+  <footer>TEKORA Developer Hub · synthetic documentation concept · keyboard-accessible native links, details and theme selector</footer>
+  <script>
+    const theme = document.querySelector('#theme');
+    theme.addEventListener('change', () => document.documentElement.dataset.theme = theme.value);
+    document.documentElement.dataset.theme = theme.value;
+  </script>
+</body>
+</html>
