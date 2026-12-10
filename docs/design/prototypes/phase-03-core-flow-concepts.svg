@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040" role="img" aria-labelledby="title desc">
+  <title id="title">TEKORA Phase 03 core flow concepts</title>
+  <desc id="desc">Four low-fidelity desktop screen concepts with synthetic sample content, not live or provider-confirmed data: public offer discovery, customer workspace overview, pending control-number payment and an operations exception with an unknown upstream outcome. This is a design research artifact, not a live product screen.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f4f6fa}.panel{fill:#fff;stroke:#d5dae4;stroke-width:1.5}.nav{fill:#f8f9fc}.ink{fill:#172033}.muted{fill:#5b6577}.line{stroke:#d5dae4;stroke-width:1}.blue{fill:#315efb}.blueText{fill:#244ad6}.paleBlue{fill:#eef2ff}.green{fill:#067647}.paleGreen{fill:#eaf6ef}.amber{fill:#8d3c09}.paleAmber{fill:#fff4e8}.red{fill:#b42318}.paleRed{fill:#fff0ef}.chip{fill:#f2f4f7;stroke:#d5dae4}.card{fill:#fff;stroke:#e1e5ec}.button{fill:#315efb}.buttonText{fill:white}.tiny{font:12px Arial,sans-serif}.small{font:14px Arial,sans-serif}.body{font:16px Arial,sans-serif}.label{font:700 12px Arial,sans-serif;letter-spacing:.06em}.h2{font:700 21px Arial,sans-serif}.h1{font:700 28px Arial,sans-serif}.bold{font-weight:700}
+    </style>
+  </defs>
+  <rect class="bg" width="1600" height="1040"/>
+  <text x="54" y="48" class="h1 ink">TEKORA · Phase 03</text>
+  <text x="54" y="76" class="small muted">Core flow concepts · synthetic sample content only · not a production interface, live data or approved visual system</text>
+
+  <!-- Panel 1: marketplace -->
+  <g transform="translate(48 112)">
+    <rect class="panel" width="730" height="420" rx="12"/>
+    <rect class="nav" width="730" height="52" rx="12"/>
+    <path d="M0 52H730" class="line"/>
+    <text x="24" y="33" class="body bold ink">TEKORA</text>
+    <text x="180" y="33" class="small muted">Services</text><text x="270" y="33" class="small muted">Developers</text><text x="380" y="33" class="small muted">Support</text>
+    <rect x="580" y="12" width="112" height="28" rx="6" class="button"/><text x="604" y="31" class="small buttonText">Sign in</text>
+    <text x="26" y="88" class="tiny muted">MARKETPLACE  /  DEVELOPER TOOLS</text>
+    <text x="26" y="126" class="h1 ink">Developer APIs</text>
+    <text x="26" y="153" class="small muted">Explore a service. Check who operates it, what it includes, and what you need first.</text>
+    <rect x="26" y="173" width="678" height="38" rx="7" fill="#fff" stroke="#c7ceda"/><text x="42" y="198" class="small muted">Search services, products or documentation</text>
+    <rect x="26" y="230" width="426" height="151" rx="9" class="card"/>
+    <rect x="45" y="248" width="119" height="23" rx="11" class="paleGreen"/><text x="57" y="264" class="tiny green bold">SANDBOX AVAILABLE</text>
+    <text x="45" y="300" class="h2 ink">API access and webhooks</text>
+    <text x="45" y="325" class="small muted">Create a project-scoped sandbox key and inspect deterministic events.</text>
+    <text x="45" y="350" class="tiny muted">Operator and live access eligibility are shown before ordering.</text>
+    <rect x="474" y="230" width="230" height="151" rx="9" class="paleBlue"/>
+    <text x="493" y="260" class="label blueText">BEFORE YOU START</text>
+    <text x="493" y="289" class="small ink">Requires an organization</text>
+    <text x="493" y="313" class="small ink">Sandbox only at this stage</text>
+    <text x="493" y="337" class="small ink">No live price published</text>
+    <text x="493" y="365" class="tiny blueText bold">View details  →</text>
+    <text x="26" y="407" class="tiny muted">PUB-02 · disclose delivery, evidence, prerequisites and price status before quote/order</text>
+  </g>
+
+  <!-- Panel 2: workspace -->
+  <g transform="translate(822 112)">
+    <rect class="panel" width="730" height="420" rx="12"/>
+    <rect class="nav" width="730" height="52" rx="12"/>
+    <path d="M0 52H730" class="line"/>
+    <text x="22" y="32" class="small bold ink">Example workspace ▾</text><text x="205" y="32" class="small muted">Example project ▾</text><text x="355" y="32" class="small muted">Production (sample)</text>
+    <rect x="560" y="12" width="142" height="28" rx="6" class="chip"/><text x="579" y="31" class="tiny muted">⌕  Search workspace</text>
+    <rect x="0" y="53" width="162" height="367" class="nav"/>
+    <path d="M162 53V420" class="line"/>
+    <text x="20" y="87" class="label muted">PROJECT</text>
+    <text x="20" y="119" class="small bold blueText">Overview</text><text x="20" y="151" class="small muted">Resources</text><text x="20" y="183" class="small muted">Deployments</text><text x="20" y="215" class="small muted">Usage &amp; budgets</text><text x="20" y="247" class="small muted">Activity</text><text x="20" y="279" class="small muted">Support</text>
+    <text x="188" y="91" class="h2 ink">Project overview · sample</text>
+    <text x="188" y="115" class="tiny muted">Illustrative state only · not an observed account or provider status</text>
+    <rect x="188" y="134" width="514" height="66" rx="8" class="paleAmber"/>
+    <text x="205" y="160" class="small amber bold">Sample: 1 operation is still being verified</text>
+    <text x="205" y="182" class="tiny amber">Payment confirmation is pending. No service activation is shown as complete.</text>
+    <rect x="188" y="218" width="246" height="106" rx="8" class="card"/><text x="205" y="245" class="label muted">SAMPLE ACTIVE RESOURCES</text><text x="205" y="283" class="h2 ink">2</text><text x="244" y="283" class="small muted">illustrative only</text>
+    <rect x="449" y="218" width="253" height="106" rx="8" class="card"/><text x="466" y="245" class="label muted">SAMPLE ACTIVITY</text><text x="466" y="275" class="small ink">Example deployment · succeeded</text><text x="466" y="299" class="tiny muted">Illustrative event · not provider-confirmed</text>
+    <text x="188" y="355" class="small ink bold">Next safe action</text><text x="188" y="380" class="small muted">Open the pending order to review its payment and fulfilment timelines.</text>
+    <text x="20" y="407" class="tiny muted">CUS-02 · scope and source are visible; no invented metrics</text>
+  </g>
+
+  <!-- Panel 3: payment -->
+  <g transform="translate(48 566)">
+    <rect class="panel" width="730" height="420" rx="12"/>
+    <text x="26" y="40" class="tiny muted">SAMPLE BILLING FLOW  /  ORDER ID EXAMPLE-01</text>
+    <text x="26" y="78" class="h1 ink">Payment pending</text>
+    <text x="26" y="105" class="small muted">Illustrative flow only. No real control number or payment is represented.</text>
+    <rect x="26" y="128" width="420" height="144" rx="9" class="paleAmber"/>
+    <text x="48" y="158" class="label amber">CONTROL NUMBER</text>
+    <text x="48" y="193" class="h2 ink">SAMPLE-REFERENCE</text>
+    <text x="48" y="221" class="small ink">Example amount: TZS 85,000</text>
+    <text x="48" y="247" class="small ink">Example expiry · synthetic only</text>
+    <rect x="470" y="128" width="234" height="144" rx="9" class="card"/>
+    <text x="490" y="158" class="label muted">PAYMENT ATTEMPT</text>
+    <circle cx="498" cy="190" r="6" fill="#b54708"/><text x="514" y="195" class="small amber bold">Pending verification</text>
+    <text x="490" y="222" class="tiny muted">We’ll update this view when</text><text x="490" y="240" class="tiny muted">provider evidence is confirmed.</text>
+    <text x="26" y="311" class="label muted">LIFECYCLE</text>
+    <circle cx="43" cy="340" r="7" fill="#067647"/><path d="M50 340H216" stroke="#067647" stroke-width="2"/><circle cx="226" cy="340" r="7" fill="#b54708"/><path d="M233 340H400" stroke="#d5dae4" stroke-width="2"/><circle cx="410" cy="340" r="7" fill="#d5dae4"/>
+    <text x="26" y="366" class="tiny muted">Order created</text><text x="197" y="366" class="tiny amber">Payment pending</text><text x="382" y="366" class="tiny muted">Provisioning</text>
+    <text x="26" y="397" class="tiny muted">CUS-04 · an issued reference is not a receipt or proof of settlement</text>
+  </g>
+
+  <!-- Panel 4: operations unknown -->
+  <g transform="translate(822 566)">
+    <rect class="panel" width="730" height="420" rx="12"/>
+    <text x="24" y="38" class="tiny muted">SAMPLE OPERATIONS CASE  /  CASE ID EXAMPLE-02</text>
+    <text x="24" y="76" class="h1 ink">Upstream outcome unknown</text>
+    <rect x="24" y="94" width="682" height="61" rx="8" class="paleRed"/>
+    <text x="42" y="119" class="small red bold">Do not retry yet</text><text x="42" y="140" class="tiny red">Illustrative timeout after submission. A real case needs verified provider evidence.</text>
+    <rect x="24" y="173" width="325" height="78" rx="8" class="card"/><text x="42" y="198" class="label muted">TEKORA FULFILMENT</text><text x="42" y="230" class="body amber bold">UNKNOWN · needs reconciliation</text>
+    <rect x="367" y="173" width="339" height="78" rx="8" class="card"/><text x="385" y="198" class="label muted">SAMPLE PROVIDER OBSERVATION</text><text x="385" y="230" class="body ink">No verified response · sample</text>
+    <text x="24" y="281" class="label muted">RECENT EVENTS</text>
+    <circle cx="33" cy="307" r="4" fill="#315efb"/><text x="48" y="312" class="tiny ink">Sample · create request submitted · correlation EXAMPLE</text>
+    <circle cx="33" cy="333" r="4" fill="#b54708"/><text x="48" y="338" class="tiny ink">Sample · timeout · no provider status confirmed</text>
+    <circle cx="33" cy="359" r="4" fill="#667085"/><text x="48" y="364" class="tiny muted">Next: query provider state, then decide whether retry is safe</text>
+    <rect x="24" y="378" width="159" height="28" rx="6" class="button"/><text x="43" y="397" class="tiny buttonText">Reconcile status</text>
+    <rect x="194" y="378" width="91" height="28" rx="6" fill="#f2f4f7" stroke="#d5dae4"/><text x="216" y="397" class="tiny muted">Runbook</text>
+    <rect x="596" y="378" width="110" height="28" rx="6" fill="#f2f4f7" stroke="#d5dae4"/><text x="621" y="397" class="tiny muted">Retry disabled</text>
+  </g>
+</svg>

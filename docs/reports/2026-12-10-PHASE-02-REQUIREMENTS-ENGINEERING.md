@@ -37,7 +37,7 @@ The pre-existing untracked `docs/reports/2026-12-10-PHASE-00-REPOSITORY-AUDIT.md
 - Manual inspection confirmed category headings CAT-01 through CAT-22 are present in order.
 - Manual inspection confirmed shared requirements PLT-001–PLT-025, workflows WF-01–WF-18, and trace references to test, risk and decision registers.
 - Checked all eight IDs reserved by `docs/DEVELOPER_FREE_DOMAIN_PROGRAM.md`; each remains in the baseline with its special scope preserved.
-- `git diff --check` and exact changed-file review are still required before commit; no product tests/build/lint/typecheck were run because this is documentation-only and the Phase 00 audit found no application/test suite.
+- `git diff --check` and exact changed-file review passed before the Phase 02 commit; no product tests/build/lint/typecheck were run because this was documentation-only and the Phase 00 audit found no application/test suite.
 - No external provider, legal, customer-demand, price, UX, accessibility, security, performance or operational verification occurred.
 
 ## 6. Security, privacy, performance, accessibility and reliability
@@ -56,9 +56,9 @@ No named requirement owner is assigned because the repository provides roles but
 
 ## 8. Documentation, change review and commit status
 
-README points to the draft and records the approval gate. Blueprint Section 40 records the additive baseline and pending status. No module README applies. No database/API/configuration/runtime effect exists. The Phase 00 report remains untouched.
+README points to the accepted baseline and records Phase 02 as DONE. Blueprint Section 40 records baseline acceptance. No module README applies. No database/API/configuration/runtime effect exists. The Phase 00 report remains untouched.
 
-This report and the Phase 02 baseline are being committed locally before the authorized push attempt. The previous Phase 01 push attempt failed because GitHub HTTPS authentication could not obtain a username in this environment; no credential was requested or added.
+**Commit:** `2e19437` (`docs(phase-02): approve requirements baseline`). The authorized push attempt for Phase 01 and Phase 02 failed because GitHub HTTPS authentication could not obtain a username in this environment; no credential was requested or added.
 
 ## 9. Exit-gate recommendation
 
