@@ -1,6 +1,6 @@
 # Phase 03 — Formative Usability Study Protocol
 
-**Status:** PROPOSED protocol; one consented P-01 developer-context session is in progress with partial task observations. No other participants have been recruited.
+**Status:** PROPOSED protocol; one consented P-01 developer-context chat session is complete with incomplete protocol coverage. No other participants have been recruited.
 **Purpose:** Find comprehension and workflow problems in the Phase 03 concepts. This is formative design research, not market-segment validation or a usability benchmark.
 
 ## Scope and safeguards
@@ -47,4 +47,4 @@ Treat any critical misunderstanding of payment verification, duplicate-safe retr
 
 ## Evidence status
 
-Partial notes from P-01 are in [`../reports/2026-12-10-PHASE-03-FORMATIVE-SESSION-01.md`](../reports/2026-12-10-PHASE-03-FORMATIVE-SESSION-01.md). The session is unfinished; remaining tasks, 4–7 additional participants, complete analysis, design revisions and retest are **MISSING**. The protocol authorizes no participant outreach on the user's behalf; the product/design owner must arrange additional participants and approve the privacy/retention handling before sessions.
+Partial protocol coverage from P-01 is recorded in [`../reports/2026-12-10-PHASE-03-FORMATIVE-SESSION-01.md`](../reports/2026-12-10-PHASE-03-FORMATIVE-SESSION-01.md). The distinct public-offer task, 4–7 additional participants, complete analysis, design revisions and retest are **MISSING**. The protocol authorizes no participant outreach on the user's behalf; the product/design owner must arrange additional participants and approve the privacy/retention handling before sessions.
