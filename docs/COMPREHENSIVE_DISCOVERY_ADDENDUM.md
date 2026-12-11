@@ -284,7 +284,7 @@ Likelihood and impact are preliminary qualitative estimates, not measured probab
 
 ## 11. Open decision register
 
-DEC-001 target customer segment; DEC-002 first MVP products/SKUs; DEC-003 primary/backup providers; DEC-004 payment/control-number legal and technical route; DEC-005 .tz registrar route; DEC-006 font family/weights; DEC-007 final light/dark color tokens; DEC-008 tax/invoice model; DEC-009 initial geography/data residency; DEC-010 support hours/severity/SLA; DEC-011 deployment topology/DR targets; DEC-012 retention/deletion schedules; DEC-013 identity verification levels; DEC-014 brand/domain/trademark availability. All remain PENDING until evidence and explicit decision are recorded.
+DEC-001 target customer segment; DEC-002 first MVP products/SKUs — APPROVED on 11 December 2026 by Project Owner (Candidate A: Minimal Control Plane); DEC-003 primary/backup providers; DEC-004 payment/control-number legal and technical route; DEC-005 .tz registrar route; DEC-006 font family/weights; DEC-007 final light/dark color tokens; DEC-008 tax/invoice model; DEC-009 initial geography/data residency — APPROVED on 11 December 2026 by Project Owner (Tanzania initial operating context, no regulated services authorized); DEC-010 support hours/severity/SLA — APPROVED on 11 December 2026 by Project Owner (business-hours email support, no numeric SLA); DEC-011 deployment topology/DR targets; DEC-012 retention/deletion schedules; DEC-013 identity verification levels; DEC-014 brand/domain/trademark availability. DEC-002/009/010 are approved; all others remain PENDING until evidence and explicit decision are recorded.
 
 ## 12. Evidence record template
 
