@@ -24,15 +24,15 @@ Repository baseline: documentation-only in the inspected audit; no application s
 
 | Deliverable | Evidence | Status |
 |---|---|---|
-| Platform topology and bounded-context map | `docs/architecture/PHASE_04_PLATFORM_ARCHITECTURE.md` §3 | PROPOSED |
-| Logical ERD and invariants | Same, §3.4 | PROPOSED; physical schema intentionally absent |
-| API/event boundaries and provider capability model | Same, §§3.5–3.6 | PROPOSED; endpoint schemas/provider mappings TBD |
-| Threat model | `docs/architecture/PHASE_04_THREAT_MODEL.md` | PARTIAL; first-pass design risks, not security assessment |
-| Deployment/recovery/observability/cost plan | `docs/architecture/PHASE_04_DEPLOYMENT_RECOVERY_COST.md` | PARTIAL; no provider/cost/SLO evidence |
-| ADR/decision status | Phase architecture doc §4 and Technical Decision Register | PROPOSED/PENDING/BLOCKED; no owner approvals implied |
+| Platform topology and bounded-context map | `docs/architecture/PHASE_04_PLATFORM_ARCHITECTURE.md` §3 | DESIGN-READY |
+| Logical ERD and invariants | Same, §3.4 | DESIGN-READY; physical schema intentionally absent |
+| API/event boundaries and provider capability model | Same, §§3.5–3.6 | DESIGN-READY; endpoint schemas/provider mappings TBD |
+| Threat model | `docs/architecture/PHASE_04_THREAT_MODEL.md` | DESIGN-READY (13 threats); NEEDS VERIFICATION (THR-13/17/18) |
+| Deployment/recovery/observability/cost plan | `docs/architecture/PHASE_04_DEPLOYMENT_RECOVERY_COST.md` | DESIGN-READY; provider/cost/SLO decisions Phase 05 |
+| ADR/decision status | Phase architecture doc §4 and Technical Decision Register | DEC-TECH-001–012 APPROVED conceptual baseline; others PENDING/BLOCKED |
 | Phase 03 carry-forward | Phase 03 report and Blueprint Section 41 | Recorded; remains PARTIAL |
 
-**Acceptance criteria for this architecture package:** logical contexts and ownership boundaries are explicit; customer and operator scopes and trust boundaries are visible; independent commercial/financial/fulfilment state is preserved; provider uncertainty has a reconciliation path; API/event contracts are labeled candidate; security, data governance, operational recovery and cost evidence are addressed; and unresolved decisions have status/owner action. These documentation criteria are met at proposal level. The Phase 04 exit criterion—owner-approved architecture and stack—is not met.
+**Acceptance criteria for this architecture package:** logical contexts and ownership boundaries are explicit; customer and operator scopes and trust boundaries are visible; independent commercial/financial/fulfilment state is preserved; provider uncertainty has a reconciliation path; API/event contracts are labeled candidate; security, data governance, operational recovery and cost evidence are addressed; and unresolved decisions have status/owner action. These documentation criteria are met at design-ready level. DEC-TECH-001–012 are approved at the conceptual baseline level (owner approval recorded 2026-12-10); exact versions, hosting/vendor, and production/provider decisions remain open as Phase 05 owner decisions.
 
 Traceability focus: PLT-001–PLT-024; CAT-01–CAT-22; WF-01–WF-18; TST-001–TST-035; RSK-001–RSK-026; DEC-001–DEC-014; and DEC-TECH-001–018. The category-specific contracts remain discovery work; this architecture does not mark CAT requirements DONE.
 
@@ -57,15 +57,15 @@ No database/API/runtime/config/provider integration effect. No real credentials,
 
 ## 6. Findings and decisions
 
-- **Architecture:** modular-monolith-first is recommended and remains PROPOSED. Redis, RabbitMQ and other infrastructure stay conditional on a demonstrated need.
-- **Stack:** Next.js/React/TypeScript, Java/Spring Boot, PostgreSQL, REST/OpenAPI, Docker Compose, GitHub Actions, Playwright and OpenTelemetry remain proposed options. No exact versions or hosting vendor selected.
-- **Provider and legal evidence:** E1 public documentation is not provider onboarding approval. Payment/control-number, .tz domain, data residency/transfer, pricing/tax and provider contract decisions remain blocked or pending as already recorded.
-- **Phase 03:** three asynchronous developer-context sessions, CUS-01 partial, design-owner review, browser interaction, responsive/accessibility/theme/font/performance checks and broader participant/role coverage remain open.
-- **Implementation:** NOT STARTED and NOT AUTHORIZED by this report.
+- **Architecture:** modular-monolith-first is DEC-TECH-001 APPROVED at the conceptual baseline level. Redis, RabbitMQ and other infrastructure stay conditional on a demonstrated need (DEC-TECH-005/006 APPROVED conditional).
+- **Stack:** DEC-TECH-002–012 APPROVED at the conceptual baseline level (Next.js/React/TypeScript, Java/Spring Boot, PostgreSQL, REST/OpenAPI, Docker Compose, GitHub Actions, Playwright, OpenTelemetry). No exact versions or hosting/vendor selected; exact versions pinned in Phase 05.
+- **Provider and legal evidence:** E1 public documentation is not provider onboarding approval. Payment/control-number, .tz domain, data residency/transfer, pricing/tax and provider contract decisions remain blocked or pending (DEC-TECH-013/014 PENDING; DEC-TECH-015/016 BLOCKED; DEC-TECH-017/018 PENDING).
+- **Phase 03:** three asynchronous developer-context sessions, CUS-01 partial, design-owner review, browser interaction, responsive/accessibility/theme/font/performance checks and broader participant/role coverage remain open as carry-forward.
+- **Implementation:** NOT STARTED and NOT AUTHORIZED by this report. Phase 05 foundation work is authorized at the conceptual baseline level only.
 
 ## 7. Security, privacy, reliability, performance and accessibility review
 
-Security design covers tenant isolation, customer/provider credential separation, webhook integrity/replay, idempotency and UNKNOWN reconciliation, operator dual control, SSRF/dependency risk, data minimization, backups and supply chain. Controls are proposed; none is implemented or security-tested.
+Security design covers tenant isolation, customer/provider credential separation, webhook integrity/replay, idempotency and UNKNOWN reconciliation, operator dual control, SSRF/dependency risk, data minimization, backups and supply chain. 13 threats are DESIGN-READY with controls mapped to mandatory test scenarios (TST-001–TST-035); 3 threats (THR-13, THR-17, THR-18) are NEEDS VERIFICATION pending RPO/RTO evidence, provider-exit analysis and Tanzania PDPC privacy review. Controls are design-level; none is implemented or security-tested.
 
 Privacy and data residency need qualified Tanzania and contractual review. Reliability/recovery objectives, operational support ownership and numeric SLO/RPO/RTO remain NEEDS VERIFICATION. Capacity and cost are not estimated without workload and provider evidence. Accessibility and responsive acceptance are carried forward from Phase 03; no claim of conformance is made.
 
@@ -79,14 +79,17 @@ Privacy and data residency need qualified Tanzania and contractual review. Relia
 
 ## 9. Open decisions, blockers and next actions
 
-1. Owner must review/approve or revise the architecture principles, module map, logical data boundaries and event strategy.
-2. DEC-TECH-001–012 are approved at the conceptual baseline level by the owner's Phase 05 authorization. Hosting/identity are PENDING; DNS/payment routes are BLOCKED; design and DR remain PENDING.
-3. Define MVP scope without narrowing the long-term catalog and define measurable availability, latency, capacity, support and cost limits.
-4. Complete data inventory/privacy/legal review, provider E2–E5 diligence for selected flows, payment/control-number legal classification, .tz route, backup/restore and provider-exit analysis.
-5. Close or explicitly track Phase 03 user research and design validation before implementing customer-facing screens.
-6. Convert the accepted architecture into detailed schemas, endpoint/event contracts, permission matrix, threat acceptance and test plan before Phase 05 foundation work.
+1. DEC-TECH-001–012 are approved at the conceptual baseline level (owner approval recorded 2026-12-10). No further owner approval needed for these items at Phase 05 entry.
+2. DEC-TECH-013 (cloud/hosting provider) and DEC-TECH-018 (production topology/DR) remain PENDING — require provider/legal review, cost/capacity evidence, region and data-residency validation.
+3. DEC-TECH-014 (identity provider build-vs-buy) remains PENDING — requires threat/cost review and recovery/MFA design.
+4. DEC-TECH-015 (DNS/domain provider) and DEC-TECH-016 (payment/control-number provider) remain BLOCKED — require .tz eligibility verification and legal classification/provider evidence.
+5. DEC-TECH-017 (final typography/design tokens) remains PENDING — requires browser/glyph/license/performance/accessibility/owner review (Phase 03 carry-forward).
+6. Define MVP scope without narrowing the long-term catalog; define measurable availability, latency, capacity, support and cost limits.
+7. Complete data inventory/privacy/legal review, provider E2–E5 diligence for selected flows, payment/control-number legal classification, .tz route, backup/restore and provider-exit analysis.
+8. Close or explicitly track Phase 03 user research and design validation before implementing customer-facing screens.
+9. Convert the accepted architecture into detailed schemas, endpoint/event contracts, permission matrix, threat acceptance and test plan before Phase 05 foundation work.
 
 ## 10. Exit-gate recommendation
 
-**Phase 04: DONE** for the approved conceptual architecture baseline and design package. Hosting/identity selection, exact dependency versions, provider/legal/privacy evidence, cost/capacity assumptions, service objectives, RPO/RTO and category-level contracts remain pending for their appropriate work packages. Phase 03 remains PARTIAL with explicit carry-forward. Phase 05 Platform Foundation is authorized to proceed with local/test foundation work; paid/production resources, provider activation and live customer operations remain unauthorized.
+**Phase 04: DONE** — the architecture package (bounded-context map, logical ERD/invariants, API/event boundaries, provider capability model, threat model with mapped controls/test scenarios/owners, deployment/recovery/cost plan with phase-05 preconditions) is DESIGN-READY. DEC-TECH-001–012 are APPROVED at the conceptual baseline level; DEC-TECH-013/014 PENDING; DEC-TECH-015/016 BLOCKED; DEC-TECH-017/018 PENDING. Phase 03 remains PARTIAL with explicit carry-forward items. Phase 05 Platform Foundation is authorized to proceed with local/test foundation work only; paid/production resources, provider activation and live customer operations remain unauthorized.
 

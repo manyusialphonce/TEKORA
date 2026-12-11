@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+*.tsbuildinfo
+
+# Local environment files (never commit real values)
+.env
+.env.*
+!.env.example
+
+# Java / Maven
+apps/api/target/
+*.class
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE / OS noise
+.DS_Store
+.idea/
+*.iml
+.vscode/
+
+# Local disposable data
+/data/

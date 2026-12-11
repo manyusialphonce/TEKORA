@@ -1,0 +1,19 @@
+{
+  "name": "tekora",
+  "version": "0.0.0",
+  "private": true,
+  "description": "TEKORA platform foundation (web shell + API health baseline).",
+  "workspaces": [
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace @tekora/web",
+    "build": "npm run build --workspace @tekora/web",
+    "start": "npm run start --workspace @tekora/web",
+    "lint": "npm run lint --workspace @tekora/web",
+    "typecheck": "npm run typecheck --workspace @tekora/web"
+  }
+}

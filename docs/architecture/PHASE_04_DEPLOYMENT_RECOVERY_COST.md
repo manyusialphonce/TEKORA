@@ -1,7 +1,7 @@
 # Phase 04 — Deployment, Recovery & Cost Plan
 
 **Date:** 2026-12-10  
-**Status:** PROPOSED — topology and cost envelopes are not approved; no provider has been selected and no spend is authorized.
+**Status:** DESIGN-READY — topology, recovery, observability and cost-model design are documented; provider selection, cost ceilings, numeric RPO/RTO and production decisions remain PENDING/NEEDS VERIFICATION and are Phase 05 owner decisions.
 
 ## 1. Environments and release boundaries
 
@@ -60,4 +60,15 @@ Separate verified vendor price, provider wholesale cost, proposed TEKORA price a
 | CI and release controls | PROPOSED | Confirm GitHub permissions, branch protections, runner trust and artifact provenance |
 | Cost ceiling | BLOCKED | Owner/commercial approval after workload and provider evidence |
 | Production topology | PENDING | Depends on approved stack, provider/legal review, security model and capacity |
+
+## Phase 05 entry preconditions (required before foundation implementation)
+
+1. **Owner approves hosting/region and production topology** — DEC-TECH-013/018 cannot proceed without data-residency, legal, cost and capacity evidence.
+2. **Owner approves identity provider choice** — DEC-TECH-014 blocks OIDC/IAM build vs buy and recovery/MFA design.
+3. **Cost ceiling set** — BLOCKED pending commercial review; Phase 05 local/test foundation uses only loopback/sandbox resources.
+4. **RPO/RTO per domain defined** — required for backup/restore design and recovery drills (THR-13).
+5. **Provider-exit analysis for selected flows** — required before provider-dependent workloads (THR-17).
+6. **Data inventory and Tanzania PDPC privacy review** — required before storing personal data (THR-18).
+7. **CI/release controls confirmed** — branch protections, runner trust, artifact provenance (THR-14).
+8. **Phase 03 UX gaps consciously carried** — CUS-01 onboarding, accessibility/responsive/theme/font follow-ups recorded with owners.
 

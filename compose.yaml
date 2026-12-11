@@ -1,0 +1,24 @@
+# Local disposable dependencies only. Never use this file with production data.
+# The PostgreSQL port is bound to loopback and the password must come from an
+# untracked .env file (see .env.example).
+
+services:
+  postgres:
+    image: postgres:18.7
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${TEKORA_DB_PORT:-5432}:5432"
+    environment:
+      POSTGRES_DB: ${TEKORA_DB_NAME:-tekora}
+      POSTGRES_USER: ${TEKORA_DB_USER:-tekora}
+      POSTGRES_PASSWORD: ${TEKORA_DB_PASSWORD:?Set TEKORA_DB_PASSWORD in .env}
+    volumes:
+      - tekora-postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  tekora-postgres-data:

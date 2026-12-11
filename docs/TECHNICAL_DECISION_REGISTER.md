@@ -198,4 +198,15 @@ The mandatory 22-category pricing and freemium strategy is defined in `docs/PROD
 
 ## 11. Phase 04 architecture package cross-reference
 
-The proposed platform boundaries, logical ERD, API/event strategy, threat inventory, and deployment/recovery/cost evidence requirements are maintained in `docs/architecture/PHASE_04_PLATFORM_ARCHITECTURE.md`, `docs/architecture/PHASE_04_THREAT_MODEL.md`, and `docs/architecture/PHASE_04_DEPLOYMENT_RECOVERY_COST.md`. These documents do not change approval status: DEC-TECH-001–012 remain PROPOSED; DEC-TECH-013/014/017/018 remain PENDING; DEC-TECH-015/016 remain BLOCKED. Phase 05 requires explicit owner decisions and evidence listed in the Phase 04 report.
+The platform boundaries, logical ERD, API/event strategy, threat inventory, and deployment/recovery/cost evidence requirements are maintained in `docs/architecture/PHASE_04_PLATFORM_ARCHITECTURE.md`, `docs/architecture/PHASE_04_THREAT_MODEL.md`, and `docs/architecture/PHASE_04_DEPLOYMENT_RECOVERY_COST.md`.
+
+Approval status as recorded in Section 9 (owner approval on 2026-12-10):
+- DEC-TECH-001–012: APPROVED at the conceptual baseline level (stack, topology, API style, event pattern, local environment, CI, E2E, observability). Exact versions, hosting/vendor, and production/provider decisions remain open.
+- DEC-TECH-013 (cloud/hosting provider): PENDING
+- DEC-TECH-014 (identity provider/build-vs-buy): PENDING
+- DEC-TECH-015 (DNS/domain provider): BLOCKED
+- DEC-TECH-016 (payment/control-number provider): BLOCKED
+- DEC-TECH-017 (final typography/design tokens): PENDING
+- DEC-TECH-018 (production topology and DR): PENDING
+
+Phase 05 requires explicit owner decisions and evidence listed in the Phase 04 report before implementation begins.

@@ -1,0 +1,10 @@
+spring:
+  config:
+    activate:
+      on-profile: local
+  flyway:
+    enabled: true
+
+logging:
+  level:
+    tz.tekora: INFO

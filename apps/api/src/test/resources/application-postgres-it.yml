@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: ${TEKORA_TEST_DB_URL}
+    username: ${TEKORA_TEST_DB_USER}
+    password: ${TEKORA_TEST_DB_PASSWORD}
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+management:
+  endpoint:
+    health:
+      show-details: never

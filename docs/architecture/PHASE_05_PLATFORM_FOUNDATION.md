@@ -1,7 +1,7 @@
 # Phase 05 — Platform Foundation
 
 **Date:** 2026-12-10  
-**Status:** IN PROGRESS — local/test foundation only.  
+**Status:** PARTIAL (implemented and locally verified for web/API) — local/test foundation only. PostgreSQL migration execution and CI run remain pending; see `docs/reports/2026-12-10-PHASE-05-PLATFORM-FOUNDATION.md` for evidence.  
 **Authorization:** Owner instructed “complete push and continue with next phase” after the Phase 04 baseline review. This opens Phase 05 for the foundation work package; no production operation, paid resource, provider activation or real customer data is authorized.
 
 ## Scope
