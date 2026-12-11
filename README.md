@@ -91,7 +91,7 @@ Suggested phases:
 
 ## Current repository state
 
-The repository was confirmed empty before documentation preparation. This initial commit is intended to establish project documentation only. No code, database schema, infrastructure, deployment, provider integrations, production service or tests are claimed.
+The current checkout contains the TEKORA discovery, pricing, design, architecture and OpenCode workflow documents. The Phase 00 audit found no application source, build manifest, database migration, automated test suite, container definition, infrastructure code or CI workflow. No application capability, provider integration, production service or passing test suite is claimed. See the dated audit and Phase 01 report for the exact inspected branch, files and evidence.
 
 ## Getting started
 
@@ -172,7 +172,7 @@ The repository now includes an OpenCode-ready engineering workflow:
 - [OpenCode project configuration](opencode.json)
 - Project commands under `.opencode/commands/`: `/tekora-audit`, `/tekora-prepare`, `/tekora-implement`, `/tekora-verify`.
 
-**Current implementation status:** documentation and implementation preparation only. The inspected repository baseline contains no application source code, build manifests, migrations, automated test suite or CI workflow. Re-audit the current checkout before implementation. Proposed technology decisions remain subject to explicit approval. OpenCode must begin with Phase 00 audit and must not infer authorization for paid services, production DNS, live payments, external messaging or public deployment.
+**Current implementation status:** discovery and documentation only. Phase 00 audit, Phase 01 catalog/gap analysis, and the owner-accepted Phase 02 requirements baseline are recorded. Phase 03 UX research/design remains **PARTIAL** with three asynchronous developer-context participants, CUS-01 incomplete, and responsive/accessibility/theme/font/performance/browser and owner-design-review gaps carried forward. The user explicitly authorized opening Phase 04 with those gaps tracked. Phase 04 architecture artifacts are in [the platform architecture](docs/architecture/PHASE_04_PLATFORM_ARCHITECTURE.md), [threat model](docs/architecture/PHASE_04_THREAT_MODEL.md), and [deployment, recovery and cost plan](docs/architecture/PHASE_04_DEPLOYMENT_RECOVERY_COST.md), with evidence and open decisions in the [Phase 04 report](docs/reports/2026-12-10-PHASE-04-TECHNICAL-ARCHITECTURE.md). The user approved DEC-TECH-001–012 at the conceptual baseline level and authorized Phase 05; Phase 04 is DONE for that architecture baseline. Hosting, identity-provider selection, exact versions and provider/legal/privacy, cost, capacity and recovery evidence remain pending. Phase 05 Platform Foundation is now active. No backend, provider integration, build manifests, migrations, automated test suite or CI workflow existed in the audited baseline; Phase 05 work is tracked on its own branch. Proposed technology decisions remain subject to explicit owner approval. Application implementation, provider activation, paid services, production DNS, live payments, external messaging and public deployment remain unauthorized.
  
 ## Mandatory pricing and freemium strategy
 
@@ -212,6 +212,10 @@ Research evidence and limitations for Waves 02–04 are recorded in [SKU Pricing
 - [Pricing Research Completion & OpenCode Handoff](docs/reports/2026-11-26-PRICING-RESEARCH-OPENCODE-HANDOFF.md).
 
 **Important:** all pricing research remains provisional. Public competitor prices are not TEKORA wholesale costs or approved selling prices. See the Master SKU Catalogue for launch gates and explicit non-authorizations.
+
+## Phase 01 catalog and gap register
+
+See [Phase 01 Master Service Catalog & Gap Register](docs/PHASE_01_MASTER_SERVICE_CATALOG_GAP_REGISTER.md) for the consolidated candidate families and 18-field specification gap assessment across all 22 categories. The Phase 01 catalog/gap-analysis deliverable is **DONE**. Product-level discovery remains **PARTIAL** where unknowns are explicitly mapped to owners and later phases; this does not approve an MVP, validate providers, or authorize application implementation. The dated Phase 01 report records evidence and remaining work.
 
 ## OpenCode single entry point
 
