@@ -2,6 +2,7 @@ package tz.tekora.api.order;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 import java.net.URI;
 import java.util.List;
@@ -22,7 +23,7 @@ public class OrderController {
     }
 
     @PostMapping("/quotes")
-    public ResponseEntity<OrderRepository.Quote> createQuote(@RequestBody OrderRepository.QuoteInput input) {
+    public ResponseEntity<OrderRepository.Quote> createQuote(@RequestBody @Valid OrderRepository.QuoteInput input) {
         OrderRepository.Quote quote = order.createQuote(input);
         return ResponseEntity.created(URI.create("/api/v1/quotes/" + quote.id())).body(quote);
     }

@@ -223,3 +223,55 @@ CREATE INDEX IF NOT EXISTS invoice_number_idx ON invoice (invoice_number);
 CREATE INDEX IF NOT EXISTS invoice_line_invoice_idx ON invoice_line (invoice_id);
 CREATE INDEX IF NOT EXISTS receivable_invoice_idx ON receivable (invoice_id);
 CREATE INDEX IF NOT EXISTS receivable_status_idx ON receivable (status);
+
+-- V6: Database Integrity Remediation
+-- Project table (architecturally justified per Phase 04 context map:
+-- WORKSPACE ||--o{ PROJECT : contains)
+CREATE TABLE IF NOT EXISTS project (
+    id             UUID PRIMARY KEY,
+    organization_id UUID NOT NULL REFERENCES organization (id) ON DELETE CASCADE,
+    name           VARCHAR(200) NOT NULL,
+    slug           VARCHAR(80)  NOT NULL,
+    created_at     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT project_slug_unique UNIQUE (slug)
+);
+
+CREATE INDEX IF NOT EXISTS project_organization_idx ON project (organization_id);
+
+-- C-01: Organization foreign keys
+ALTER TABLE quote
+    ADD CONSTRAINT IF NOT EXISTS fk_quote_organization
+    FOREIGN KEY (organization_id) REFERENCES organization (id) ON DELETE RESTRICT;
+
+ALTER TABLE order_entity
+    ADD CONSTRAINT IF NOT EXISTS fk_order_entity_organization
+    FOREIGN KEY (organization_id) REFERENCES organization (id) ON DELETE RESTRICT;
+
+ALTER TABLE resource
+    ADD CONSTRAINT IF NOT EXISTS fk_resource_organization
+    FOREIGN KEY (organization_id) REFERENCES organization (id) ON DELETE RESTRICT;
+
+ALTER TABLE invoice
+    ADD CONSTRAINT IF NOT EXISTS fk_invoice_organization
+    FOREIGN KEY (organization_id) REFERENCES organization (id) ON DELETE RESTRICT;
+
+-- C-02: SKU version foreign keys
+ALTER TABLE quote_line
+    ADD CONSTRAINT IF NOT EXISTS fk_quote_line_sku_version
+    FOREIGN KEY (sku_version_id) REFERENCES sku_version (id) ON DELETE RESTRICT;
+
+ALTER TABLE order_line
+    ADD CONSTRAINT IF NOT EXISTS fk_order_line_sku_version
+    FOREIGN KEY (sku_version_id) REFERENCES sku_version (id) ON DELETE RESTRICT;
+
+-- C-03: Resource project foreign key
+ALTER TABLE resource
+    ADD CONSTRAINT IF NOT EXISTS fk_resource_project
+    FOREIGN KEY (project_id) REFERENCES project (id) ON DELETE RESTRICT;
+
+CREATE INDEX IF NOT EXISTS resource_project_idx ON resource (project_id);
+CREATE INDEX IF NOT EXISTS quote_organization_id_idx ON quote (organization_id);
+CREATE INDEX IF NOT EXISTS order_entity_organization_id_idx ON order_entity (organization_id);
+CREATE INDEX IF NOT EXISTS resource_organization_id_idx ON resource (organization_id);
+CREATE INDEX IF NOT EXISTS invoice_organization_id_idx ON invoice (organization_id);

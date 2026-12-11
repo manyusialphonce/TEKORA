@@ -2,6 +2,7 @@ package tz.tekora.api.provisioning;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 import java.net.URI;
 import java.util.UUID;
@@ -24,7 +25,7 @@ public class ProvisioningController {
 
     @PostMapping
     public ResponseEntity<ProvisioningRepository.Resource> createResource(
-            @RequestBody ProvisioningRepository.ResourceInput input) {
+            @RequestBody @Valid ProvisioningRepository.ResourceInput input) {
         ProvisioningRepository.Resource resource = provisioning.createResource(input);
         return ResponseEntity.created(URI.create("/api/v1/resources/" + resource.id())).body(resource);
     }
@@ -41,7 +42,7 @@ public class ProvisioningController {
     @PostMapping("/{resourceId}/operations")
     public ResponseEntity<ProvisioningRepository.ProvisioningOperation> createOperation(
             @PathVariable String resourceId,
-            @RequestBody ProvisioningRepository.OperationInput input) {
+            @RequestBody @Valid ProvisioningRepository.OperationInput input) {
         ProvisioningRepository.OperationInput opInput = new ProvisioningRepository.OperationInput(
                 UUID.fromString(resourceId),
                 input.operationType(),

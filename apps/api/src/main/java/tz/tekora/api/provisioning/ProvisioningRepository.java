@@ -5,6 +5,12 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import jakarta.validation.constraints.FutureOrPresent;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 import java.util.List;
 import java.util.UUID;
 
@@ -48,19 +54,44 @@ public class ProvisioningRepository {
 
     @Transactional
     public ProvisioningOperation createOperation(OperationInput input) {
-        // Check idempotency - reject if same key with different request
+        // Check idempotency: same key with same payload returns existing operation;
+        // same key with different payload is rejected.
         ProvisioningOperation existing = findOperationByIdempotencyKey(input.idempotencyKey());
         if (existing != null) {
-            return existing; // Return existing operation for same idempotency key
+            String existingPayload = canonicalizePayload(existing.providerRequest());
+            String newPayload = canonicalizePayload(input.providerRequest());
+            if (existingPayload.equals(newPayload)) {
+                // Same key, same payload: return the existing operation (idempotent replay).
+                return existing;
+            }
+            // Same key, different payload: reject to prevent conflicting provisioning.
+            throw new IllegalStateException(
+                    "Idempotency key '" + input.idempotencyKey() + "' already used with a different request payload");
         }
 
         UUID id = UUID.randomUUID();
-        jdbc.update(
-                "INSERT INTO provisioning_operation (id, resource_id, operation_type, " +
-                        "status, correlation_id, idempotency_key, provider_request, " +
-                        "created_at) VALUES (?, ?, ?, ?, ?, ?, ?, now())",
-                id, input.resourceId(), input.operationType(), "pending",
-                input.correlationId(), input.idempotencyKey(), input.providerRequest());
+        try {
+            jdbc.update(
+                    "INSERT INTO provisioning_operation (id, resource_id, operation_type, " +
+                            "status, correlation_id, idempotency_key, provider_request, " +
+                            "created_at) VALUES (?, ?, ?, ?, ?, ?, ?, now())",
+                    id, input.resourceId(), input.operationType(), "pending",
+                    input.correlationId(), input.idempotencyKey(), input.providerRequest());
+        } catch (org.springframework.dao.DuplicateKeyException e) {
+            // Concurrent insert: another transaction committed the same idempotency key first.
+            // Re-read and apply the same idempotency comparison.
+            ProvisioningOperation concurrent = findOperationByIdempotencyKey(input.idempotencyKey());
+            if (concurrent != null) {
+                String existingPayload = canonicalizePayload(concurrent.providerRequest());
+                String newPayload = canonicalizePayload(input.providerRequest());
+                if (existingPayload.equals(newPayload)) {
+                    return concurrent;
+                }
+                throw new IllegalStateException(
+                        "Idempotency key '" + input.idempotencyKey() + "' already used with a different request payload");
+            }
+            throw e;
+        }
 
         // Mark resource as provisioning
         jdbc.update(
@@ -68,6 +99,18 @@ public class ProvisioningRepository {
                 input.resourceId());
 
         return findOperation(id);
+    }
+
+    /**
+     * Canonicalizes a provider request payload for idempotency comparison.
+     * Trims whitespace and normalizes line endings so that semantically identical
+     * requests produce the same canonical form.
+     */
+    private String canonicalizePayload(String payload) {
+        if (payload == null) {
+            return null;
+        }
+        return payload.trim().replaceAll("\\r\\n|\\r", "\\n");
     }
 
     @Transactional
@@ -148,8 +191,12 @@ public class ProvisioningRepository {
                            String region, String configJson,
                            java.time.Instant createdAt, java.time.Instant updatedAt) {}
 
-    public record ResourceInput(UUID organizationId, UUID projectId, String resourceType,
-                                String region, String configJson) {}
+    public record ResourceInput(
+            @NotNull UUID organizationId,
+            @NotNull UUID projectId,
+            @NotBlank String resourceType,
+            @NotBlank String region,
+            @NotBlank String configJson) {}
 
     public record ProvisioningOperation(UUID id, UUID resourceId, String operationType,
                                         String status, String correlationId, String idempotencyKey,
@@ -157,6 +204,10 @@ public class ProvisioningRepository {
                                         String errorMessage, java.time.Instant createdAt,
                                         java.time.Instant completedAt) {}
 
-    public record OperationInput(UUID resourceId, String operationType, String correlationId,
-                                 String idempotencyKey, String providerRequest) {}
+    public record OperationInput(
+            @NotNull UUID resourceId,
+            @NotBlank String operationType,
+            @NotBlank String correlationId,
+            @NotBlank String idempotencyKey,
+            @NotBlank String providerRequest) {}
 }

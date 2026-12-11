@@ -6,6 +6,12 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import jakarta.validation.constraints.FutureOrPresent;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 import java.util.List;
 import java.util.UUID;
 
@@ -158,11 +164,19 @@ public class OrderRepository {
                         java.time.Instant expiresAt, java.time.Instant createdAt,
                         java.time.Instant updatedAt) {}
 
-    public record QuoteInput(UUID organizationId, String priceVersionRef, String totalAmount,
-                             String currency, java.time.Instant expiresAt,
-                             List<QuoteLineInput> lines) {}
+    public record QuoteInput(
+            @NotNull UUID organizationId,
+            @NotBlank String priceVersionRef,
+            @NotBlank String totalAmount,
+            @NotNull @Size(min = 3, max = 3) String currency,
+            @NotNull @FutureOrPresent java.time.Instant expiresAt,
+            @NotEmpty List<QuoteLineInput> lines) {}
 
-    public record QuoteLineInput(UUID skuVersionId, int quantity, String unitPrice, String lineTotal) {}
+    public record QuoteLineInput(
+            @NotNull UUID skuVersionId,
+            @NotNull @Positive int quantity,
+            @NotBlank String unitPrice,
+            @NotBlank String lineTotal) {}
 
     public record QuoteLine(UUID id, UUID quoteId, UUID skuVersionId, int quantity,
                             String unitPrice, String lineTotal, java.time.Instant createdAt) {}

@@ -5,6 +5,12 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import jakarta.validation.constraints.FutureOrPresent;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 import java.util.List;
 import java.util.UUID;
 
@@ -119,9 +125,17 @@ public class BillingRepository {
                           java.time.Instant issuedAt, java.time.Instant dueDate,
                           java.time.Instant createdAt, java.time.Instant updatedAt) {}
 
-    public record InvoiceInput(UUID organizationId, String totalAmount, String currency,
-                               java.time.Instant dueDate, List<InvoiceLineInput> lines) {}
+    public record InvoiceInput(
+            @NotNull UUID organizationId,
+            @NotBlank String totalAmount,
+            @NotNull @Size(min = 3, max = 3) String currency,
+            @NotNull @FutureOrPresent java.time.Instant dueDate,
+            @NotEmpty List<InvoiceLineInput> lines) {}
 
-    public record InvoiceLineInput(String description, int quantity, String unitPrice,
-                                   String lineTotal, String priceVersionRef) {}
+    public record InvoiceLineInput(
+            @NotBlank String description,
+            @NotNull @Positive int quantity,
+            @NotBlank String unitPrice,
+            @NotBlank String lineTotal,
+            String priceVersionRef) {}
 }

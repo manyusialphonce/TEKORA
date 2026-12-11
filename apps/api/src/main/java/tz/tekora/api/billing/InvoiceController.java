@@ -2,6 +2,7 @@ package tz.tekora.api.billing;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 import java.net.URI;
 import java.util.List;
@@ -24,7 +25,7 @@ public class InvoiceController {
 
     @PostMapping
     public ResponseEntity<BillingRepository.Invoice> createInvoice(
-            @RequestBody BillingRepository.InvoiceInput input) {
+            @RequestBody @Valid BillingRepository.InvoiceInput input) {
         BillingRepository.Invoice invoice = billing.createInvoice(input);
         return ResponseEntity.created(URI.create("/api/v1/invoices/" + invoice.id())).body(invoice);
     }
