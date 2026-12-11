@@ -1,0 +1,225 @@
+-- Test schema for Phase 06 repository tests
+-- Creates all tables needed by catalog, order, provisioning, and billing tests
+
+-- V1: Foundation tables
+CREATE TABLE IF NOT EXISTS organization (
+    id         UUID PRIMARY KEY,
+    name       VARCHAR(200) NOT NULL,
+    slug       VARCHAR(80)  NOT NULL,
+    created_at TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT organization_slug_unique UNIQUE (slug)
+);
+
+CREATE TABLE IF NOT EXISTS organization_membership (
+    id              UUID PRIMARY KEY,
+    organization_id UUID NOT NULL REFERENCES organization (id) ON DELETE CASCADE,
+    subject         VARCHAR(255) NOT NULL,
+    role_code       VARCHAR(64)  NOT NULL,
+    created_at      TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT organization_membership_subject_unique UNIQUE (organization_id, subject)
+);
+
+CREATE INDEX IF NOT EXISTS organization_membership_organization_idx
+    ON organization_membership (organization_id);
+
+-- V2: Catalog tables
+CREATE TABLE IF NOT EXISTS category (
+    id         UUID PRIMARY KEY,
+    name       VARCHAR(200) NOT NULL,
+    slug       VARCHAR(80)  NOT NULL,
+    description TEXT,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT category_slug_unique UNIQUE (slug)
+);
+
+CREATE TABLE IF NOT EXISTS product (
+    id             UUID PRIMARY KEY,
+    category_id    UUID NOT NULL REFERENCES category (id) ON DELETE RESTRICT,
+    name           VARCHAR(200) NOT NULL,
+    slug           VARCHAR(80)  NOT NULL,
+    description    TEXT,
+    delivery_model VARCHAR(40) NOT NULL,
+    is_published   BOOLEAN NOT NULL DEFAULT false,
+    created_at     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT product_slug_unique UNIQUE (slug)
+);
+
+CREATE TABLE IF NOT EXISTS product_version (
+    id             UUID PRIMARY KEY,
+    product_id     UUID NOT NULL REFERENCES product (id) ON DELETE RESTRICT,
+    version        VARCHAR(20) NOT NULL,
+    description    TEXT,
+    effective_from TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    effective_to   TIMESTAMP,
+    created_at     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT product_version_product_version_unique UNIQUE (product_id, version)
+);
+
+CREATE TABLE IF NOT EXISTS offer (
+    id               UUID PRIMARY KEY,
+    product_version_id UUID NOT NULL REFERENCES product_version (id) ON DELETE RESTRICT,
+    name             VARCHAR(200) NOT NULL,
+    slug             VARCHAR(80)  NOT NULL,
+    description      TEXT,
+    pricing_unit     VARCHAR(40) NOT NULL,
+    is_published     BOOLEAN NOT NULL DEFAULT false,
+    created_at       TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT offer_slug_unique UNIQUE (slug)
+);
+
+CREATE TABLE IF NOT EXISTS sku_version (
+    id             UUID PRIMARY KEY,
+    offer_id       UUID NOT NULL REFERENCES offer (id) ON DELETE RESTRICT,
+    sku_id         VARCHAR(40) NOT NULL,
+    version        VARCHAR(20) NOT NULL,
+    chargeable_unit VARCHAR(40) NOT NULL,
+    free_entry     BOOLEAN NOT NULL DEFAULT false,
+    hard_quota     VARCHAR(80),
+    created_at     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT sku_version_offer_sku_unique UNIQUE (offer_id, sku_id, version)
+);
+
+CREATE INDEX IF NOT EXISTS product_category_idx ON product (category_id);
+CREATE INDEX IF NOT EXISTS product_version_product_idx ON product_version (product_id);
+CREATE INDEX IF NOT EXISTS offer_product_version_idx ON offer (product_version_id);
+CREATE INDEX IF NOT EXISTS sku_version_offer_idx ON sku_version (offer_id);
+
+-- V3: Orders tables
+CREATE TABLE IF NOT EXISTS quote (
+    id              UUID PRIMARY KEY,
+    organization_id UUID NOT NULL,
+    price_version_ref VARCHAR(80) NOT NULL,
+    total_amount    VARCHAR(32) NOT NULL,
+    currency        CHAR(3) NOT NULL DEFAULT 'TZS',
+    status          VARCHAR(20) NOT NULL DEFAULT 'pending',
+    expires_at      TIMESTAMP NOT NULL,
+    created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS quote_line (
+    id             UUID PRIMARY KEY,
+    quote_id       UUID NOT NULL REFERENCES quote (id) ON DELETE CASCADE,
+    sku_version_id UUID NOT NULL,
+    quantity       INTEGER NOT NULL DEFAULT 1,
+    unit_price     VARCHAR(32) NOT NULL,
+    line_total     VARCHAR(32) NOT NULL,
+    created_at     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS order_entity (
+    id              UUID PRIMARY KEY,
+    quote_id        UUID NOT NULL REFERENCES quote (id) ON DELETE RESTRICT,
+    organization_id UUID NOT NULL,
+    status          VARCHAR(20) NOT NULL DEFAULT 'pending',
+    total_amount    VARCHAR(32) NOT NULL,
+    currency        CHAR(3) NOT NULL DEFAULT 'TZS',
+    created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS order_line (
+    id             UUID PRIMARY KEY,
+    order_id       UUID NOT NULL REFERENCES order_entity (id) ON DELETE CASCADE,
+    sku_version_id UUID NOT NULL,
+    quantity       INTEGER NOT NULL DEFAULT 1,
+    unit_price     VARCHAR(32) NOT NULL,
+    line_total     VARCHAR(32) NOT NULL,
+    created_at     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS quote_organization_idx ON quote (organization_id);
+CREATE INDEX IF NOT EXISTS quote_status_idx ON quote (status);
+CREATE INDEX IF NOT EXISTS order_organization_idx ON order_entity (organization_id);
+CREATE INDEX IF NOT EXISTS order_status_idx ON order_entity (status);
+CREATE INDEX IF NOT EXISTS order_quote_idx ON order_entity (quote_id);
+
+-- V4: Provisioning tables
+CREATE TABLE IF NOT EXISTS resource (
+    id              UUID PRIMARY KEY,
+    organization_id UUID NOT NULL,
+    project_id      UUID NOT NULL,
+    resource_type   VARCHAR(80) NOT NULL,
+    provider_ref    VARCHAR(200),
+    desired_state   VARCHAR(40) NOT NULL DEFAULT 'pending',
+    observed_state  VARCHAR(40) NOT NULL DEFAULT 'pending',
+    region          VARCHAR(40),
+    config_json     TEXT,
+    created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS provisioning_operation (
+    id               UUID PRIMARY KEY,
+    resource_id      UUID NOT NULL REFERENCES resource (id) ON DELETE CASCADE,
+    operation_type   VARCHAR(40) NOT NULL,
+    status           VARCHAR(40) NOT NULL DEFAULT 'pending',
+    correlation_id   VARCHAR(200) NOT NULL,
+    idempotency_key  VARCHAR(200) NOT NULL,
+    provider_request TEXT,
+    provider_response TEXT,
+    error_message    TEXT,
+    created_at       TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    completed_at     TIMESTAMP,
+    CONSTRAINT provisioning_operation_idempotency_unique UNIQUE (idempotency_key)
+);
+
+CREATE INDEX IF NOT EXISTS resource_organization_idx ON resource (organization_id);
+CREATE INDEX IF NOT EXISTS resource_project_idx ON resource (project_id);
+CREATE INDEX IF NOT EXISTS resource_desired_state_idx ON resource (desired_state);
+CREATE INDEX IF NOT EXISTS resource_observed_state_idx ON resource (observed_state);
+CREATE INDEX IF NOT EXISTS provisioning_operation_resource_idx ON provisioning_operation (resource_id);
+CREATE INDEX IF NOT EXISTS provisioning_operation_status_idx ON provisioning_operation (status);
+
+-- V5: Billing tables
+CREATE TABLE IF NOT EXISTS invoice (
+    id              UUID PRIMARY KEY,
+    organization_id UUID NOT NULL,
+    invoice_number  VARCHAR(64) NOT NULL,
+    total_amount    VARCHAR(32) NOT NULL,
+    currency        CHAR(3) NOT NULL DEFAULT 'TZS',
+    status          VARCHAR(20) NOT NULL DEFAULT 'issued',
+    issued_at       TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    due_date        TIMESTAMP,
+    created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT invoice_number_unique UNIQUE (invoice_number)
+);
+
+CREATE TABLE IF NOT EXISTS invoice_line (
+    id             UUID PRIMARY KEY,
+    invoice_id     UUID NOT NULL REFERENCES invoice (id) ON DELETE CASCADE,
+    description    VARCHAR(200) NOT NULL,
+    quantity       INTEGER NOT NULL DEFAULT 1,
+    unit_price     VARCHAR(32) NOT NULL,
+    line_total     VARCHAR(32) NOT NULL,
+    price_version_ref VARCHAR(80),
+    created_at     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS credit_note (
+    id             UUID PRIMARY KEY,
+    invoice_id     UUID NOT NULL REFERENCES invoice (id) ON DELETE RESTRICT,
+    amount         VARCHAR(32) NOT NULL,
+    currency       CHAR(3) NOT NULL DEFAULT 'TZS',
+    reason         VARCHAR(200) NOT NULL,
+    created_at     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS receivable (
+    id             UUID PRIMARY KEY,
+    invoice_id     UUID NOT NULL REFERENCES invoice (id) ON DELETE RESTRICT,
+    amount_due     VARCHAR(32) NOT NULL,
+    amount_paid    VARCHAR(32) NOT NULL DEFAULT '0',
+    status         VARCHAR(20) NOT NULL DEFAULT 'open',
+    updated_at     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT receivable_invoice_unique UNIQUE (invoice_id)
+);
+
+CREATE INDEX IF NOT EXISTS invoice_organization_idx ON invoice (organization_id);
+CREATE INDEX IF NOT EXISTS invoice_status_idx ON invoice (status);
+CREATE INDEX IF NOT EXISTS invoice_number_idx ON invoice (invoice_number);
+CREATE INDEX IF NOT EXISTS invoice_line_invoice_idx ON invoice_line (invoice_id);
+CREATE INDEX IF NOT EXISTS receivable_invoice_idx ON receivable (invoice_id);
+CREATE INDEX IF NOT EXISTS receivable_status_idx ON receivable (status);
