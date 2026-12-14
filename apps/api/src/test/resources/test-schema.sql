@@ -64,6 +64,9 @@ CREATE TABLE IF NOT EXISTS offer (
     description      TEXT,
     pricing_unit     VARCHAR(40) NOT NULL,
     is_published     BOOLEAN NOT NULL DEFAULT false,
+    auth_type        VARCHAR(40),
+    sandbox_support  BOOLEAN NOT NULL DEFAULT false,
+    api_version      VARCHAR(20),
     created_at       TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT offer_slug_unique UNIQUE (slug)
 );

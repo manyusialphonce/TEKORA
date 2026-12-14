@@ -85,7 +85,8 @@ public class CatalogRepository {
         Integer limit = pageSize != null ? Math.min(pageSize, 100) : 20;
         StringBuilder sql = new StringBuilder(
                 "SELECT o.id, o.product_version_id, o.name, o.slug, o.description, " +
-                        "o.pricing_unit, o.is_published, o.created_at " +
+                        "o.pricing_unit, o.is_published, o.created_at, " +
+                        "o.auth_type, o.sandbox_support, o.api_version " +
                         "FROM offer o");
         List<Object> params = new ArrayList<>();
 
@@ -147,7 +148,10 @@ public class CatalogRepository {
             rs.getString("description"),
             rs.getString("pricing_unit"),
             rs.getBoolean("is_published"),
-            rs.getTimestamp("created_at").toInstant()
+            rs.getTimestamp("created_at").toInstant(),
+            rs.getString("auth_type"),
+            rs.getBoolean("sandbox_support"),
+            rs.getString("api_version")
     );
 
     // --- Domain objects ---
@@ -156,5 +160,6 @@ public class CatalogRepository {
     public record Product(UUID id, UUID categoryId, String name, String slug, String description,
                           String deliveryModel, boolean isPublished, java.time.Instant createdAt) {}
     public record Offer(UUID id, UUID productVersionId, String name, String slug, String description,
-                        String pricingUnit, boolean isPublished, java.time.Instant createdAt) {}
+                        String pricingUnit, boolean isPublished, java.time.Instant createdAt,
+                        String authType, boolean sandboxSupport, String apiVersion) {}
 }
