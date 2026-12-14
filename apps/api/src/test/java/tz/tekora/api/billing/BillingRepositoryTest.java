@@ -9,6 +9,7 @@ import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
+import tz.tekora.api.catalog.PaginatedResponse;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -31,9 +32,18 @@ class BillingRepositoryTest {
     @Autowired
     private JdbcTemplate jdbc;
 
+    private UUID createOrganization() {
+        UUID orgId = UUID.randomUUID();
+        jdbc.update(
+                "INSERT INTO organization (id, name, slug, created_at, updated_at) " +
+                        "VALUES (?, ?, ?, now(), now())",
+                orgId, "Test Org", "test-org-" + orgId.toString().substring(0, 8));
+        return orgId;
+    }
+
     @Test
     void createInvoiceWithLines() {
-        UUID orgId = UUID.randomUUID();
+        UUID orgId = createOrganization();
         Instant dueDate = Instant.now().plusSeconds(86400 * 30);
 
         BillingRepository.Invoice invoice = billing.createInvoice(
@@ -53,7 +63,7 @@ class BillingRepositoryTest {
 
     @Test
     void findInvoiceByNumber() {
-        UUID orgId = UUID.randomUUID();
+        UUID orgId = createOrganization();
         Instant dueDate = Instant.now().plusSeconds(86400 * 30);
 
         BillingRepository.Invoice invoice = billing.createInvoice(
@@ -69,7 +79,7 @@ class BillingRepositoryTest {
 
     @Test
     void suspendAndCancelInvoice() {
-        UUID orgId = UUID.randomUUID();
+        UUID orgId = createOrganization();
         Instant dueDate = Instant.now().plusSeconds(86400 * 30);
 
         BillingRepository.Invoice invoice = billing.createInvoice(
@@ -89,7 +99,7 @@ class BillingRepositoryTest {
 
     @Test
     void findInvoicesByOrganization() {
-        UUID orgId = UUID.randomUUID();
+        UUID orgId = createOrganization();
         Instant dueDate = Instant.now().plusSeconds(86400 * 30);
 
         billing.createInvoice(new BillingRepository.InvoiceInput(
@@ -97,8 +107,8 @@ class BillingRepositoryTest {
         billing.createInvoice(new BillingRepository.InvoiceInput(
                 orgId, "200.00", "TZS", dueDate, List.of()));
 
-        List<BillingRepository.Invoice> invoices = billing.findInvoicesByOrganization(orgId);
-        assertEquals(2, invoices.size());
+        var result = billing.findInvoicesByOrganization(orgId, null, null);
+        assertEquals(2, result.getContent().size());
     }
 
     @Test

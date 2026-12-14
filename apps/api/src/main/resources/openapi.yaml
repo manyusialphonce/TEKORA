@@ -1,0 +1,863 @@
+openapi: 3.0.3
+info:
+  title: TEKORA Platform API
+  version: 0.0.0
+  description: |
+    TEKORA — Technology, Connected.
+    
+    Phase 06 MVP scope (Candidate A: Minimal Control Plane). Provides read-only catalog
+    discovery, order creation with immutable quote snapshots, provisioning operation
+    skeleton, and billing/invoice foundation.
+    
+    Security: All non-health endpoints are deny-by-default (no authentication mechanism
+    configured yet; DEC-TECH-014 pending). This is a foundation scaffold only — no live
+    provider integrations, no payment processing, no .tz domain registration, no production
+    deployment.
+servers:
+  - url: http://localhost:8080
+    description: Local development
+tags:
+  - name: Catalog
+    description: Read-only service discovery (categories, products, offers)
+  - name: Orders
+    description: Quote and order management (immutable snapshots)
+  - name: Provisioning
+    description: Provisioning operation skeleton (no live provider execution)
+  - name: Billing
+    description: Invoice and credit note foundation
+paths:
+  /api/v1/catalog/categories:
+    get:
+      tags: [Catalog]
+      summary: List service categories
+      operationId: listCategories
+      parameters:
+        - in: query
+          name: size
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+          description: Page size
+        - in: query
+          name: cursor
+          schema:
+            type: string
+            format: uuid
+          description: Cursor for pagination (id of last item from previous page)
+      responses:
+        '200':
+          description: Paginated list of categories
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedResponseCategory'
+  /api/v1/catalog/products:
+    get:
+      tags: [Catalog]
+      summary: List products
+      operationId: listProducts
+      parameters:
+        - in: query
+          name: size
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+          description: Page size
+        - in: query
+          name: cursor
+          schema:
+            type: string
+            format: uuid
+          description: Cursor for pagination
+        - in: query
+          name: category
+          schema:
+            type: string
+          description: Filter by category slug
+      responses:
+        '200':
+          description: Paginated list of products
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedResponseProduct'
+  /api/v1/catalog/offers:
+    get:
+      tags: [Catalog]
+      summary: List offers
+      operationId: listOffers
+      parameters:
+        - in: query
+          name: size
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+          description: Page size
+        - in: query
+          name: cursor
+          schema:
+            type: string
+            format: uuid
+          description: Cursor for pagination
+        - in: query
+          name: product
+          schema:
+            type: string
+          description: Filter by product slug
+      responses:
+        '200':
+          description: Paginated list of offers
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedResponseOffer'
+  /api/v1/quotes:
+    post:
+      tags: [Orders]
+      summary: Create quote
+      operationId: createQuote
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuoteInput'
+      responses:
+        '201':
+          description: Quote created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Quote'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+  /api/v1/quotes/{id}:
+    get:
+      tags: [Orders]
+      summary: Get quote
+      operationId: getQuote
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Quote details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Quote'
+        '404':
+          description: Quote not found
+  /api/v1/quotes/{id}/accept:
+    post:
+      tags: [Orders]
+      summary: Accept quote
+      operationId: acceptQuote
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Quote accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Quote'
+        '404':
+          description: Quote not found or not pending
+  /api/v1/quotes/{id}/reject:
+    post:
+      tags: [Orders]
+      summary: Reject quote
+      operationId: rejectQuote
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Quote rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Quote'
+        '404':
+          description: Quote not found or not pending
+  /api/v1/orders:
+    post:
+      tags: [Orders]
+      summary: Create order from accepted quote
+      operationId: createOrder
+      parameters:
+        - in: query
+          name: quoteId
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - in: query
+          name: organizationId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '201':
+          description: Order created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderEntity'
+        '400':
+          description: Quote not accepted or invalid
+  /api/v1/orders/{id}:
+    get:
+      tags: [Orders]
+      summary: Get order
+      operationId: getOrder
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Order details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderEntity'
+        '404':
+          description: Order not found
+  /api/v1/resources:
+    post:
+      tags: [Provisioning]
+      summary: Create resource
+      operationId: createResource
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResourceInput'
+      responses:
+        '201':
+          description: Resource created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resource'
+        '400':
+          description: Validation error
+  /api/v1/resources/{id}:
+    get:
+      tags: [Provisioning]
+      summary: Get resource
+      operationId: getResource
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Resource details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resource'
+        '404':
+          description: Resource not found
+  /api/v1/resources/{resourceId}/operations:
+    post:
+      tags: [Provisioning]
+      summary: Create provisioning operation
+      operationId: createProvisioningOperation
+      parameters:
+        - in: path
+          name: resourceId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OperationInput'
+      responses:
+        '201':
+          description: Provisioning operation created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProvisioningOperation'
+        '400':
+          description: Validation error or idempotency key conflict
+        '409':
+          description: Idempotency key conflict (same key, different payload)
+  /api/v1/resources/{resourceId}/operations/{opId}:
+    get:
+      tags: [Provisioning]
+      summary: Get provisioning operation
+      operationId: getProvisioningOperation
+      parameters:
+        - in: path
+          name: resourceId
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - in: path
+          name: opId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Operation details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProvisioningOperation'
+        '404':
+          description: Operation not found
+  /api/v1/invoices:
+    post:
+      tags: [Billing]
+      summary: Create invoice
+      operationId: createInvoice
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InvoiceInput'
+      responses:
+        '201':
+          description: Invoice created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invoice'
+        '400':
+          description: Validation error
+  /api/v1/invoices/{id}:
+    get:
+      tags: [Billing]
+      summary: Get invoice
+      operationId: getInvoice
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Invoice details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invoice'
+        '404':
+          description: Invoice not found
+  /api/v1/invoices:
+    get:
+      tags: [Billing]
+      summary: List invoices by organization
+      operationId: listInvoices
+      parameters:
+        - in: query
+          name: organizationId
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - in: query
+          name: size
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+          description: Page size
+        - in: query
+          name: cursor
+          schema:
+            type: string
+            format: uuid
+          description: Cursor for pagination
+      responses:
+        '200':
+          description: Paginated list of invoices
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedResponseInvoice'
+  /api/v1/invoices/{id}/suspend:
+    post:
+      tags: [Billing]
+      summary: Suspend invoice
+      operationId: suspendInvoice
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Invoice suspended
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invoice'
+        '404':
+          description: Invoice not found or not issued
+  /api/v1/invoices/{id}/cancel:
+    post:
+      tags: [Billing]
+      summary: Cancel invoice
+      operationId: cancelInvoice
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Invoice cancelled
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invoice'
+        '404':
+          description: Invoice not found or not cancellable
+components:
+  schemas:
+    Category:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        slug:
+          type: string
+        description:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+    Product:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        categoryId:
+          type: string
+          format: uuid
+        name:
+          type: string
+        slug:
+          type: string
+        description:
+          type: string
+        deliveryModel:
+          type: string
+        isPublished:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+    Offer:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        productVersionId:
+          type: string
+          format: uuid
+        name:
+          type: string
+        slug:
+          type: string
+        description:
+          type: string
+        pricingUnit:
+          type: string
+        isPublished:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+    PaginatedResponseCategory:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/Category'
+        hasNext:
+          type: boolean
+        nextCursor:
+          type: string
+          format: uuid
+          nullable: true
+    PaginatedResponseProduct:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/Product'
+        hasNext:
+          type: boolean
+        nextCursor:
+          type: string
+          format: uuid
+          nullable: true
+    PaginatedResponseOffer:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/Offer'
+        hasNext:
+          type: boolean
+        nextCursor:
+          type: string
+          format: uuid
+          nullable: true
+    QuoteInput:
+      type: object
+      required:
+        - organizationId
+        - priceVersionRef
+        - totalAmount
+        - currency
+        - expiresAt
+        - lines
+      properties:
+        organizationId:
+          type: string
+          format: uuid
+        priceVersionRef:
+          type: string
+        totalAmount:
+          type: string
+        currency:
+          type: string
+          minLength: 3
+          maxLength: 3
+        expiresAt:
+          type: string
+          format: date-time
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/QuoteLineInput'
+    QuoteLineInput:
+      type: object
+      required:
+        - skuVersionId
+        - quantity
+        - unitPrice
+        - lineTotal
+      properties:
+        skuVersionId:
+          type: string
+          format: uuid
+        quantity:
+          type: integer
+          minimum: 1
+        unitPrice:
+          type: string
+        lineTotal:
+          type: string
+    Quote:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        organizationId:
+          type: string
+          format: uuid
+        priceVersionRef:
+          type: string
+        totalAmount:
+          type: string
+        currency:
+          type: string
+        status:
+          type: string
+          enum: [pending, accepted, rejected, expired, cancelled]
+        expiresAt:
+          type: string
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    OrderEntity:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        quoteId:
+          type: string
+          format: uuid
+        organizationId:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [pending, accepted, rejected, cancelled, fulfilled]
+        totalAmount:
+          type: string
+        currency:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    ResourceInput:
+      type: object
+      required:
+        - organizationId
+        - projectId
+        - resourceType
+        - region
+        - configJson
+      properties:
+        organizationId:
+          type: string
+          format: uuid
+        projectId:
+          type: string
+          format: uuid
+        resourceType:
+          type: string
+        region:
+          type: string
+        configJson:
+          type: string
+    Resource:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        organizationId:
+          type: string
+          format: uuid
+        projectId:
+          type: string
+          format: uuid
+        resourceType:
+          type: string
+        providerRef:
+          type: string
+          nullable: true
+        desiredState:
+          type: string
+        observedState:
+          type: string
+        region:
+          type: string
+        configJson:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    OperationInput:
+      type: object
+      required:
+        - resourceId
+        - operationType
+        - correlationId
+        - idempotencyKey
+        - providerRequest
+      properties:
+        resourceId:
+          type: string
+          format: uuid
+        operationType:
+          type: string
+          enum: [create, update, delete, suspend, resume]
+        correlationId:
+          type: string
+        idempotencyKey:
+          type: string
+        providerRequest:
+          type: string
+    ProvisioningOperation:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        resourceId:
+          type: string
+          format: uuid
+        operationType:
+          type: string
+        status:
+          type: string
+          enum: [pending, in_progress, succeeded, failed, unknown]
+        correlationId:
+          type: string
+        idempotencyKey:
+          type: string
+        providerRequest:
+          type: string
+          nullable: true
+        providerResponse:
+          type: string
+          nullable: true
+        errorMessage:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        completedAt:
+          type: string
+          format: date-time
+          nullable: true
+    InvoiceInput:
+      type: object
+      required:
+        - organizationId
+        - totalAmount
+        - currency
+        - dueDate
+        - lines
+      properties:
+        organizationId:
+          type: string
+          format: uuid
+        totalAmount:
+          type: string
+        currency:
+          type: string
+          minLength: 3
+          maxLength: 3
+        dueDate:
+          type: string
+          format: date-time
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/InvoiceLineInput'
+    InvoiceLineInput:
+      type: object
+      required:
+        - description
+        - quantity
+        - unitPrice
+        - lineTotal
+      properties:
+        description:
+          type: string
+        quantity:
+          type: integer
+          minimum: 1
+        unitPrice:
+          type: string
+        lineTotal:
+          type: string
+        priceVersionRef:
+          type: string
+          nullable: true
+    Invoice:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        organizationId:
+          type: string
+          format: uuid
+        invoiceNumber:
+          type: string
+        totalAmount:
+          type: string
+        currency:
+          type: string
+        status:
+          type: string
+          enum: [issued, paid, overdue, suspended, cancelled]
+        issuedAt:
+          type: string
+          format: date-time
+        dueDate:
+          type: string
+          format: date-time
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    PaginatedResponseInvoice:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/Invoice'
+        hasNext:
+          type: boolean
+        nextCursor:
+          type: string
+          format: uuid
+          nullable: true

@@ -30,9 +30,9 @@ class CatalogRepositoryTest {
     void findCategoriesReturnsPublished() {
         jdbc.execute("INSERT INTO category (id, name, slug, description, created_at) " +
                 "VALUES (random_uuid(), 'Test Category', 'test-category-1', 'A test category', now())");
-        var cats = catalog.findCategories();
-        assertFalse(cats.isEmpty());
-        assertNotNull(cats.get(0).id());
+        var result = catalog.findCategories(null, null);
+        assertFalse(result.getContent().isEmpty());
+        assertNotNull(result.getContent().get(0).id());
     }
 
     @Test
@@ -43,9 +43,9 @@ class CatalogRepositoryTest {
                 "delivery_model, is_published, created_at) " +
                 "SELECT random_uuid(), id, 'Test VM', 'test-vm-1', 'A test VM', 'owned', true, now() " +
                 "FROM category WHERE slug = 'compute-1'");
-        var products = catalog.findProducts("compute-1");
-        assertEquals(1, products.size());
-        assertEquals("test-vm-1", products.get(0).slug());
+        var result = catalog.findProducts(null, null, "compute-1");
+        assertEquals(1, result.getContent().size());
+        assertEquals("test-vm-1", result.getContent().get(0).slug());
     }
 
     @Test
@@ -65,8 +65,8 @@ class CatalogRepositoryTest {
                 "SELECT random_uuid(), pv.id, 'Small VM', 'small-vm-2', 'A small VM', 'seat/month', true, now() " +
                 "FROM product_version pv JOIN product p ON pv.product_id = p.id " +
                 "WHERE p.slug = 'test-vm-2'");
-        var offers = catalog.findOffers("test-vm-2");
-        assertEquals(1, offers.size());
-        assertEquals("small-vm-2", offers.get(0).slug());
+        var result = catalog.findOffers(null, null, "test-vm-2");
+        assertEquals(1, result.getContent().size());
+        assertEquals("small-vm-2", result.getContent().get(0).slug());
     }
 }
