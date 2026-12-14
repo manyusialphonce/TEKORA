@@ -64,13 +64,9 @@ ALTER TABLE resource
     ADD CONSTRAINT fk_resource_project
     FOREIGN KEY (project_id) REFERENCES project (id) ON DELETE RESTRICT;
 
-CREATE INDEX resource_project_idx ON resource (project_id);
-
--- ============================================================================
--- Additional indexes for query performance on FK columns.
--- ============================================================================
-
-CREATE INDEX IF NOT EXISTS quote_organization_id_idx ON quote (organization_id);
-CREATE INDEX IF NOT EXISTS order_entity_organization_id_idx ON order_entity (organization_id);
-CREATE INDEX IF NOT EXISTS resource_organization_id_idx ON resource (organization_id);
-CREATE INDEX IF NOT EXISTS invoice_organization_id_idx ON invoice (organization_id);
+-- Note: resource_project_idx already created in V4__provisioning.sql (line 35).
+-- Note: quote_organization_idx already created in V3__orders.sql (line 48).
+-- Note: order_organization_idx already created in V3__orders.sql (line 50).
+-- Note: resource_organization_idx already created in V4__provisioning.sql (line 34).
+-- Note: invoice_organization_idx already created in V5__billing.sql (line 49).
+-- Duplicate index creation removed to avoid failures on re-application.
