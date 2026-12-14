@@ -1,5 +1,6 @@
 package tz.tekora.api.billing;
 
+import tz.tekora.api.catalog.PaginatedResponse;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
@@ -11,6 +12,10 @@ import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -95,12 +100,33 @@ public class BillingRepository {
                 invoiceId);
     }
 
-    public List<Invoice> findInvoicesByOrganization(UUID organizationId) {
-        return jdbc.query(
+    public PaginatedResponse<Invoice> findInvoicesByOrganization(UUID organizationId, Integer pageSize, String cursor) {
+        Integer limit = pageSize != null ? Math.min(pageSize, 100) : 20;
+        StringBuilder sql = new StringBuilder(
                 "SELECT id, organization_id, invoice_number, total_amount, currency, " +
                         "status, issued_at, due_date, created_at, updated_at " +
-                        "FROM invoice WHERE organization_id = ? ORDER BY issued_at DESC",
-                invoiceRowMapper, organizationId);
+                        "FROM invoice WHERE organization_id = ?");
+        List<Object> params = new ArrayList<>();
+        params.add(organizationId);
+
+        if (cursor != null && !cursor.isBlank()) {
+            sql.append(" AND id > ?");
+            params.add(UUID.fromString(cursor));
+        }
+
+        sql.append(" ORDER BY id LIMIT ?");
+        params.add(limit + 1);
+
+        List<Invoice> results = jdbc.query(sql.toString(), invoiceRowMapper, params.toArray());
+
+        boolean hasNext = results.size() > limit;
+        String nextCursor = null;
+        if (hasNext) {
+            results = results.subList(0, limit);
+            nextCursor = results.get(results.size() - 1).id().toString();
+        }
+
+        return new PaginatedResponse<>(results, hasNext, nextCursor);
     }
 
     // --- RowMappers ---

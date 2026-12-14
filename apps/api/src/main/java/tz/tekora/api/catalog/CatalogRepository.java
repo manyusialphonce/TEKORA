@@ -1,15 +1,15 @@
 package tz.tekora.api.catalog;
 
-import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
 /**
- * Read-only catalog repository for service discovery.
+ * Read-only catalog repository for service discovery with cursor-based pagination.
  * No write operations - catalog data is managed through migrations/admin tools.
  */
 @Repository
@@ -21,43 +21,101 @@ public class CatalogRepository {
         this.jdbc = jdbc;
     }
 
-    public List<Category> findCategories() {
-        return jdbc.query(
-                "SELECT id, name, slug, description, created_at FROM category ORDER BY name",
-                categoryRowMapper);
+    public PaginatedResponse<Category> findCategories(Integer pageSize, String cursor) {
+        Integer limit = pageSize != null ? Math.min(pageSize, 100) : 20;
+        String sql = "SELECT id, name, slug, description, created_at FROM category";
+        List<Object> params = new ArrayList<>();
+
+        if (cursor != null && !cursor.isBlank()) {
+            sql += " WHERE id > ?";
+            params.add(UUID.fromString(cursor));
+        }
+
+        sql += " ORDER BY id LIMIT ?";
+        params.add(limit + 1);
+
+        List<Category> results = jdbc.query(sql, categoryRowMapper, params.toArray());
+
+        boolean hasNext = results.size() > limit;
+        String nextCursor = null;
+        if (hasNext) {
+            results = results.subList(0, limit);
+            nextCursor = results.get(results.size() - 1).id().toString();
+        }
+
+        return new PaginatedResponse<>(results, hasNext, nextCursor);
     }
 
-    public List<Product> findProducts(String categorySlug) {
-        if (categorySlug != null && !categorySlug.isBlank()) {
-            return jdbc.query(
-                    "SELECT p.id, p.category_id, p.name, p.slug, p.description, " +
-                            "p.delivery_model, p.is_published, p.created_at " +
-                            "FROM product p JOIN category c ON p.category_id = c.id " +
-                            "WHERE c.slug = ? AND p.is_published = true ORDER BY p.name",
-                    productRowMapper, categorySlug);
-        }
-        return jdbc.query(
+    public PaginatedResponse<Product> findProducts(Integer pageSize, String cursor, String categorySlug) {
+        Integer limit = pageSize != null ? Math.min(pageSize, 100) : 20;
+        StringBuilder sql = new StringBuilder(
                 "SELECT p.id, p.category_id, p.name, p.slug, p.description, " +
                         "p.delivery_model, p.is_published, p.created_at " +
-                        "FROM product p WHERE p.is_published = true ORDER BY p.name",
-                productRowMapper);
+                        "FROM product p");
+        List<Object> params = new ArrayList<>();
+
+        if (categorySlug != null && !categorySlug.isBlank()) {
+            sql.append(" JOIN category c ON p.category_id = c.id WHERE c.slug = ? AND p.is_published = true");
+            params.add(categorySlug);
+        } else {
+            sql.append(" WHERE p.is_published = true");
+        }
+
+        if (cursor != null && !cursor.isBlank()) {
+            sql.append(" AND p.id > ?");
+            params.add(UUID.fromString(cursor));
+        }
+
+        sql.append(" ORDER BY p.id LIMIT ?");
+        params.add(limit + 1);
+
+        List<Product> results = jdbc.query(sql.toString(), productRowMapper, params.toArray());
+
+        boolean hasNext = results.size() > limit;
+        String nextCursor = null;
+        if (hasNext) {
+            results = results.subList(0, limit);
+            nextCursor = results.get(results.size() - 1).id().toString();
+        }
+
+        return new PaginatedResponse<>(results, hasNext, nextCursor);
     }
 
-    public List<Offer> findOffers(String productSlug) {
-        if (productSlug != null && !productSlug.isBlank()) {
-            return jdbc.query(
-                    "SELECT o.id, o.product_version_id, o.name, o.slug, o.description, " +
-                            "o.pricing_unit, o.is_published, o.created_at " +
-                            "FROM offer o JOIN product_version pv ON o.product_version_id = pv.id " +
-                            "JOIN product p ON pv.product_id = p.id " +
-                            "WHERE p.slug = ? AND o.is_published = true ORDER BY o.name",
-                    offerRowMapper, productSlug);
-        }
-        return jdbc.query(
+    public PaginatedResponse<Offer> findOffers(Integer pageSize, String cursor, String productSlug) {
+        Integer limit = pageSize != null ? Math.min(pageSize, 100) : 20;
+        StringBuilder sql = new StringBuilder(
                 "SELECT o.id, o.product_version_id, o.name, o.slug, o.description, " +
                         "o.pricing_unit, o.is_published, o.created_at " +
-                        "FROM offer o WHERE o.is_published = true ORDER BY o.name",
-                offerRowMapper);
+                        "FROM offer o");
+        List<Object> params = new ArrayList<>();
+
+        if (productSlug != null && !productSlug.isBlank()) {
+            sql.append(" JOIN product_version pv ON o.product_version_id = pv.id ");
+            sql.append("JOIN product p ON pv.product_id = p.id ");
+            sql.append("WHERE p.slug = ? AND o.is_published = true");
+            params.add(productSlug);
+        } else {
+            sql.append(" WHERE o.is_published = true");
+        }
+
+        if (cursor != null && !cursor.isBlank()) {
+            sql.append(" AND o.id > ?");
+            params.add(UUID.fromString(cursor));
+        }
+
+        sql.append(" ORDER BY o.id LIMIT ?");
+        params.add(limit + 1);
+
+        List<Offer> results = jdbc.query(sql.toString(), offerRowMapper, params.toArray());
+
+        boolean hasNext = results.size() > limit;
+        String nextCursor = null;
+        if (hasNext) {
+            results = results.subList(0, limit);
+            nextCursor = results.get(results.size() - 1).id().toString();
+        }
+
+        return new PaginatedResponse<>(results, hasNext, nextCursor);
     }
 
     // --- RowMappers ---

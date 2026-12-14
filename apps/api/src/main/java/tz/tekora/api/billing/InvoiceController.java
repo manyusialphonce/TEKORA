@@ -1,11 +1,11 @@
 package tz.tekora.api.billing;
 
+import tz.tekora.api.catalog.PaginatedResponse;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
 
 import java.net.URI;
-import java.util.List;
 import java.util.UUID;
 
 /**
@@ -40,9 +40,13 @@ public class InvoiceController {
     }
 
     @GetMapping
-    public ResponseEntity<List<BillingRepository.Invoice>> listInvoices(
-            @RequestParam String organizationId) {
-        return ResponseEntity.ok(billing.findInvoicesByOrganization(UUID.fromString(organizationId)));
+    public ResponseEntity<PaginatedResponse<BillingRepository.Invoice>> listInvoices(
+            @RequestParam String organizationId,
+            @RequestParam(required = false) Integer size,
+            @RequestParam(required = false) String cursor) {
+        PaginatedResponse<BillingRepository.Invoice> result = billing.findInvoicesByOrganization(
+                UUID.fromString(organizationId), size, cursor);
+        return ResponseEntity.ok(result);
     }
 
     @PostMapping("/{id}/suspend")

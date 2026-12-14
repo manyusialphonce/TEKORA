@@ -12,6 +12,9 @@ import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.List;
 import java.util.UUID;
 
@@ -31,6 +34,31 @@ public class OrderRepository {
 
     @Transactional
     public Quote createQuote(QuoteInput input) {
+        // Validate quote total against line items (H-01: business integrity)
+        BigDecimal expectedTotal = BigDecimal.ZERO;
+        for (QuoteLineInput line : input.lines()) {
+            BigDecimal unitPrice = new BigDecimal(line.unitPrice());
+            BigDecimal lineTotal = new BigDecimal(line.lineTotal());
+            // Validate line total matches unit price * quantity
+            BigDecimal calculatedLineTotal = unitPrice
+                    .multiply(BigDecimal.valueOf(line.quantity()))
+                    .setScale(2, RoundingMode.HALF_UP);
+            if (lineTotal.compareTo(calculatedLineTotal) != 0) {
+                throw new IllegalArgumentException(
+                        "Line total '" + line.lineTotal() + "' does not match unit price '"
+                                + line.unitPrice() + "' x quantity " + line.quantity()
+                                + " (expected " + calculatedLineTotal + ")");
+            }
+            expectedTotal = expectedTotal.add(lineTotal);
+        }
+
+        BigDecimal inputTotal = new BigDecimal(input.totalAmount());
+        if (inputTotal.compareTo(expectedTotal.setScale(2, RoundingMode.HALF_UP)) != 0) {
+            throw new IllegalArgumentException(
+                    "Quote total '" + input.totalAmount() + "' does not match sum of line totals '"
+                            + expectedTotal.setScale(2, RoundingMode.HALF_UP) + "'");
+        }
+
         UUID id = UUID.randomUUID();
         jdbc.update(
                 "INSERT INTO quote (id, organization_id, price_version_ref, total_amount, " +
