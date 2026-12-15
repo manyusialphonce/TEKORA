@@ -86,7 +86,7 @@ echo $response;`;
         <p>All API requests require authentication via a Bearer token in the <code>Authorization</code> header:</p>
         <pre style={{ background: "var(--tekora-bg)", padding: "0.75rem", borderRadius: "0.375rem", border: "1px solid var(--tekora-border)", overflow: "auto" }}>
 Authorization: Bearer &lt;your-api-key&gt;</pre>
-        <p>API keys are created and managed in the Developer Hub. Store your API key securely—it is shown only once upon creation.</p>
+        <p className="note">API key creation and management is not yet available in the Developer Hub (credential management is pending identity provider approval per DEC-TECH-014). Use sandbox API keys provided by the platform team for local development.</p>
       </section>
 
       <section style={{ marginTop: "2rem" }}>

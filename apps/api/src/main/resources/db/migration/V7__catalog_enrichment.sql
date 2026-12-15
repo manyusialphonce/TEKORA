@@ -16,25 +16,25 @@ INSERT INTO category (id, name, slug, description, created_at)
 VALUES (random_uuid(), 'Developer Tools & API Infrastructure', 'developer-tools', 'APIs, SDKs, developer tools and infrastructure', now());
 
 INSERT INTO product (id, category_id, name, slug, description, delivery_model, is_published, created_at)
-SELECT id, 'Developer Tools', 'developer-tools-api', 'Developer Tools & API Infrastructure', 'integrated', true, now()
-FROM category WHERE slug = 'developer-tools';
+SELECT random_uuid(), c.id, 'developer-tools-api', 'Developer Tools & API Infrastructure', 'integrated', true, now()
+FROM category c WHERE slug = 'developer-tools';
 
 INSERT INTO product_version (id, product_id, version, description, effective_from, created_at)
-SELECT id, '1.0', 'First version', now(), now()
-FROM product WHERE slug = 'developer-tools-api';
+SELECT random_uuid(), p.id, '1.0', 'First version', now(), now()
+FROM product p WHERE slug = 'developer-tools-api';
 
 INSERT INTO offer (id, product_version_id, name, slug, description, pricing_unit, is_published, auth_type, sandbox_support, api_version, created_at)
-SELECT id, 'TEKORA Catalog API', 'tekora-catalog-api', 'Read-only service catalog discovery with categories, products and offers', 'request/1k', true, 'none', true, 'v1', now()
-FROM product_version WHERE product_id = (SELECT id FROM product WHERE slug = 'developer-tools-api');
+SELECT random_uuid(), pv.id, 'TEKORA Catalog API', 'tekora-catalog-api', 'Read-only service catalog discovery with categories, products and offers', 'request/1k', true, 'none', true, 'v1', now()
+FROM product_version pv JOIN product p ON pv.product_id = p.id WHERE p.slug = 'developer-tools-api';
 
 INSERT INTO offer (id, product_version_id, name, slug, description, pricing_unit, is_published, auth_type, sandbox_support, api_version, created_at)
-SELECT id, 'TEKORA Orders API', 'tekora-orders-api', 'Order creation and quote snapshot management', 'request/1k', true, 'api_key', true, 'v1', now()
-FROM product_version WHERE product_id = (SELECT id FROM product WHERE slug = 'developer-tools-api');
+SELECT random_uuid(), pv.id, 'TEKORA Orders API', 'tekora-orders-api', 'Order creation and quote snapshot management', 'request/1k', true, 'api_key', true, 'v1', now()
+FROM product_version pv JOIN product p ON pv.product_id = p.id WHERE p.slug = 'developer-tools-api';
 
 INSERT INTO offer (id, product_version_id, name, slug, description, pricing_unit, is_published, auth_type, sandbox_support, api_version, created_at)
-SELECT id, 'TEKORA Provisioning API', 'tekora-provisioning-api', 'Resource provisioning operation skeleton with UNKNOWN reconciliation', 'request/1k', true, 'api_key', true, 'v1', now()
-FROM product_version WHERE product_id = (SELECT id FROM product WHERE slug = 'developer-tools-api');
+SELECT random_uuid(), pv.id, 'TEKORA Provisioning API', 'tekora-provisioning-api', 'Resource provisioning operation skeleton with UNKNOWN reconciliation', 'request/1k', true, 'api_key', true, 'v1', now()
+FROM product_version pv JOIN product p ON pv.product_id = p.id WHERE p.slug = 'developer-tools-api';
 
 INSERT INTO offer (id, product_version_id, name, slug, description, pricing_unit, is_published, auth_type, sandbox_support, api_version, created_at)
-SELECT id, 'TEKORA Billing API', 'tekora-billing-api', 'Invoice and credit note foundation with immutable line snapshots', 'request/1k', true, 'api_key', true, 'v1', now()
-FROM product_version WHERE product_id = (SELECT id FROM product WHERE slug = 'developer-tools-api');
+SELECT random_uuid(), pv.id, 'TEKORA Billing API', 'tekora-billing-api', 'Invoice and credit note foundation with immutable line snapshots', 'request/1k', true, 'api_key', true, 'v1', now()
+FROM product_version pv JOIN product p ON pv.product_id = p.id WHERE p.slug = 'developer-tools-api';
