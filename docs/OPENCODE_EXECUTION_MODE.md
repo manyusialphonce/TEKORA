@@ -14,7 +14,7 @@ Use the Build agent and run `/tekora-execute`. The read-only `/tekora-start` and
 
 DEC-002 approves the Minimal Control Plane:
 
-1. **WP-06-01 — Read-only catalog discovery:** categories, products, offers and eligibility/publication filtering. Preserve CAT-01–CAT-22; do not fabricate products, prices, provider capabilities or offers.
+1. **WP-06-01 — Read-only catalog discovery:** categories, products, offers and eligibility/publication filtering. Verify a fresh database contains all 22 approved category parent records; if absent, add a deterministic seed migration sourced only from `docs/CATEGORY_DEEP_DIVE_22_SERVICES.md` and `docs/PHASE_01_MASTER_SERVICE_CATALOG_GAP_REGISTER.md`. Do not fabricate products, prices, provider capabilities or offers. Fix pagination lower-bound/invalid-cursor handling and ensure published offers cannot leak through an unpublished parent product.
 2. **WP-06-02 — Quote and order foundation:** immutable quote snapshots and order lifecycle (pending/accepted/rejected/cancelled), with transactional integrity and idempotency. Do not expose mutation/read routes to unauthenticated callers. DEC-TECH-014 identity is still pending; keep protected routes denied until a verified authorization context and tenant ownership checks exist.
 3. **WP-06-03 — Provisioning operation skeleton:** desired/observed resource state, operation lifecycle, idempotency and UNKNOWN/reconciliation behavior. No live provider execution, provider credentials, external resources or category-specific fulfilment.
 4. **WP-06-05 — CI and PostgreSQL migration verification:** make the migration suite pass against real PostgreSQL in CI and document repeatable local verification. Security, tenant-isolation, validation, concurrency and regression tests are cross-cutting acceptance criteria for the approved work packages, not permission to expand product scope.
@@ -42,7 +42,7 @@ Run the complete API Maven verify against PostgreSQL and the web checks after th
 
 - Keep deny-by-default security. The only route class DEC-002 describes as public is read-only catalog discovery, and only after its response fields/publication filtering are verified. Permit exact GET catalogue routes only; do not open wildcard API routes.
 - All quote/order/resource mutations require a verified principal and server-side organization/project/resource ownership. Until identity and authorization are real, keep these endpoints denied; do not trust organization IDs supplied in request bodies/query parameters as proof of ownership.
-- Test IDOR/BOLA, cross-tenant reads/writes, invalid IDs, invalid pagination, state transitions, idempotency collisions and concurrent requests.
+- Test IDOR/BOLA, cross-tenant reads/writes, invalid IDs/cursors, zero/negative/oversized pagination, unpublished product/offer filtering, state transitions, idempotency collisions and concurrent requests.
 - Provisioning idempotency must bind key to resource ID, operation type and canonical payload. Handle PostgreSQL concurrency without querying inside an aborted transaction after a unique-constraint failure.
 - No live provider calls, production DNS, domain registration, paid cloud resources, real customer messages, payments, control numbers, public deployment or production database changes.
 - No secrets in code, logs, docs or commits. Never read/edit real `.env` files or secrets. Use synthetic test data only.
