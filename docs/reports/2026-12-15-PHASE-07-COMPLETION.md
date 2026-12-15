@@ -257,26 +257,93 @@
 
 ---
 
-## 10. Phase 07 Acceptance Assessment
+## 11. Acceptance-Readiness Audit — Final Findings
 
-| Criterion | Status | Evidence |
+### Audit Area 1: 22 Approved Service Categories — NOT AVAILABLE (BLOCKER)
+
+**Finding:** The catalog is empty. No categories, products, or offers are available through the Developer Hub.
+
+| Source | Finding |
+|---|---|
+| `V2__catalog.sql` | Creates `category` table with **0 INSERT statements** (empty seed) |
+| `V7__catalog_enrichment.sql` | Schema changes only; seed data explicitly omitted |
+| `V8__catalog_seed_and_idempotency_scoping.sql` | Constraint change only; seed data explicitly omitted |
+| Runtime catalog API | Returns empty `content[]` arrays with no seed data |
+
+**Reason for omission:** Seed data was removed from V7/V8 migrations to avoid `gen_random_uuid()` requiring the `pgcrypto` extension, which is not guaranteed in the CI PostgreSQL 18.7 image. Using H2-specific `random_uuid()` would break PostgreSQL migrations.
+
+**Remediation path:** Category seed data (all 22 canonical categories from `docs/CATEGORY_DEEP_DIVE_22_SERVICES.md`) must be added through a separate, PostgreSQL-compatible mechanism (e.g., a dedicated seed migration using `gen_random_uuid()` with `CREATE EXTENSION IF NOT EXISTS pgcrypto`, or an admin seeding tool). Per DEC-002, no fabricated products, offers, SKUs, or pricing may be invented.
+
+**Impact:** The Developer Hub catalog page renders but displays "No categories" / "No products" / "No offers" until seed data is provisioned. The hub pages and API routes are functional but have no data to display.
+
+### Audit Area 2: WCAG 2.2 AA Fundamentals — PARTIAL GAPS
+
+| WCAG Criterion | Finding | Status |
 |---|---|---|
-| DEC-002 scope respected | ✅ | Read-only catalog discovery only; no live provider, payment, identity |
-| V7 migration applies on PostgreSQL | ✅ | CI run #50 green |
-| CatalogRepository extended with V7 columns | ✅ | 9 tests passing |
-| All 7 hub pages implemented | ✅ | Typecheck, lint, build pass |
-| CI green | ✅ | Run #50 SUCCESS |
-| Tests pass (non-skipped) | ✅ | 36 passed, 0 failed, 0 errors |
-| Skipped test not counted as passed | ✅ | PostgresMigrationTest explicitly skipped locally |
-| Security reviewed | ✅ | Deny-by-default; catalog GET only public |
-| Docs reflect reality | ✅ | No fake claims; credential management noted as pending |
+| Semantic HTML | ✅ `<main>`, `<nav>`, `<h1>`, `<h2>`, `<table>`, `<ul>`, `<ol>`, `<section>` used appropriately | Pass |
+| Section headings | ✅ `aria-labelledby` on hub home sections | Pass |
+| Color-only status | ❌ Line 254 of `catalog/page.tsx`: `authType` distinguished by color only (`var(--tekora-fg)` vs `var(--tekora-accent)`). Line 266: `sandboxSupport` distinguished by color only (green/red). | **Fail** |
+| Focus visibility | ❌ No custom `:focus` or focus-visible styles found in any Phase 07 page; relies on browser defaults | **Fail** |
+| Accessible labels | ❌ No `aria-label`, `aria-describedby`, or `alt` attributes found in any Phase 07 page | **Fail** |
+| Keyboard navigation | ✅ Native `<button>`, `<Link>`, `<input>`, `<select>`, `<textarea>` elements are keyboard-operable | Pass |
+| Responsive layout | ✅ Flexbox/grid with `flexWrap`, `auto-fill`, `gap` — mobile-responsive | Pass |
 
-**Overall Phase 07 Status: DONE** — All deliverables complete, tests passing, CI green, DEC-002 scope respected.
+**Remediation path:** Add `aria-label` attributes to interactive elements, implement `:focus-visible` styles with sufficient contrast, and add non-color indicators (text labels, icons, or borders) for `authType` and `sandboxSupport` status badges. Defer to Phase 03 accessibility review.
+
+### Audit Area 3: SDK/Webhook Limitations — NO PLACEHOLDER PRESENTED AS OPERATIONAL
+
+| Element | Finding | Status |
+|---|---|---|
+| SDKs page authentication | ✅ Correctly states API key creation is "not yet available" per DEC-TECH-014 | Pass |
+| SDKs page note | ✅ Uses `your-api-key` placeholder, clearly marked as placeholder | Pass |
+| Webhooks page line 19 | ⚠️ Describes HMAC-SHA256 signature verification as if operational; no webhook endpoint exists (deny-by-default API) | Conceptual documentation only |
+| Webhooks page line 24 | ⚠️ "Retrieve your webhook secret key from the Developer Hub" — credential management is NOT available (DEC-TECH-014 PENDING) | **Fail** — placeholder presented as operational |
+| Webhooks sandbox section | ✅ Correctly labelled as SIMULATED environment | Pass |
+| SDK snippets | ✅ Use `your-api-key` placeholders, clearly marked as examples | Pass |
+
+**Remediation path:** Update webhooks page line 24 to clarify that webhook secret retrieval is pending identity provider approval (DEC-TECH-014), consistent with the SDKs page note. Frame webhook signature documentation as conceptual/architectural guidance, not operational capability.
+
+### Audit Area 4: Branch Ancestry, Commit Integrity & Integration — PASS
+
+| Check | Finding | Status |
+|---|---|---|
+| Local branch | `codex/phase-05-platform-foundation` | ✅ |
+| Local HEAD | `d5dbedf` (Phase 07 completion report) | ✅ |
+| Origin sync | In sync with `origin/codex/phase-05-platform-foundation` (no unpushed changes) | ✅ |
+| Origin/main divergence | Branch diverged from `origin/main` (`0cd96cf`); expected for feature branch | ✅ |
+| Merge/overwrite | None performed; no force-push or history rewrite | ✅ |
+| Commit integrity | All Phase 07 commits (`09a22b5`, `c015872`) + migration fixes (`23b9bd8`, `22574a3`) + report (`d5dbedf`) intact | ✅ |
+| CI status | Run #50 SUCCESS (Web + API green) | ✅ |
 
 ---
 
-## 11. Recommended Next Step
+## 12. Final Acceptance Status
 
-**Stop at owner acceptance gate.** Phase 07 is complete and CI-verified. Do not proceed to Phase 08 (Internal Operations Platform) until explicit owner approval is obtained.
+| Acceptance Criterion | Status | Evidence |
+|---|---|---|
+| DEC-002 scope respected (read-only catalog only) | ✅ Done | No live provider, payment, identity, or domain registration |
+| V7 migration applies on PostgreSQL 18.7 | ✅ Done | CI run #50 SUCCESS |
+| CatalogRepository extended with V7 columns | ✅ Done | 9 tests passing |
+| All 7 hub pages implemented | ✅ Done | Typecheck, lint, build pass |
+| CI green | ✅ Done | Run #50 SUCCESS |
+| Tests pass (non-skipped counted) | ✅ Done | 36 passed, 0 failed, 0 errors |
+| Skipped test not counted as passed | ✅ Done | `PostgresMigrationTest` skipped locally, runs in CI |
+| Security reviewed | ✅ Done | Deny-by-default; catalog GET only public |
+| 22 categories available in catalog | ❌ **BLOCKED** | No seed data in any migration; catalog is empty |
+| WCAG 2.2 AA contrast/keyboard/focus/labels | ❌ **PARTIAL** | Color-only status signals, no custom focus, limited ARIA |
+| No placeholder presented as operational | ❌ **PARTIAL** | Webhook secret retrieval claim on line 24 presented as operational |
+| Branch ancestry & commit integrity | ✅ Done | In sync with origin, no force-push/rewrite |
+| Report updated with evidence | ✅ Done | This document |
 
-If approved for Phase 08, the scope would be: work queues, approvals, support, finance/reconciliation, provider registry, audit — within DEC-002 MVP boundaries (no Billing/Finance extension until separately clarified).
+**Overall Phase 07 Acceptance Status: PARTIAL**
+
+Phase 07 implementation is complete and CI-verified, but **cannot proceed to Phase 08** until the following are resolved:
+
+1. **Category seed data** — Add all 22 canonical categories through a PostgreSQL-compatible mechanism (blocker for catalog functionality)
+2. **WCAG 2.2 AA gaps** — Fix color-only status signals, add focus-visible styles, add ARIA labels
+3. **Webhook documentation** — Clarify that credential/webhook secret retrieval is pending DEC-TECH-014 approval
+
+**Recommended next step:** Owner review of these findings. If the owner accepts Phase 07 as PARTIAL with these known issues, Phase 08 may proceed. If the owner requires all issues resolved first, address items 1–3 before the Phase 07 acceptance gate.
+
+---
+
