@@ -1,60 +1,69 @@
 # TEKORA — OpenCode Start Here
 
-**Purpose:** One direct entry point for OpenCode implementation. The canonical product requirements remain in the Blueprint and supporting documents; current execution authorization and safety boundaries are defined in `docs/OPENCODE_EXECUTION_MODE.md`.
+**Purpose:** Direct entry point for the already-authorized Phase 06 implementation.
+**Repository:** `manyusialphonce/TEKORA`, default branch `main`.
+**Scope authority:** `docs/decisions/DEC-002-mvp-scope.md`.
 
-## Current project state
+## Current state at 15 December 2026
 
-The repository has progressed beyond the original documentation-only baseline. Do not rely on old audit snapshots. Inspect the actual checkout, Git status, source tree, migrations, tests and latest CI before acting.
+The repository contains a Next.js foundation shell, Spring Boot API modules for catalog, orders, provisioning and an existing billing skeleton, Flyway migrations V1–V6, tests, Docker Compose and GitHub Actions CI. This is partial implementation, not a production-ready customer platform.
 
-**Current active phase:** Phase 06 — Core Service Development.
-**Owner authorization:** Phase 06 implementation is explicitly authorized. Do not repeat completed discovery phases or ask for the same authorization again.
-**Current objective:** Resolve existing build/CI blockers, complete the approved Phase 06 work packages, integrate the real frontend/API workflows, test, verify and document.
+Latest inspected CI run `49488777964`:
+- Web typecheck/lint/build: PASS.
+- API PostgreSQL migration verification: FAIL because `resource_project_idx` is created in V4 and attempted again in V6.
+- npm install reported 3 vulnerabilities (2 high, 1 critical); advisory details still require review.
+
+The API security configuration currently allows health probes only and denies all other routes. No authentication/identity issuer is configured. Do not expose quote/order/resource mutations until identity and server-side tenant authorization are real and tested.
 
 ## Required first command
 
-Start a new OpenCode session with the **Build** agent and run:
+Open a new OpenCode session in the TEKORA repository, select the **Build** agent and run:
 
 ```text
 /tekora-execute
 ```
 
-Do not use the read-only `/tekora-start` or `/tekora-audit` workflow as the implementation entry point. Those commands are historical discovery workflows and must not block the already-authorized Phase 06 work.
+Do not run `/tekora-start` or `/tekora-audit` as a prerequisite. They remain read-only audit commands for a separately requested fresh audit.
 
 ## Mandatory reading
 
 1. `AGENTS.md`
 2. `docs/OPENCODE_EXECUTION_MODE.md`
-3. `README.md`
-4. `MASTER_IMPLEMENTATION_PROMPT.md`
+3. `docs/decisions/DEC-002-mvp-scope.md`
+4. `README.md`
 5. `docs/MASTER_PLATFORM_BLUEPRINT.md`
 6. `docs/IMPLEMENTATION_EXECUTION_PLAYBOOK.md`
 7. `docs/TECHNICAL_DECISION_REGISTER.md`
-8. `docs/ENGINEERING_ENVIRONMENT_AND_OPENCODE_RUNBOOK.md`
-9. `docs/reports/2026-12-11-PHASE-06-PREPARATION.md`
-10. Relevant Phase 06 architecture, requirements, source, migrations, tests and CI logs.
+8. `docs/reports/2026-12-11-PHASE-06-PREPARATION.md`
+9. Relevant source, migration, test and CI files.
 
-If older documents conflict by requiring read-only discovery, a new Phase 00 audit, or another owner approval before Phase 06, follow `docs/OPENCODE_EXECUTION_MODE.md` for this authorized scope. Preserve their historical content and requirements; do not silently delete or shorten them.
+If older historical documents say implementation is not started or require another approval, follow the current 15 December owner authorization for DEC-002 only. Preserve historical records; do not silently rewrite history.
 
 ## Execution sequence
 
-1. Verify current branch, HEAD, working tree, repository tree and latest CI.
-2. Reproduce and fix the highest-priority PostgreSQL migration/CI blocker safely.
-3. Complete WP-06-01 Catalog & Offers.
-4. Complete WP-06-02 Quotes & Orders.
-5. Complete WP-06-03 Provisioning operation lifecycle.
-6. Complete WP-06-04 Billing & Finance within the approved sandbox boundary.
-7. Complete WP-06-05 database integrity, security and regression testing.
-8. Integrate the next coherent frontend workflow with real APIs.
-9. Run verification, review the diff, update README/Blueprint/requirement status and write a dated evidence-based report.
+1. Verify current checkout, branch, HEAD, working tree and latest CI.
+2. Reproduce and safely fix the V4/V6 duplicate PostgreSQL index migration failure.
+3. Inspect npm audit advisories and resolve only compatible, reviewed dependency updates; do not run `npm audit fix --force`.
+4. Complete WP-06-01 read-only catalogue discovery for all approved category parents, with real publication/eligibility filtering and pagination.
+5. Complete WP-06-02 quote/order foundation with immutable snapshots, transaction integrity and idempotency. Keep routes denied until authentication and tenant authorization are verified.
+6. Complete WP-06-03 provider-neutral provisioning operation skeleton, UNKNOWN handling and concurrency-safe idempotency. No live providers.
+7. Complete WP-06-05 PostgreSQL CI and cross-cutting regression/security tests.
+8. Update README, requirements/Blueprint progress and a dated evidence-based report.
 
-Do not jump to Phase 07 while Phase 06 has unresolved critical acceptance criteria or broken CI.
+## Explicit scope exclusions
+
+- Do not extend WP-06-04 Billing & Finance until separately clarified/approved; the existing code is to be audited, not extended.
+- No payment processing, control-number issuance/collection, tax calculation or settlement.
+- No live domain registration, DNS changes, hosting fulfilment, provider integrations or paid infrastructure.
+- No production deployment.
+- No broad customer portal/checkout UI. The current web shell remains a foundation.
+
+All 22 service categories remain long-term scope. This MVP implements only the shared control-plane slice approved by DEC-002.
 
 ## Autonomy and safety
 
-Proceed without routine approval for reversible repository changes, local development, test runs, and documentation. Ask only for scope/commercial/legal decisions, external credentials/contracts, real costs, third-party effects, or irreversible/production operations.
-
-Never expose secrets, modify real `.env` files, force-push, destructively reset Git/databases, deploy publicly, change live DNS, create paid production resources, send real customer messages, process real payments, issue live control numbers, or perform external security testing without separate explicit authorization.
+Proceed without routine approval for reversible code changes, local development, tests and documentation. Ask only for scope expansion, legal/commercial/identity decisions, external credentials/contracts, real costs, third-party effects or irreversible/production actions. Never expose secrets, edit real `.env`, force-push, destructively reset Git/databases, weaken authorization or claim unrun tests passed.
 
 ## Delivery standard
 
-No plan-only output. Deliver working code and test evidence. Report exact commands and results. Use DONE, PARTIAL, BLOCKED, BROKEN, MISSING and NEEDS VERIFICATION accurately. Update root and module documentation to match verified implementation. Preserve the complete 22-category product scope.
+Deliver working code and evidence, not another plan. Report changed files, exact commands, actual test outcomes, security checks, blockers and next implementation task. Keep README and phase reports accurate.
