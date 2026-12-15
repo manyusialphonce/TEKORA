@@ -4,7 +4,7 @@
 
 TEKORA is the working name for a unified technology services platform: a professional public service-discovery experience, customer and developer portal, unified service control plane, and internal service-operations environment.
 
-> **Project status (15 December 2026):** Phase 06 implementation is in progress. A Next.js foundation shell and Spring Boot API modules (catalog, orders, provisioning and an existing billing skeleton) are present, with Flyway migrations V1–V6, automated tests and GitHub Actions CI. The latest inspected CI run before the migration correction passed web typecheck/lint/build but failed API PostgreSQL migration verification because `resource_project_idx` was created twice (V4 and V6). The duplicate V6 statement was removed in commit `c19d891`; verification on the new commit is pending. No production service, live provider integration, payment/control-number processing or production deployment is claimed.
+> **Project status (15 December 2026):** Phase 06 implementation is in progress. A Next.js foundation shell and Spring Boot API modules (catalog, orders, provisioning and an existing billing skeleton) are present, with Flyway migrations V1–V6, automated tests and GitHub Actions CI. The pre-fix CI run passed web typecheck/lint/build but failed API PostgreSQL migration verification because `resource_project_idx` was created twice (V4 and V6). The duplicate V6 statement was removed in commit `c19d891`; follow-up CI run [49506123399](https://github.com/manyusialphonce/TEKORA/actions/runs/49506123399) passed both jobs, including 30 API tests and the real PostgreSQL migration test. No production service, live provider integration, payment/control-number processing or production deployment is claimed.
 
 ## Canonical documents
 
@@ -231,7 +231,7 @@ See [Phase 01 Master Service Catalog & Gap Register](docs/PHASE_01_MASTER_SERVIC
 - **Phase 06:** authorized within `docs/decisions/DEC-002-mvp-scope.md` (Minimal Control Plane only).
 - **Web:** foundation shell only; CI web typecheck/lint/build passed in the latest inspected run.
 - **API:** catalog, quote/order, provisioning and existing billing code are present; API access remains deny-by-default except health probes because identity and tenant authorization are not yet ready.
-- **CI blocker:** The PostgreSQL duplicate-index statement was removed from V6 in commit `c19d891`. The API job must pass on that commit before this baseline is CI-green.
+- **CI blocker:** The PostgreSQL duplicate-index statement was removed from V6 in commit `c19d891`, and CI run [49506123399](https://github.com/manyusialphonce/TEKORA/actions/runs/49506123399) passed Web and API jobs. Dependency audit findings (2 high, 1 critical) remain unresolved.
 - **Dependency audit:** latest `npm ci` reported 3 vulnerabilities (2 high, 1 critical); advisory details require review.
 - **OpenCode readiness report:** [15 December 2026 review](docs/reports/2026-12-15-OPENCODE-READINESS-REVIEW.md).
 
