@@ -126,9 +126,9 @@ Scope; requirement IDs; acceptance criteria; baseline/audit findings; planned ta
 
 DONE, PARTIAL, BLOCKED, MISSING, BROKEN, NEEDS VERIFICATION, PROPOSED, PENDING. Never fabricate tests, screenshots, metrics, provider responses, deployments, integrations, commits or compliance claims.
 
-## First assignment
+## Historical first assignment — superseded for the current authorized scope
 
-Do not code. Perform Phase 00 discovery and project-definition audit only. Review this repository and all available project context, produce a traceable inventory of decisions, requirements, unknowns, assumptions, risks and dependencies, then propose Phase 00 deliverables and acceptance criteria. Identify gaps between the current documents and original discussions. Ask only essential questions; choose sensible best defaults when the user has delegated the choice. Stop and request approval before Phase 01.
+The original Phase 00 instruction above records the historical discovery-only starting point. It is not the current execution entry point. As of 15 December 2026, the owner has authorized Phase 06 implementation within DEC-002. Read `docs/OPENCODE_EXECUTION_MODE.md` and run `/tekora-execute` with Build. Do not repeat Phase 00–05 or request the same authorization again. DEC-002 remains the binding MVP boundary.
 
 
 ## Mandatory original-discussion reconciliation (do not omit)
@@ -252,7 +252,7 @@ Before implementing catalogue, products, plans, pricing, quotes, checkout, subsc
 
 ## Canonical first-session bootstrap and consolidated pricing evidence
 
-Start with `docs/OPENCODE_START_HERE.md` and `/tekora-start`. The first action must be a read-only Phase 00 audit of the actual checkout. For pricing categories 03–22, read the detailed consolidated source `docs/SKU_LEVEL_COMPETITIVE_PRICING_WAVES_02_04.md`; Wave 02 and Wave 03 are concise category summaries, not replacements for the detailed source. Preserve all existing requirements and do not begin implementation before the phase gate and explicit owner authorization.
+Start with `docs/OPENCODE_START_HERE.md` and `/tekora-execute` using Build. Inspect the actual checkout and latest CI once, then implement the already-authorized DEC-002 scope. `/tekora-start` is only for a separately requested read-only audit. For pricing categories 03–22, read the detailed consolidated source `docs/SKU_LEVEL_COMPETITIVE_PRICING_WAVES_02_04.md`; Wave 02 and Wave 03 are concise category summaries, not replacements for the detailed source. Preserve all existing requirements and do not begin implementation before the phase gate and explicit owner authorization.
 
 
 ---
@@ -265,7 +265,7 @@ OpenCode must now:
 1. Use the Build agent and execute `/tekora-execute`.
 2. Read `docs/OPENCODE_EXECUTION_MODE.md` and follow it as the current implementation mandate.
 3. Inspect the actual current repository and latest CI once, then begin implementation; do not repeat completed discovery phases or return another plan-only deliverable.
-4. Complete approved Phase 06 work packages WP-06-01 through WP-06-05 in dependency order, with real code, regression tests, security/tenant verification, frontend/API integration and documentation.
+4. Complete only DEC-002 scope: WP-06-01 read-only catalog discovery, WP-06-02 quote/order foundation, WP-06-03 provider-neutral provisioning skeleton and WP-06-05 PostgreSQL CI verification with cross-cutting tests. Do not extend WP-06-04 Billing/Finance or build a broad customer portal without separate approval. Keep protected mutations denied until identity and tenant authorization are verified.
 5. Continue autonomously on reversible in-scope tasks. Ask only for commercial/legal scope changes, external credentials/contracts, real costs, third-party effects or irreversible/production operations.
 6. Never claim tests, provider integrations, deployment or acceptance without evidence. Never weaken the 22-category scope or security requirements.
 
