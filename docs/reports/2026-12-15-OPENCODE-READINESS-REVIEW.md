@@ -9,7 +9,7 @@
 
 ## 1. Executive outcome
 
-The repository now has a usable OpenCode implementation entry point and real application foundation code. It is suitable for OpenCode to start the authorized Phase 06 work after the owner pulls the latest `main` branch locally. It is not a clean CI baseline: the API migration job is failing and dependency audit findings remain unresolved.
+The repository now has a usable OpenCode implementation entry point and real application foundation code. It is suitable for OpenCode to start the authorized Phase 06 work after the owner pulls the latest `main` branch locally. The duplicate-index migration failure has been corrected and the follow-up GitHub Actions run passes both Web and API jobs. Dependency audit findings remain unresolved, so this is not production-ready.
 
 The execution mandate is bounded by the approved DEC-002 Minimal Control Plane. This review explicitly prevents the OpenCode prompt from expanding into billing/payment implementation, identity issuance, live provider integrations or a full customer portal.
 
@@ -120,4 +120,4 @@ If local `git status` shows uncommitted changes, do not overwrite them; inspect 
 
 **READY FOR PRODUCTION / CUSTOMER LAUNCH: NO.**
 
-This report records a GitHub repository review only. It does not claim a local build, local OpenCode invocation, passing API CI, resolved npm advisories, production deployment or live provider verification.
+This report records a GitHub repository review and CI evidence. It does not claim a local build, local OpenCode invocation, resolved npm advisories, production deployment or live provider verification. The API and Web CI jobs did pass on commit `c19d891` in run 49506123399.
