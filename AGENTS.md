@@ -7,7 +7,7 @@ These rules are mandatory for OpenCode and every coding/research agent working i
 - TEKORA is a unified technology services platform, not merely a brochure, hosting storefront or redirect layer.
 - Product definition has three surfaces: public website/service marketplace; customer and developer portal; internal operations platform.
 - Support company-owned, managed, integrated, resold and partner-delivered services without assuming ownership of every provider.
-- Current work is discovery/documentation. Do not begin implementation until the relevant phase is explicitly authorized.
+- Historical discovery-only status is superseded for the currently owner-authorized Phase 06 scope. Follow `docs/OPENCODE_EXECUTION_MODE.md` and DEC-002; do not restart Phase 00–05 or expand beyond the approved Minimal Control Plane.
 - Company ownership and commercial-structure decisions are deferred; do not force them into platform discovery.
 - Do not merge a separate Wi-Fi management system into TEKORA unless explicitly approved.
 - Treat TEKORA and “Technology, Connected.” as working brand choices; legal/domain/market checks remain pending.
@@ -260,14 +260,14 @@ Before any catalogue, checkout, billing, metering, quote, subscription or pricin
 
 ## Canonical OpenCode bootstrap
 
-Use `docs/OPENCODE_START_HERE.md` as the single entry point and run `/tekora-start` for the first session. The first session is a read-only Phase 00 audit, not implementation. For categories 03–22, the detailed research source is `docs/SKU_LEVEL_COMPETITIVE_PRICING_WAVES_02_04.md`; Wave 02 and Wave 03 are category-focused summary companions. Do not treat duplicate summaries as independent approvals or replace the consolidated evidence with a shorter summary.
+Use `docs/OPENCODE_START_HERE.md` as the implementation entry point and run `/tekora-execute` with the Build agent. `/tekora-start` remains a read-only audit command only when a fresh audit is requested. For categories 03–22, the detailed research source is `docs/SKU_LEVEL_COMPETITIVE_PRICING_WAVES_02_04.md`; Wave 02 and Wave 03 are category-focused summary companions. Do not treat duplicate summaries as independent approvals or replace the consolidated evidence with a shorter summary.
 
 
 ## 16. Current owner authorization — Phase 06 implementation
 
 **Effective 15 December 2026.** The project owner has explicitly authorized implementation of the approved Phase 06 work packages. This authorization supersedes historical statements in this file that describe the project as discovery/documentation-only or require another approval before Phase 06 code may be written.
 
-- Phase 06 is the active phase. Execute the existing approved WP-06-01 through WP-06-05 scope; do not restart Phase 00–05 or produce repeated plan-only reports.
+- Phase 06 is the active phase. Execute only the DEC-002 approved Minimal Control Plane: WP-06-01 catalog discovery, WP-06-02 quote/order foundation, WP-06-03 provisioning skeleton, and WP-06-05 CI/PostgreSQL verification with cross-cutting tests. Do not extend WP-06-04 Billing/Finance until separately approved; do not build a broad customer portal.
 - Follow `docs/OPENCODE_EXECUTION_MODE.md` and start with `/tekora-execute` using the Build agent.
 - Routine reversible repository edits, local test execution, test fixtures and documentation updates do not require further approval.
 - Continue to protect secrets, customer data, production systems, third parties and irreversible operations. Separate explicit approval is still required for production deployment/migrations, live payments/control numbers, real customer messaging, paid resources, live DNS/domain actions, external security testing, destructive data operations, and other material external effects.
