@@ -1297,3 +1297,18 @@ The owner explicitly authorized opening Phase 04 while carrying the Phase 03 gap
 Phase 04 design artifacts are recorded in [Platform Architecture](architecture/PHASE_04_PLATFORM_ARCHITECTURE.md), [Threat Model](architecture/PHASE_04_THREAT_MODEL.md), and [Deployment, Recovery & Cost Plan](architecture/PHASE_04_DEPLOYMENT_RECOVERY_COST.md), with status and evidence in [the Phase 04 report](reports/2026-12-10-PHASE-04-TECHNICAL-ARCHITECTURE.md).
 
 **Phase 04 status: PARTIAL / PROPOSED.** The candidate modular-monolith context map, logical ERD, API/event boundaries, first-pass threat inventory, and deployment/recovery/cost evidence plan are documented. The owner has not approved the architecture or stack. Hosting/identity, provider/legal/privacy evidence, cost/capacity assumptions, service objectives and RPO/RTO remain pending or blocked. Phase 03 gaps remain active follow-ups. No application implementation, provider activation, infrastructure spend or production operation is authorized. Phase 05 cannot begin until the Phase 04 decisions and evidence are reviewed and the owner explicitly approves the next phase.
+
+
+---
+
+## Section 43 — Phase 06 implementation authorization and repository status (15 December 2026)
+
+The owner has authorized Phase 06 implementation within the approved DEC-002 Minimal Control Plane. The current execution contract is `docs/OPENCODE_EXECUTION_MODE.md`; the direct OpenCode entry point is `/tekora-execute` using the Build agent. This authorization supersedes historical read-only-first-session and implementation-not-authorized statements in earlier dated sections for this bounded Phase 06 scope only. Historical records remain intact as snapshots of their dates.
+
+**Repository evidence reviewed:** GitHub `main` includes a Next.js foundation shell, Spring Boot catalog/order/provisioning and existing billing code, Flyway migrations V1–V6, tests, Docker Compose and CI. The web CI job passed typecheck/lint/build in the latest inspected run. The API PostgreSQL migration job failed because `resource_project_idx` is created in V4 and attempted again in V6. npm installation reported 3 dependency vulnerabilities (2 high, 1 critical), with advisory details still to be reviewed.
+
+**Current Phase 06 scope:** WP-06-01 read-only catalog discovery; WP-06-02 quote/order foundation; WP-06-03 provider-neutral provisioning operation skeleton; WP-06-05 CI/PostgreSQL migration verification with cross-cutting security, tenant, validation, concurrency and regression tests. WP-06-04 Billing/Finance exists in code but is not extended under this authorization pending separate scope clarification. No payment processing, control-number issuance, tax calculation, settlement, live provider execution, paid resources, live DNS/domain changes or production deployment is authorized.
+
+**Security gate:** Current API security permits actuator health probes and denies all other routes. Identity issuance/authentication is not configured. Read-only public catalog GET access may be enabled only with exact route/method allowlisting and verified public-field/publication filtering. Quote/order/resource mutations must remain denied until verified authentication and server-side tenant ownership enforcement are implemented and tested.
+
+**Status: PARTIAL — authorized to implement, not CI-green, not production-ready.** See `docs/reports/2026-12-15-OPENCODE-READINESS-REVIEW.md` for the evidence and first-task sequence. All 22 category parents remain long-term scope; this MVP selection does not remove, merge or downgrade any category.
