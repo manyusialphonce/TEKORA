@@ -27,16 +27,16 @@ All 22 categories remain in the long-term platform scope. MVP deferral is not de
 
 ## 3. First blocker — verified CI failure
 
-Readiness review initially observed CI run `49488777964` failing on the duplicate index. A correction was committed to `main` at `c19d8915687fb897a0c1a3bd91d1f2d1b30127e`: V6 no longer recreates `resource_project_idx`, because V4 already creates it. The CI run triggered by this correction is the required verification; do not call the migration fixed until PostgreSQL CI passes.
+Readiness review initially observed CI run `49488777964` failing on the duplicate index. A correction was committed to `main` at `c19d8915687fb897a0c1a3bd91d1f2d1b30127e`: V6 no longer recreates `resource_project_idx`, because V4 already creates it. GitHub Actions run [49506123399](https://github.com/manyusialphonce/TEKORA/actions/runs/49506123399) passed both Web and API jobs; Maven reported 30 tests, 0 failures, 0 errors, 0 skipped, including the real PostgreSQL migration test.
 
 - Web typecheck, lint and production build: **PASS**.
-- API Maven/PostgreSQL job: **FAIL**.
+- API Maven/PostgreSQL job on the pre-fix baseline: **FAIL**; the follow-up run after the V6 correction **PASS**.
 - Root cause: V4 creates `resource_project_idx`; V6 attempted to create it a second time. The duplicate statement has now been removed from V6; verify the new migration against a fresh PostgreSQL database and inspect any local Flyway history before use.
 - npm installation reports 3 dependency vulnerabilities (2 high, 1 critical); the exact advisories have not yet been captured in this review.
 
 The duplicate statement has been removed from V6 because V4 already creates the index. Verify that the existing index definition matches the FK column and run Flyway against a fresh disposable PostgreSQL database. Inspect any local/shared `flyway_schema_history` before using the modified migration. If V6 has a successful applied row anywhere, stop and document a controlled checksum/reconciliation procedure; never run `flyway repair`, reset or drop data blindly. Do not use `IF NOT EXISTS` as a substitute for checking index definition.
 
-Run the complete API Maven verify against PostgreSQL and the web checks after the committed correction. Record the resulting CI run and exact outcomes. Capture exact commands, outcomes and CI link.
+The V6 correction is verified by CI run 49506123399. Continue to rerun the complete API Maven verify against PostgreSQL and web checks for subsequent changes; record exact outcomes. Capture exact commands, outcomes and CI link.
 
 ## 4. Security and implementation constraints
 
@@ -62,4 +62,4 @@ Update README and a dated implementation report under `docs/reports/`. Do not re
 
 ## 7. First session
 
-Immediately execute `/tekora-execute` using Build. First inspect current branch/HEAD/status and verify the V6 correction with PostgreSQL CI and local Flyway history. Then continue with approved catalog, order and provisioning tasks in dependency order. Do not implement Billing/Finance or a broad customer portal as part of this authorization. Do not stop after audit or planning.
+Immediately execute `/tekora-execute` using Build. First inspect current branch/HEAD/status and confirm the V6 correction and local Flyway history. The migration CI check has passed on commit c19d891; continue with npm audit and the approved catalog, order and provisioning tasks in dependency order. Do not implement Billing/Finance or a broad customer portal as part of this authorization. Do not stop after audit or planning.
