@@ -44,7 +44,7 @@ If older historical documents say implementation is not started or require anoth
 1. Verify current checkout, branch, HEAD, working tree and latest CI.
 2. Verify the V6 duplicate-index correction in a fresh PostgreSQL migration run and inspect local Flyway history before applying it.
 3. Inspect npm audit advisories and resolve only compatible, reviewed dependency updates; do not run `npm audit fix --force`.
-4. Complete WP-06-01 read-only catalogue discovery for all approved category parents, with real publication/eligibility filtering and pagination.
+4. Complete WP-06-01 read-only catalogue discovery: verify/seed all 22 approved category parents from canonical docs, correct pagination validation, invalid cursors and unpublished parent-product offer filtering; do not create mock SKUs/prices.
 5. Complete WP-06-02 quote/order foundation with immutable snapshots, transaction integrity and idempotency. Keep routes denied until authentication and tenant authorization are verified.
 6. Complete WP-06-03 provider-neutral provisioning operation skeleton, UNKNOWN handling and concurrency-safe idempotency. No live providers.
 7. Complete WP-06-05 PostgreSQL CI and cross-cutting regression/security tests.
