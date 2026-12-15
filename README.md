@@ -4,7 +4,7 @@
 
 TEKORA is the working name for a unified technology services platform: a professional public service-discovery experience, customer and developer portal, unified service control plane, and internal service-operations environment.
 
-> **Project status:** Discovery and documentation baseline only. No application implementation, production service, provider integration, database, deployment, or passing test suite is claimed.
+> **Project status (15 December 2026):** Phase 06 implementation is in progress. A Next.js foundation shell and Spring Boot API modules (catalog, orders, provisioning and an existing billing skeleton) are present, with Flyway migrations V1–V6, automated tests and GitHub Actions CI. The pre-fix CI run passed web typecheck/lint/build but failed API PostgreSQL migration verification because `resource_project_idx` was created twice (V4 and V6). The duplicate V6 statement was removed in commit `c19d891`; follow-up CI run [49506123399](https://github.com/manyusialphonce/TEKORA/actions/runs/49506123399) passed both jobs, including 30 API tests and the real PostgreSQL migration test. No production service, live provider integration, payment/control-number processing or production deployment is claimed.
 
 ## Canonical documents
 
@@ -217,10 +217,22 @@ Research evidence and limitations for Waves 02–04 are recorded in [SKU Pricing
 
 ## Phase 01 catalog and gap register
 
-See [Phase 01 Master Service Catalog & Gap Register](docs/PHASE_01_MASTER_SERVICE_CATALOG_GAP_REGISTER.md) for the consolidated candidate families and 18-field specification gap assessment across all 22 categories. The Phase 01 catalog/gap-analysis deliverable is **DONE**. Product-level discovery remains **PARTIAL** where unknowns are explicitly mapped to owners and later phases; this does not approve an MVP, validate providers, or authorize application implementation. The dated Phase 01 report records evidence and remaining work.
+See [Phase 01 Master Service Catalog & Gap Register](docs/PHASE_01_MASTER_SERVICE_CATALOG_GAP_REGISTER.md) for the consolidated candidate families and 18-field specification gap assessment across all 22 categories. The Phase 01 catalog/gap-analysis deliverable is **DONE**. The Phase 01 report's statement that implementation was not authorized records the position at that historical gate; it was superseded by DEC-002 approval and the owner's 15 December 2026 authorization for the bounded Phase 06 Minimal Control Plane. Product-level discovery remains **PARTIAL** where unknowns are explicitly mapped to owners and later phases; provider/legal/commercial validation is not implied.
 
-## OpenCode single entry point
+## OpenCode implementation entry point
 
 - [OpenCode Start Here](docs/OPENCODE_START_HERE.md) — canonical reading order, first-session instructions, phase gates and safety rules.
-- OpenCode command: `/tekora-start` — read-only bootstrap and Phase 00 audit. Existing commands remain available: `/tekora-audit`, `/tekora-prepare`, `/tekora-implement`, `/tekora-verify`.
+- OpenCode implementation entry point: `/tekora-execute` (Build agent) — begins the already-authorized Phase 06 Minimal Control Plane implementation. `/tekora-start` and `/tekora-audit` remain read-only audit commands and are not prerequisites.
 - [Consolidated SKU Pricing Waves 02–04](docs/SKU_LEVEL_COMPETITIVE_PRICING_WAVES_02_04.md) — detailed category-level research for 03–22. Wave 02 and Wave 03 files are focused navigation/summary companions; use the consolidated document as the detailed research source for those categories.
+
+
+## Current implementation readiness
+
+- **Phase 06:** authorized within `docs/decisions/DEC-002-mvp-scope.md` (Minimal Control Plane only).
+- **Web:** foundation shell only; CI web typecheck/lint/build passed in the latest inspected run.
+- **API:** catalog, quote/order, provisioning and existing billing code are present; API access remains deny-by-default except health probes because identity and tenant authorization are not yet ready.
+- **CI blocker:** The PostgreSQL duplicate-index statement was removed from V6 in commit `c19d891`, and CI run [49506123399](https://github.com/manyusialphonce/TEKORA/actions/runs/49506123399) passed Web and API jobs. Dependency audit findings (2 high, 1 critical) remain unresolved.
+- **Dependency audit:** latest `npm ci` reported 3 vulnerabilities (2 high, 1 critical); advisory details require review.
+- **OpenCode readiness report:** [15 December 2026 review](docs/reports/2026-12-15-OPENCODE-READINESS-REVIEW.md).
+
+The repository is ready for controlled Phase 06 implementation. The duplicate-index migration failure has been corrected and verified by CI; the next tasks are dependency vulnerability review, catalog data/filter/pagination completion, and security/idempotency hardening. It is not production-ready. Keep WP-06-04 Billing/Finance unextended until its inclusion is separately approved; do not expose unauthenticated mutations or enable live integrations.

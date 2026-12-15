@@ -7,7 +7,7 @@
 
 ## 1. Current verified repository baseline
 
-The GitHub `main` recursive tree was inspected on 26 November 2026. It contains the root instruction/documentation files and the `docs/` specifications. No frontend/backend source tree, package manifest, build descriptor, database migration, container definition, test suite or CI workflow was present in that inspected tree.
+The GitHub `main` recursive tree was inspected on 26 November 2026. At that historical snapshot it contained only root instruction/documentation files and `docs/` specifications; no application source or CI artifacts were present. This baseline is superseded by the 15 December 2026 repository state, which includes a Next.js shell, Spring Boot API modules, Flyway migrations, tests, Docker Compose and CI. See `docs/reports/2026-12-15-OPENCODE-READINESS-REVIEW.md`.
 
 This is a documentation-only starting point, not an existing application to refactor. OpenCode must re-run the audit against the actual checkout before acting because the repository may change after this snapshot.
 
@@ -237,3 +237,16 @@ The pricing implementation entry point is `docs/MASTER_SKU_PRICING_CATALOGUE.md`
 ## Single entry point for OpenCode
 
 Start from `docs/OPENCODE_START_HERE.md` and execute `/tekora-start`. This command performs a read-only Phase 00 audit and stops at the owner-approval gate. For Categories 03–22, use `docs/SKU_LEVEL_COMPETITIVE_PRICING_WAVES_02_04.md` as the detailed consolidated research source; Wave 02 and Wave 03 are summary companions.
+
+
+## 12. Current implementation authorization and execution entry point
+
+**Effective 15 December 2026:** The project owner has authorized Phase 06 implementation. This current instruction supersedes the historical read-only first-session and audit-first workflow in Sections 9–10 for the already-approved Phase 06 scope.
+
+- Start a new session with the Build agent and run `/tekora-execute`.
+- Read `docs/OPENCODE_EXECUTION_MODE.md` for the current work order and safety boundaries.
+- Do not run `/tekora-start` or `/tekora-audit` as a prerequisite to implementation; those remain available only for a deliberately requested fresh audit.
+- Do not repeat Phase 00–05 or request another Phase 06 authorization.
+- Routine reversible repository work and local verification may proceed autonomously.
+- Production, external-provider, paid-resource, live-payment/control-number, real-customer-messaging, DNS/domain and destructive actions remain separately gated.
+- Phase 06 implementation is not complete until code, regression tests, security/tenant verification, CI, documentation and evidence satisfy its acceptance criteria.

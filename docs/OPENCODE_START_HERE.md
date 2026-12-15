@@ -1,45 +1,69 @@
 # TEKORA — OpenCode Start Here
 
-**Purpose:** One unambiguous entry point for an OpenCode session. This is a navigation and execution guide; canonical product requirements remain in the linked source documents.
+**Purpose:** Direct entry point for the already-authorized Phase 06 implementation.
+**Repository:** `manyusialphonce/TEKORA`, default branch `main`.
+**Scope authority:** `docs/decisions/DEC-002-mvp-scope.md`.
 
-## Before anything else
+## Current state at 15 December 2026
 
-1. Open repository root and confirm branch, HEAD, remotes and working-tree status.
-2. Read `AGENTS.md` completely.
-3. Read `README.md` completely.
-4. Read `MASTER_IMPLEMENTATION_PROMPT.md` completely.
-5. Read `docs/MASTER_PLATFORM_BLUEPRINT.md` completely.
-6. Read `docs/IMPLEMENTATION_EXECUTION_PLAYBOOK.md`, `docs/TECHNICAL_DECISION_REGISTER.md` and `docs/ENGINEERING_ENVIRONMENT_AND_OPENCODE_RUNBOOK.md`.
-7. Read the relevant category deep dives, architecture contracts, design system, provider due diligence, discovery addendum and all linked reports.
-8. For catalogue/pricing work, read `docs/MASTER_SKU_PRICING_CATALOGUE.md`, `docs/PRODUCT_CATALOGUE_SKU_PRICING_FRAMEWORK.md`, `docs/COMPETITOR_PRICING_BENCHMARK_MATRIX.md`, `docs/SKU_LEVEL_COMPETITIVE_PRICING_WAVE_01.md`, `docs/SKU_LEVEL_COMPETITIVE_PRICING_WAVES_02_04.md`, plus Wave 02 and Wave 03 summaries.
+The repository contains a Next.js foundation shell, Spring Boot API modules for catalog, orders, provisioning and an existing billing skeleton, Flyway migrations V1–V6, tests, Docker Compose and GitHub Actions CI. This is partial implementation, not a production-ready customer platform.
+
+Latest inspected CI run `49488777964`:
+- Web typecheck/lint/build: PASS.
+- API PostgreSQL migration verification previously failed because `resource_project_idx` was created in V4 and again in V6. The duplicate V6 statement was removed in commit `c19d8915687fb897a0c1a3bd91d1f2d1b30127e`; CI run [49506123399](https://github.com/manyusialphonce/TEKORA/actions/runs/49506123399) passed both Web and API jobs (30 tests, 0 failures/errors).
+- npm install reported 3 vulnerabilities (2 high, 1 critical); advisory details still require review.
+
+The API security configuration currently allows health probes only and denies all other routes. No authentication/identity issuer is configured. Do not expose quote/order/resource mutations until identity and server-side tenant authorization are real and tested.
 
 ## Required first command
 
-Run `/tekora-start`. It is the canonical first-session bootstrap: it reads this guide and the mandatory project documents, then performs the read-only Phase 00 audit. If you intentionally start without the bootstrap command, run `/tekora-audit` manually. The audit must inspect the actual full repository tree and current working tree; do not rely on historical claims. The 26 November 2026 GitHub tree snapshot was documentation/configuration only (no application source, package/build manifests, migrations, tests or CI workflow). Re-check because the checkout may have changed.
+Open a new OpenCode session in the TEKORA repository, select the **Build** agent and run:
 
-The audit must produce an evidence-based Phase 00 report. It must identify existing work, missing source/runtime prerequisites, documentation conflicts, security risks and exact next actions. It must not implement code.
+```text
+/tekora-execute
+```
 
-## Controlled progression
+Do not run `/tekora-start` or `/tekora-audit` as a prerequisite. They remain read-only audit commands for a separately requested fresh audit.
 
-- Use `/tekora-prepare Phase 01` only after the owner accepts the Phase 00 audit.
-- Prepare and execute only one approved phase at a time.
-- Do not begin Phase 01 or implementation solely because the docs are ready. Obtain explicit owner approval for the next phase and bounded scope.
-- Within an approved phase, parallelize only independent tasks with file/module ownership, contracts and dependency boundaries.
-- Use `/tekora-implement <approved work package>` only after the approval is recorded.
-- Use `/tekora-verify <scope>` independently after implementation.
+## Mandatory reading
 
-## Non-negotiable preservation and safety
+1. `AGENTS.md`
+2. `docs/OPENCODE_EXECUTION_MODE.md`
+3. `docs/decisions/DEC-002-mvp-scope.md`
+4. `README.md`
+5. `docs/MASTER_PLATFORM_BLUEPRINT.md`
+6. `docs/IMPLEMENTATION_EXECUTION_PLAYBOOK.md`
+7. `docs/TECHNICAL_DECISION_REGISTER.md`
+8. `docs/reports/2026-12-11-PHASE-06-PREPARATION.md`
+9. Relevant source, migration, test and CI files.
 
-- Do not delete, overwrite, simplify or silently replace existing requirements or user work.
-- No fabricated data, test results, supplier costs, prices, screenshots, commits, provider approvals or production claims.
-- Never treat proposed architecture or a market benchmark as an approved decision.
-- No real payment, control-number collection, production provider provisioning, paid cloud resource, domain registration, DNS change, bulk customer message, public deployment or external security test without separate explicit approval.
-- No force push, destructive migration, secret exposure or production data modification.
-- Use sandbox/test providers first and record exact evidence.
-- Update README (actual state), Blueprint (requirement traceability), module documentation and a dated report after each approved phase.
-- Distinguish DONE, PARTIAL, MISSING, BROKEN, BLOCKED and NEEDS VERIFICATION.
-- A phase is not complete until acceptance criteria, tests, security, documentation and evidence are verified and the owner accepts its gate.
+If older historical documents say implementation is not started or require another approval, follow the current 15 December owner authorization for DEC-002 only. Preserve historical records; do not silently rewrite history.
 
-## Definition of a good first session
+## Execution sequence
 
-Deliver a Phase 00 audit report and a prioritized Phase 01 preparation recommendation. Do not start implementation in the first session unless the owner explicitly approves it after reviewing the audit.
+1. Verify current checkout, branch, HEAD, working tree and latest CI.
+2. Preserve the passing V6 migration baseline; inspect local Flyway history before applying the updated migration to any existing local database.
+3. Inspect npm audit advisories and resolve only compatible, reviewed dependency updates; do not run `npm audit fix --force`.
+4. Complete WP-06-01 read-only catalogue discovery: verify/seed all 22 approved category parents from canonical docs, correct pagination validation, invalid cursors and unpublished parent-product offer filtering; do not create mock SKUs/prices.
+5. Complete WP-06-02 quote/order foundation with immutable snapshots, transaction integrity and idempotency. Keep routes denied until authentication and tenant authorization are verified.
+6. Complete WP-06-03 provider-neutral provisioning operation skeleton, UNKNOWN handling and concurrency-safe idempotency. No live providers.
+7. Complete WP-06-05 PostgreSQL CI and cross-cutting regression/security tests.
+8. Update README, requirements/Blueprint progress and a dated evidence-based report.
+
+## Explicit scope exclusions
+
+- Do not extend WP-06-04 Billing & Finance until separately clarified/approved; the existing code is to be audited, not extended.
+- No payment processing, control-number issuance/collection, tax calculation or settlement.
+- No live domain registration, DNS changes, hosting fulfilment, provider integrations or paid infrastructure.
+- No production deployment.
+- No broad customer portal/checkout UI. The current web shell remains a foundation.
+
+All 22 service categories remain long-term scope. This MVP implements only the shared control-plane slice approved by DEC-002.
+
+## Autonomy and safety
+
+Proceed without routine approval for reversible code changes, local development, tests and documentation. Ask only for scope expansion, legal/commercial/identity decisions, external credentials/contracts, real costs, third-party effects or irreversible/production actions. Never expose secrets, edit real `.env`, force-push, destructively reset Git/databases, weaken authorization or claim unrun tests passed.
+
+## Delivery standard
+
+Deliver working code and evidence, not another plan. Report changed files, exact commands, actual test outcomes, security checks, blockers and next implementation task. Keep README and phase reports accurate.
