@@ -55,6 +55,7 @@ Latest inspected run: [GitHub Actions run 49488777964](https://github.com/manyus
 3. Provisioning idempotency currently compares payload only; it must include resource ID and operation type. Its duplicate-key catch path must be reviewed for PostgreSQL transaction-abort behavior.
 4. Existing billing tables/controller are present, but billing is not included in DEC-002's explicit MVP capability list. Do not extend billing until the owner separately clarifies scope. Payments/control numbers remain excluded.
 5. No live provider execution is implemented or authorized.
+6. Catalog code-review findings: V2 creates category/product/offer tables but contains no category seed rows, so a fresh database has no category catalogue yet. `CatalogRepository` clamps page size only at the upper bound; zero/negative values are not rejected. The offers query checks `offer.is_published` but does not also require the parent product to be published. These are concrete WP-06-01 acceptance items.
 
 ## 6. OpenCode configuration and entry point
 
@@ -89,7 +90,7 @@ The broad customer portal, checkout, live identity, provider integrations, categ
 1. Inspect local `git status`, branch and HEAD; preserve uncommitted work.
 2. Verify the V6 duplicate-index correction in PostgreSQL CI and inspect Flyway history before applying it to any existing local/shared database. Never reset or drop a database.
 3. Run `npm audit --json`, map the 3 reported vulnerabilities to dependency paths and review compatible fixes without force upgrades.
-4. Complete catalog publication filtering/pagination and exact public GET access only after verifying response fields.
+4. Complete catalog publication filtering/pagination: verify or seed all 22 canonical categories, reject invalid page sizes/cursors, and filter offers through published parent products. Permit exact public GET routes only after verifying response fields.
 5. Fix provisioning idempotency/concurrency and validate tenant ownership assumptions.
 6. Keep quote/order mutations denied until a real authenticated principal and server-side tenant authorization exist.
 7. Add/adjust regression tests, update docs and produce a Phase 06 implementation report with exact evidence.
