@@ -54,9 +54,10 @@ public class ProvisioningRepository {
 
     @Transactional
     public ProvisioningOperation createOperation(OperationInput input) {
-        // Check idempotency: same key with same payload returns existing operation;
-        // same key with different payload is rejected.
-        ProvisioningOperation existing = findOperationByIdempotencyKey(input.idempotencyKey());
+        // Idempotency is scoped to (resource_id, idempotency_key): the same key
+        // may be reused on a different resource or for a different operation type.
+        // First check for an existing operation on this resource with this key.
+        ProvisioningOperation existing = findOperationByIdempotencyKey(input.resourceId(), input.idempotencyKey());
         if (existing != null) {
             String existingPayload = canonicalizePayload(existing.providerRequest());
             String newPayload = canonicalizePayload(input.providerRequest());
@@ -66,7 +67,8 @@ public class ProvisioningRepository {
             }
             // Same key, different payload: reject to prevent conflicting provisioning.
             throw new IllegalStateException(
-                    "Idempotency key '" + input.idempotencyKey() + "' already used with a different request payload");
+                    "Idempotency key '" + input.idempotencyKey() + "' already used on resource "
+                            + input.resourceId() + " with a different request payload");
         }
 
         UUID id = UUID.randomUUID();
@@ -78,19 +80,13 @@ public class ProvisioningRepository {
                     id, input.resourceId(), input.operationType(), "pending",
                     input.correlationId(), input.idempotencyKey(), input.providerRequest());
         } catch (org.springframework.dao.DuplicateKeyException e) {
-            // Concurrent insert: another transaction committed the same idempotency key first.
-            // Re-read and apply the same idempotency comparison.
-            ProvisioningOperation concurrent = findOperationByIdempotencyKey(input.idempotencyKey());
-            if (concurrent != null) {
-                String existingPayload = canonicalizePayload(concurrent.providerRequest());
-                String newPayload = canonicalizePayload(input.providerRequest());
-                if (existingPayload.equals(newPayload)) {
-                    return concurrent;
-                }
-                throw new IllegalStateException(
-                        "Idempotency key '" + input.idempotencyKey() + "' already used with a different request payload");
-            }
-            throw e;
+            // Concurrent insert: another transaction committed the same (resource_id, idempotency_key) first.
+            // NOTE: After a unique-constraint violation in PostgreSQL, the current transaction is aborted.
+            // We cannot query within this transaction. Surface the conflict so the caller can retry
+            // in a fresh transaction, which will find the existing operation via the idempotency read path.
+            throw new IllegalStateException(
+                    "Concurrent provisioning operation for resource " + input.resourceId()
+                            + " with idempotency key '" + input.idempotencyKey() + "'", e);
         }
 
         // Mark resource as provisioning
@@ -141,14 +137,14 @@ public class ProvisioningRepository {
         }
     }
 
-    private ProvisioningOperation findOperationByIdempotencyKey(String idempotencyKey) {
+    private ProvisioningOperation findOperationByIdempotencyKey(UUID resourceId, String idempotencyKey) {
         try {
             return jdbc.queryForObject(
                     "SELECT id, resource_id, operation_type, status, correlation_id, " +
                             "idempotency_key, provider_request, provider_response, " +
                             "error_message, created_at, completed_at " +
-                            "FROM provisioning_operation WHERE idempotency_key = ?",
-                    operationRowMapper, idempotencyKey);
+                            "FROM provisioning_operation WHERE resource_id = ? AND idempotency_key = ?",
+                    operationRowMapper, resourceId, idempotencyKey);
         } catch (org.springframework.dao.EmptyResultDataAccessException e) {
             return null;
         }
