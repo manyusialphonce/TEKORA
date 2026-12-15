@@ -261,3 +261,14 @@ Before any catalogue, checkout, billing, metering, quote, subscription or pricin
 ## Canonical OpenCode bootstrap
 
 Use `docs/OPENCODE_START_HERE.md` as the single entry point and run `/tekora-start` for the first session. The first session is a read-only Phase 00 audit, not implementation. For categories 03–22, the detailed research source is `docs/SKU_LEVEL_COMPETITIVE_PRICING_WAVES_02_04.md`; Wave 02 and Wave 03 are category-focused summary companions. Do not treat duplicate summaries as independent approvals or replace the consolidated evidence with a shorter summary.
+
+
+## 16. Current owner authorization — Phase 06 implementation
+
+**Effective 15 December 2026.** The project owner has explicitly authorized implementation of the approved Phase 06 work packages. This authorization supersedes historical statements in this file that describe the project as discovery/documentation-only or require another approval before Phase 06 code may be written.
+
+- Phase 06 is the active phase. Execute the existing approved WP-06-01 through WP-06-05 scope; do not restart Phase 00–05 or produce repeated plan-only reports.
+- Follow `docs/OPENCODE_EXECUTION_MODE.md` and start with `/tekora-execute` using the Build agent.
+- Routine reversible repository edits, local test execution, test fixtures and documentation updates do not require further approval.
+- Continue to protect secrets, customer data, production systems, third parties and irreversible operations. Separate explicit approval is still required for production deployment/migrations, live payments/control numbers, real customer messaging, paid resources, live DNS/domain actions, external security testing, destructive data operations, and other material external effects.
+- Preserve all 22 service categories, prior documentation and approved requirements. Do not bypass security or phase acceptance criteria; complete the authorized Phase 06 scope and report truthful evidence.
