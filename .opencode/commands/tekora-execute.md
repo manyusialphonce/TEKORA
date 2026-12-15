@@ -1,22 +1,23 @@
 ---
-description: Execute approved TEKORA Phase 06 implementation work and deliver tested code
+description: Execute the owner-authorized TEKORA Phase 06 Minimal Control Plane scope
 agent: build
 ---
 
-You are authorized to implement TEKORA Phase 06. Read, in this order:
+The project owner has authorized implementation within DEC-002. Read:
 1. AGENTS.md
 2. docs/OPENCODE_EXECUTION_MODE.md
-3. README.md
-4. docs/MASTER_PLATFORM_BLUEPRINT.md
-5. docs/IMPLEMENTATION_EXECUTION_PLAYBOOK.md
-6. docs/TECHNICAL_DECISION_REGISTER.md
-7. docs/reports/2026-12-11-PHASE-06-PREPARATION.md
-8. Relevant Phase 06 architecture, module source, tests, migrations and latest CI logs.
+3. docs/decisions/DEC-002-mvp-scope.md
+4. README.md
+5. docs/MASTER_PLATFORM_BLUEPRINT.md
+6. docs/IMPLEMENTATION_EXECUTION_PLAYBOOK.md
+7. docs/TECHNICAL_DECISION_REGISTER.md
+8. docs/reports/2026-12-11-PHASE-06-PREPARATION.md
+9. Relevant source, migrations, tests and current GitHub Actions logs.
 
-Then execute the instructions in docs/OPENCODE_EXECUTION_MODE.md. The owner has already authorized Phase 06 implementation; do not ask for another approval and do not return a plan-only response.
+Do not repeat Phase 00–05, request the same authorization again, or return a plan-only response. Inspect the actual checkout, branch/HEAD/status and latest CI once, then implement.
 
-Start by inspecting git status, current branch/HEAD, latest CI and the actual source tree. Fix the PostgreSQL migration/CI blocker safely, then proceed through WP-06-01 to WP-06-05 in dependency order. Complete and test one coherent vertical slice at a time. Continue with independent in-scope tasks if an external provider is blocked.
+Follow docs/OPENCODE_EXECUTION_MODE.md exactly. Begin with the verified V4/V6 PostgreSQL migration failure and npm audit findings. Then complete only DEC-002 scope: read-only catalogue discovery (CAT-01–CAT-22), quote/order foundation, provider-neutral provisioning operation skeleton, and PostgreSQL CI verification with cross-cutting security/tenant tests.
 
-Do not push, merge, deploy, touch production, use live credentials, process real payments or perform irreversible operations. Do not expose secrets. Keep all 22 service categories and all existing documentation requirements intact.
+Do NOT extend Billing/Finance (WP-06-04) or build a broad customer portal. Keep all payment/control-number, identity, live-provider, paid-resource, DNS/domain and production actions blocked as documented. Do not expose mutations without verified authentication and tenant authorization. Do not push, merge, deploy, expose secrets or destructively reset databases.
 
-At the end of each work session, provide a concise implementation report: files changed, behavior delivered, commands run, exact test outcomes, blockers and next concrete implementation task. Update the repository README and dated Phase 06 report with verified evidence. Never claim unrun tests passed.
+At the end, update README and a dated report with changed files, behavior delivered, exact commands, actual test results, blockers and next concrete task. Never claim unrun tests passed.
