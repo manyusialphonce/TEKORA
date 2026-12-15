@@ -10,7 +10,7 @@ The repository contains a Next.js foundation shell, Spring Boot API modules for 
 
 Latest inspected CI run `49488777964`:
 - Web typecheck/lint/build: PASS.
-- API PostgreSQL migration verification previously failed because `resource_project_idx` was created in V4 and again in V6. The duplicate V6 statement was removed in commit `c19d8915687fb897a0c1a3bd91d1f2d1b30127e`; the new CI verification is pending.
+- API PostgreSQL migration verification previously failed because `resource_project_idx` was created in V4 and again in V6. The duplicate V6 statement was removed in commit `c19d8915687fb897a0c1a3bd91d1f2d1b30127e`; CI run [49506123399](https://github.com/manyusialphonce/TEKORA/actions/runs/49506123399) passed both Web and API jobs (30 tests, 0 failures/errors).
 - npm install reported 3 vulnerabilities (2 high, 1 critical); advisory details still require review.
 
 The API security configuration currently allows health probes only and denies all other routes. No authentication/identity issuer is configured. Do not expose quote/order/resource mutations until identity and server-side tenant authorization are real and tested.
@@ -42,7 +42,7 @@ If older historical documents say implementation is not started or require anoth
 ## Execution sequence
 
 1. Verify current checkout, branch, HEAD, working tree and latest CI.
-2. Verify the V6 duplicate-index correction in a fresh PostgreSQL migration run and inspect local Flyway history before applying it.
+2. Preserve the passing V6 migration baseline; inspect local Flyway history before applying the updated migration to any existing local database.
 3. Inspect npm audit advisories and resolve only compatible, reviewed dependency updates; do not run `npm audit fix --force`.
 4. Complete WP-06-01 read-only catalogue discovery: verify/seed all 22 approved category parents from canonical docs, correct pagination validation, invalid cursors and unpublished parent-product offer filtering; do not create mock SKUs/prices.
 5. Complete WP-06-02 quote/order foundation with immutable snapshots, transaction integrity and idempotency. Keep routes denied until authentication and tenant authorization are verified.
