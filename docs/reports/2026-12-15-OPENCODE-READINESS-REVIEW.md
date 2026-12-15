@@ -5,7 +5,7 @@
 **Branch reviewed:** `main`  
 **Reviewed source baseline:** `6ab585aaa7d089f521e5c74827f8cc650621151e`  
 **Follow-up migration correction:** `c19d8915687fb897a0c1a3bd91d1f2d1b30127e`  
-**Status:** PARTIAL — ready for controlled implementation start; not CI-green or production-ready.
+**Status:** PARTIAL — ready for controlled implementation start; migration CI is now passing, npm audit findings remain unresolved, and the platform is not production-ready.
 
 ## 1. Executive outcome
 
@@ -88,7 +88,7 @@ The broad customer portal, checkout, live identity, provider integrations, categ
 ## 8. First tasks for OpenCode
 
 1. Inspect local `git status`, branch and HEAD; preserve uncommitted work.
-2. Verify the V6 duplicate-index correction in PostgreSQL CI and inspect Flyway history before applying it to any existing local/shared database. Never reset or drop a database.
+2. Inspect Flyway history before applying the updated V6 migration to any existing local/shared database. Never reset or drop a database.
 3. Run `npm audit --json`, map the 3 reported vulnerabilities to dependency paths and review compatible fixes without force upgrades.
 4. Complete catalog publication filtering/pagination: verify or seed all 22 canonical categories, reject invalid page sizes/cursors, and filter offers through published parent products. Permit exact public GET routes only after verifying response fields.
 5. Fix provisioning idempotency/concurrency and validate tenant ownership assumptions.
@@ -116,7 +116,7 @@ If local `git status` shows uncommitted changes, do not overwrite them; inspect 
 
 ## 10. Readiness decision
 
-**READY TO START CONTROLLED PHASE 06 IMPLEMENTATION: YES, WITH MIGRATION VERIFICATION AND DEPENDENCY AUDIT AS THE FIRST TASKS.**
+**READY TO START CONTROLLED PHASE 06 IMPLEMENTATION: YES.** The migration blocker is fixed and CI-verified; npm dependency audit and catalog/security gaps remain first implementation tasks.
 
 **READY FOR PRODUCTION / CUSTOMER LAUNCH: NO.**
 
