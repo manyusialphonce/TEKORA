@@ -64,7 +64,8 @@ ALTER TABLE resource
     ADD CONSTRAINT fk_resource_project
     FOREIGN KEY (project_id) REFERENCES project (id) ON DELETE RESTRICT;
 
-CREATE INDEX resource_project_idx ON resource (project_id);
+-- resource_project_idx was already created in V4__provisioning.sql. Reuse it;
+-- creating the same index again causes PostgreSQL migration failure.
 
 -- ============================================================================
 -- Additional indexes for query performance on FK columns.
