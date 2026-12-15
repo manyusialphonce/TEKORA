@@ -21,7 +21,7 @@ export default function WebhooksPage() {
 Tekora-Signature: sha256=abc123...</pre>
         <p>To verify a webhook signature:</p>
         <ol style={{ marginTop: "0.5rem" }}>
-          <li>Retrieve your webhook secret key from the Developer Hub.</li>
+          <li>Configure your webhook endpoint URL in the Developer Hub (webhook management is pending identity provider approval per DEC-TECH-014).</li>
           <li>Compute HMAC-SHA256 of the raw request body using your webhook secret key.</li>
           <li>Compare the computed signature with the value in the <code>Tekora-Signature</code> header (stripping the <code>sha256=</code> prefix).</li>
           <li>Reject the request if signatures do not match.</li>

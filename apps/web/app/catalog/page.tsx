@@ -170,6 +170,7 @@ export default function CatalogPage() {
         {categories.map((cat) => (
           <button
             key={cat.id}
+            aria-label={`Select category: ${cat.name}`}
             onClick={() => {
               setSelectedCategory(cat.slug);
               setSelectedProduct(null);
@@ -198,6 +199,7 @@ export default function CatalogPage() {
             {products.map((prod) => (
               <button
                 key={prod.id}
+                aria-label={`Select product: ${prod.name}`}
                 onClick={() => setSelectedProduct(prod.slug)}
                 style={{
                   display: "flex",
@@ -253,9 +255,14 @@ export default function CatalogPage() {
                         background: off.authType === "none" ? "var(--tekora-bg)" : "rgba(49, 94, 251, 0.1)",
                         color: off.authType === "none" ? "var(--tekora-fg)" : "var(--tekora-accent)",
                         border: "1px solid var(--tekora-border)",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "0.25rem",
                       }}
+                      aria-label={`Authentication: ${off.authType ?? "none"}`}
                     >
-                      {off.authType}
+                      <span style={{ width: "0.5rem", height: "0.5rem", borderRadius: "50%", background: off.authType === "none" ? "var(--tekora-fg)" : "var(--tekora-accent)" }} />
+                      {off.authType === "none" ? "No auth" : off.authType}
                     </span>
                     <span
                       style={{
@@ -265,9 +272,14 @@ export default function CatalogPage() {
                         background: off.sandboxSupport ? "rgba(6, 118, 71, 0.1)" : "rgba(180, 35, 24, 0.1)",
                         color: off.sandboxSupport ? "var(--tekora-success)" : "var(--tekora-danger)",
                         border: off.sandboxSupport ? "1px solid var(--tekora-success)" : "1px solid var(--tekora-danger)",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "0.25rem",
                       }}
+                      aria-label={`Sandbox: ${off.sandboxSupport ? "supported" : "not supported"}`}
                     >
-                      {off.sandboxSupport ? "Sandbox" : "No Sandbox"}
+                      <span style={{ width: "0.5rem", height: "0.5rem", borderRadius: "50%", background: off.sandboxSupport ? "var(--tekora-success)" : "var(--tekora-danger)" }} />
+                      {off.sandboxSupport ? "Sandbox" : "No sandbox"}
                     </span>
                     <span style={{ fontSize: "0.75rem", color: "var(--tekora-muted)" }}>{off.apiVersion}</span>
                   </div>

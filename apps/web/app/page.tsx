@@ -16,7 +16,7 @@ export default function Home() {
       <section aria-labelledby="discover-heading">
         <h2 id="discover-heading">Discover APIs</h2>
         <p>Browse the TEKORA service catalog to find APIs, products and offers.</p>
-        <Link href="/catalog" style={{ display: "inline-block", padding: "0.75rem 1.5rem", background: "var(--tekora-accent)", color: "white", textDecoration: "none", borderRadius: "0.375rem", fontWeight: 500 }}>
+        <Link href="/catalog" aria-label="Browse the TEKORA API catalog" style={{ display: "inline-block", padding: "0.75rem 1.5rem", background: "var(--tekora-accent)", color: "white", textDecoration: "none", borderRadius: "0.375rem", fontWeight: 500 }}>
           Browse Catalog →
         </Link>
       </section>
