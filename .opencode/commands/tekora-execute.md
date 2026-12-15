@@ -16,7 +16,7 @@ The project owner has authorized implementation within DEC-002. Read:
 
 Do not repeat Phase 00–05, request the same authorization again, or return a plan-only response. Inspect the actual checkout, branch/HEAD/status and latest CI once, then implement.
 
-Follow docs/OPENCODE_EXECUTION_MODE.md exactly. Begin with the verified V4/V6 PostgreSQL migration failure and npm audit findings. Then complete only DEC-002 scope: read-only catalogue discovery (CAT-01–CAT-22), quote/order foundation, provider-neutral provisioning operation skeleton, and PostgreSQL CI verification with cross-cutting security/tenant tests.
+Follow docs/OPENCODE_EXECUTION_MODE.md exactly. Begin by verifying the V6 duplicate-index correction against PostgreSQL CI and inspect npm audit findings. Check local Flyway history before applying the changed V6 migration. Then complete only DEC-002 scope: read-only catalogue discovery (CAT-01–CAT-22), quote/order foundation, provider-neutral provisioning operation skeleton, and PostgreSQL CI verification with cross-cutting security/tenant tests.
 
 Do NOT extend Billing/Finance (WP-06-04) or build a broad customer portal. Keep all payment/control-number, identity, live-provider, paid-resource, DNS/domain and production actions blocked as documented. Do not expose mutations without verified authentication and tenant authorization. Do not push, merge, deploy, expose secrets or destructively reset databases.
 
