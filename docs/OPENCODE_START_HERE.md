@@ -1,45 +1,60 @@
 # TEKORA — OpenCode Start Here
 
-**Purpose:** One unambiguous entry point for an OpenCode session. This is a navigation and execution guide; canonical product requirements remain in the linked source documents.
+**Purpose:** One direct entry point for OpenCode implementation. The canonical product requirements remain in the Blueprint and supporting documents; current execution authorization and safety boundaries are defined in `docs/OPENCODE_EXECUTION_MODE.md`.
 
-## Before anything else
+## Current project state
 
-1. Open repository root and confirm branch, HEAD, remotes and working-tree status.
-2. Read `AGENTS.md` completely.
-3. Read `README.md` completely.
-4. Read `MASTER_IMPLEMENTATION_PROMPT.md` completely.
-5. Read `docs/MASTER_PLATFORM_BLUEPRINT.md` completely.
-6. Read `docs/IMPLEMENTATION_EXECUTION_PLAYBOOK.md`, `docs/TECHNICAL_DECISION_REGISTER.md` and `docs/ENGINEERING_ENVIRONMENT_AND_OPENCODE_RUNBOOK.md`.
-7. Read the relevant category deep dives, architecture contracts, design system, provider due diligence, discovery addendum and all linked reports.
-8. For catalogue/pricing work, read `docs/MASTER_SKU_PRICING_CATALOGUE.md`, `docs/PRODUCT_CATALOGUE_SKU_PRICING_FRAMEWORK.md`, `docs/COMPETITOR_PRICING_BENCHMARK_MATRIX.md`, `docs/SKU_LEVEL_COMPETITIVE_PRICING_WAVE_01.md`, `docs/SKU_LEVEL_COMPETITIVE_PRICING_WAVES_02_04.md`, plus Wave 02 and Wave 03 summaries.
+The repository has progressed beyond the original documentation-only baseline. Do not rely on old audit snapshots. Inspect the actual checkout, Git status, source tree, migrations, tests and latest CI before acting.
+
+**Current active phase:** Phase 06 — Core Service Development.
+**Owner authorization:** Phase 06 implementation is explicitly authorized. Do not repeat completed discovery phases or ask for the same authorization again.
+**Current objective:** Resolve existing build/CI blockers, complete the approved Phase 06 work packages, integrate the real frontend/API workflows, test, verify and document.
 
 ## Required first command
 
-Run `/tekora-start`. It is the canonical first-session bootstrap: it reads this guide and the mandatory project documents, then performs the read-only Phase 00 audit. If you intentionally start without the bootstrap command, run `/tekora-audit` manually. The audit must inspect the actual full repository tree and current working tree; do not rely on historical claims. The 26 November 2026 GitHub tree snapshot was documentation/configuration only (no application source, package/build manifests, migrations, tests or CI workflow). Re-check because the checkout may have changed.
+Start a new OpenCode session with the **Build** agent and run:
 
-The audit must produce an evidence-based Phase 00 report. It must identify existing work, missing source/runtime prerequisites, documentation conflicts, security risks and exact next actions. It must not implement code.
+```text
+/tekora-execute
+```
 
-## Controlled progression
+Do not use the read-only `/tekora-start` or `/tekora-audit` workflow as the implementation entry point. Those commands are historical discovery workflows and must not block the already-authorized Phase 06 work.
 
-- Use `/tekora-prepare Phase 01` only after the owner accepts the Phase 00 audit.
-- Prepare and execute only one approved phase at a time.
-- Do not begin Phase 01 or implementation solely because the docs are ready. Obtain explicit owner approval for the next phase and bounded scope.
-- Within an approved phase, parallelize only independent tasks with file/module ownership, contracts and dependency boundaries.
-- Use `/tekora-implement <approved work package>` only after the approval is recorded.
-- Use `/tekora-verify <scope>` independently after implementation.
+## Mandatory reading
 
-## Non-negotiable preservation and safety
+1. `AGENTS.md`
+2. `docs/OPENCODE_EXECUTION_MODE.md`
+3. `README.md`
+4. `MASTER_IMPLEMENTATION_PROMPT.md`
+5. `docs/MASTER_PLATFORM_BLUEPRINT.md`
+6. `docs/IMPLEMENTATION_EXECUTION_PLAYBOOK.md`
+7. `docs/TECHNICAL_DECISION_REGISTER.md`
+8. `docs/ENGINEERING_ENVIRONMENT_AND_OPENCODE_RUNBOOK.md`
+9. `docs/reports/2026-12-11-PHASE-06-PREPARATION.md`
+10. Relevant Phase 06 architecture, requirements, source, migrations, tests and CI logs.
 
-- Do not delete, overwrite, simplify or silently replace existing requirements or user work.
-- No fabricated data, test results, supplier costs, prices, screenshots, commits, provider approvals or production claims.
-- Never treat proposed architecture or a market benchmark as an approved decision.
-- No real payment, control-number collection, production provider provisioning, paid cloud resource, domain registration, DNS change, bulk customer message, public deployment or external security test without separate explicit approval.
-- No force push, destructive migration, secret exposure or production data modification.
-- Use sandbox/test providers first and record exact evidence.
-- Update README (actual state), Blueprint (requirement traceability), module documentation and a dated report after each approved phase.
-- Distinguish DONE, PARTIAL, MISSING, BROKEN, BLOCKED and NEEDS VERIFICATION.
-- A phase is not complete until acceptance criteria, tests, security, documentation and evidence are verified and the owner accepts its gate.
+If older documents conflict by requiring read-only discovery, a new Phase 00 audit, or another owner approval before Phase 06, follow `docs/OPENCODE_EXECUTION_MODE.md` for this authorized scope. Preserve their historical content and requirements; do not silently delete or shorten them.
 
-## Definition of a good first session
+## Execution sequence
 
-Deliver a Phase 00 audit report and a prioritized Phase 01 preparation recommendation. Do not start implementation in the first session unless the owner explicitly approves it after reviewing the audit.
+1. Verify current branch, HEAD, working tree, repository tree and latest CI.
+2. Reproduce and fix the highest-priority PostgreSQL migration/CI blocker safely.
+3. Complete WP-06-01 Catalog & Offers.
+4. Complete WP-06-02 Quotes & Orders.
+5. Complete WP-06-03 Provisioning operation lifecycle.
+6. Complete WP-06-04 Billing & Finance within the approved sandbox boundary.
+7. Complete WP-06-05 database integrity, security and regression testing.
+8. Integrate the next coherent frontend workflow with real APIs.
+9. Run verification, review the diff, update README/Blueprint/requirement status and write a dated evidence-based report.
+
+Do not jump to Phase 07 while Phase 06 has unresolved critical acceptance criteria or broken CI.
+
+## Autonomy and safety
+
+Proceed without routine approval for reversible repository changes, local development, test runs, and documentation. Ask only for scope/commercial/legal decisions, external credentials/contracts, real costs, third-party effects, or irreversible/production operations.
+
+Never expose secrets, modify real `.env` files, force-push, destructively reset Git/databases, deploy publicly, change live DNS, create paid production resources, send real customer messages, process real payments, issue live control numbers, or perform external security testing without separate explicit authorization.
+
+## Delivery standard
+
+No plan-only output. Deliver working code and test evidence. Report exact commands and results. Use DONE, PARTIAL, BLOCKED, BROKEN, MISSING and NEEDS VERIFICATION accurately. Update root and module documentation to match verified implementation. Preserve the complete 22-category product scope.
