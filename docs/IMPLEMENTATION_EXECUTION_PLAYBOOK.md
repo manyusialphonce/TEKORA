@@ -1,7 +1,7 @@
 # TEKORA Implementation Execution Playbook
 
 **Purpose:** Convert the platform blueprint and supporting discovery documents into controlled, testable implementation work for OpenCode.  
-**Status:** PREPARATION BASELINE — phases are planned; application implementation has not started.  
+**Status:** Historical preparation baseline; Phase 06 implementation is now authorized within DEC-002. See `docs/OPENCODE_EXECUTION_MODE.md` and the dated readiness report for current status.  
 **Owner:** TEKORA project owner.  
 **Implementation agent:** OpenCode, operating under `AGENTS.md`.
 
@@ -274,4 +274,9 @@ Before a phase that touches catalogue, product offers, SKU, pricing, checkout, b
 
 ## OpenCode bootstrap and pricing evidence precedence
 
-Use `docs/OPENCODE_START_HERE.md` and `/tekora-start` as the first-session entry point. Perform Phase 00 read-only audit before preparing Phase 01. For pricing categories 03–22, use `SKU_LEVEL_COMPETITIVE_PRICING_WAVES_02_04.md` as the detailed research source; category-focused Wave 02 and Wave 03 documents are summaries only. Do not resolve conflicting evidence silently.
+Historical bootstrap instruction superseded for the current authorization: use `docs/OPENCODE_START_HERE.md` and `/tekora-execute` with Build. Phase 06 is authorized within DEC-002; do not repeat Phase 00–05. `/tekora-start` remains available only for a separately requested read-only audit. For pricing categories 03–22, use `SKU_LEVEL_COMPETITIVE_PRICING_WAVES_02_04.md` as the detailed research source; category-focused Wave 02 and Wave 03 documents are summaries only. Do not resolve conflicting evidence silently.
+
+
+## Current owner authorization — 15 December 2026
+
+The owner has authorized implementation of the DEC-002 Minimal Control Plane. This authorization supersedes historical preparation-only and read-only-first-session instructions for this bounded scope. Follow `docs/OPENCODE_EXECUTION_MODE.md`. The approved implementation slice is WP-06-01 catalog discovery, WP-06-02 quote/order foundation, WP-06-03 provisioning operation skeleton and WP-06-05 PostgreSQL CI/migration verification. Billing/Finance (WP-06-04) is not to be extended until separately clarified/approved. Keep identity-dependent mutations denied until real authentication and tenant authorization exist. All 22 categories remain long-term scope; this MVP approval does not remove or merge them.
