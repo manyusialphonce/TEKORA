@@ -253,3 +253,20 @@ Before implementing catalogue, products, plans, pricing, quotes, checkout, subsc
 ## Canonical first-session bootstrap and consolidated pricing evidence
 
 Start with `docs/OPENCODE_START_HERE.md` and `/tekora-start`. The first action must be a read-only Phase 00 audit of the actual checkout. For pricing categories 03–22, read the detailed consolidated source `docs/SKU_LEVEL_COMPETITIVE_PRICING_WAVES_02_04.md`; Wave 02 and Wave 03 are concise category summaries, not replacements for the detailed source. Preserve all existing requirements and do not begin implementation before the phase gate and explicit owner authorization.
+
+
+---
+
+## Current owner authorization — execute Phase 06 now
+
+**Effective 15 December 2026.** The project owner has explicitly authorized implementation. This current authorization supersedes the historical "First assignment" instruction above that says "Do not code" and requires another approval before implementation.
+
+OpenCode must now:
+1. Use the Build agent and execute `/tekora-execute`.
+2. Read `docs/OPENCODE_EXECUTION_MODE.md` and follow it as the current implementation mandate.
+3. Inspect the actual current repository and latest CI once, then begin implementation; do not repeat completed discovery phases or return another plan-only deliverable.
+4. Complete approved Phase 06 work packages WP-06-01 through WP-06-05 in dependency order, with real code, regression tests, security/tenant verification, frontend/API integration and documentation.
+5. Continue autonomously on reversible in-scope tasks. Ask only for commercial/legal scope changes, external credentials/contracts, real costs, third-party effects or irreversible/production operations.
+6. Never claim tests, provider integrations, deployment or acceptance without evidence. Never weaken the 22-category scope or security requirements.
+
+The historical phase records, reports and requirements remain preserved. This authorization changes execution status; it does not erase the original product scope or safety boundaries.
