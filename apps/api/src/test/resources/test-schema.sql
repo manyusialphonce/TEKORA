@@ -64,6 +64,9 @@ CREATE TABLE IF NOT EXISTS offer (
     description      TEXT,
     pricing_unit     VARCHAR(40) NOT NULL,
     is_published     BOOLEAN NOT NULL DEFAULT false,
+    auth_type        VARCHAR(40),
+    sandbox_support  BOOLEAN NOT NULL DEFAULT false,
+    api_version      VARCHAR(20),
     created_at       TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT offer_slug_unique UNIQUE (slug)
 );
@@ -270,8 +273,9 @@ ALTER TABLE resource
     ADD CONSTRAINT IF NOT EXISTS fk_resource_project
     FOREIGN KEY (project_id) REFERENCES project (id) ON DELETE RESTRICT;
 
-CREATE INDEX IF NOT EXISTS resource_project_idx ON resource (project_id);
-CREATE INDEX IF NOT EXISTS quote_organization_id_idx ON quote (organization_id);
-CREATE INDEX IF NOT EXISTS order_entity_organization_id_idx ON order_entity (organization_id);
-CREATE INDEX IF NOT EXISTS resource_organization_id_idx ON resource (organization_id);
-CREATE INDEX IF NOT EXISTS invoice_organization_id_idx ON invoice (organization_id);
+-- Note: resource_project_idx already created at line 169 (V4 equivalent).
+-- Note: quote_organization_idx already created at line 132 (V3 equivalent).
+-- Note: order_organization_idx already created at line 134 (V3 equivalent).
+-- Note: resource_organization_idx already created at line 168 (V4 equivalent).
+-- Note: invoice_organization_idx already created at line 220 (V5 equivalent).
+-- Duplicate index creation removed to match V6 and avoid redundancy.
