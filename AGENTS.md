@@ -272,3 +272,17 @@ Use `docs/OPENCODE_START_HERE.md` as the implementation entry point and run `/te
 - Routine reversible repository edits, local test execution, test fixtures and documentation updates do not require further approval.
 - Continue to protect secrets, customer data, production systems, third parties and irreversible operations. Separate explicit approval is still required for production deployment/migrations, live payments/control numbers, real customer messaging, paid resources, live DNS/domain actions, external security testing, destructive data operations, and other material external effects.
 - Preserve all 22 service categories, prior documentation and approved requirements. Do not bypass security or phase acceptance criteria; complete the authorized Phase 06 scope and report truthful evidence.
+
+
+## 17. Current owner authorization — autonomous end-to-end implementation
+
+**Effective 23 December 2026.** The project owner authorizes OpenCode to autonomously implement the approved TEKORA product scope across the roadmap through Phase 12, using the current repository state and all approved Blueprint requirements. This section supersedes older dated statements in this file that limit the active implementation to Phase 06 or require routine owner approval between phases. Historical records remain intact.
+
+- The canonical execution contract is `docs/OPENCODE_AUTONOMOUS_EXECUTION.md`; the one-command entry point is `/tekora-build` using the Build agent.
+- OpenCode must implement, test, verify, harden and document real end-to-end functionality. It must not stop after an audit, plan, UI shell or documentation-only report.
+- Routine reversible repository edits, local dependency installation using existing lockfiles, local services, disposable test databases, tests, browser verification, documentation, commits and pushes to the current `codex/*` working branch are authorized without repeated prompts.
+- Progress through phases autonomously only when evidence-based acceptance criteria pass. Do not falsely mark a phase DONE or skip a failed gate.
+- The required deliverable includes a reproducible local web + API environment and a real browser-visible integrated application, with verified local URL, startup commands, tested workflows and genuine screenshots where browser automation is available.
+- Preserve the complete Blueprint, all 22 service categories, approved decisions, user changes and Git history. Resolve branch divergence deliberately; do not merge or overwrite branches blindly.
+- Production deployment, production database changes, live payment/control-number processing, real customer messaging, live DNS/domain actions, paid infrastructure, destructive operations, legal/provider activations, external security testing and other irreversible/third-party effects remain gated. Continue independent safe work while documenting such blockers.
+- Secrets and real `.env` files remain protected. Security, authentication, authorization, tenant isolation, auditability and data integrity must never be weakened to remove prompts or make a preview appear functional.
