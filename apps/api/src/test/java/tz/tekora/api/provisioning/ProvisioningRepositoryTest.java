@@ -60,17 +60,17 @@ class ProvisioningRepositoryTest {
 
         ProvisioningRepository.ProvisioningOperation op = provisioning.createOperation(
                 new ProvisioningRepository.OperationInput(
-                        resource.id(), "create", "corr-1", "idem-key-1",
+                        resource.id(), "create", "corr-1", "idem-key-create-op-1",
                         "{\"cpu\": 2}"));
 
         assertNotNull(op.id());
         assertEquals("pending", op.status());
-        assertEquals("idem-key-1", op.idempotencyKey());
+        assertEquals("idem-key-create-op-1", op.idempotencyKey());
 
         // Idempotency: same key returns existing operation
         ProvisioningRepository.ProvisioningOperation op2 = provisioning.createOperation(
                 new ProvisioningRepository.OperationInput(
-                        resource.id(), "create", "corr-1", "idem-key-1",
+                        resource.id(), "create", "corr-1", "idem-key-create-op-1",
                         "{\"cpu\": 2}"));
         assertEquals(op.id(), op2.id());
     }

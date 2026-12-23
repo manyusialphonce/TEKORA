@@ -81,9 +81,9 @@ public class ProvisioningRepository {
                     input.correlationId(), input.idempotencyKey(), input.providerRequest());
         } catch (org.springframework.dao.DuplicateKeyException e) {
             // Concurrent insert: another transaction committed the same (resource_id, idempotency_key) first.
-            // NOTE: After a unique-constraint violation in PostgreSQL, the current transaction is aborted.
+            // After a unique-constraint violation in PostgreSQL, the current transaction is aborted.
             // We cannot query within this transaction. Surface the conflict so the caller can retry
-            // in a fresh transaction, which will find the existing operation via the idempotency read path.
+            // in a fresh transaction.
             throw new IllegalStateException(
                     "Concurrent provisioning operation for resource " + input.resourceId()
                             + " with idempotency key '" + input.idempotencyKey() + "'", e);
