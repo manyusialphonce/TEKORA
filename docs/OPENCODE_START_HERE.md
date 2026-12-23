@@ -67,3 +67,24 @@ Proceed without routine approval for reversible code changes, local development,
 ## Delivery standard
 
 Deliver working code and evidence, not another plan. Report changed files, exact commands, actual test outcomes, security checks, blockers and next implementation task. Keep README and phase reports accurate.
+
+
+---
+
+## Current owner-authorized execution entry point — 23 December 2026
+
+The owner has now authorized autonomous repository-local implementation across the approved TEKORA roadmap through Phase 12, including a reproducible local environment and browser-visible integrated application.
+
+**Use this command for current work:**
+
+```text
+/tekora-build
+```
+
+Start OpenCode from the TEKORA repository root, select the **Build** agent and run `/tekora-build` in a new session.
+
+Read `docs/OPENCODE_AUTONOMOUS_EXECUTION.md` first. It supersedes the historical Phase 06-only execution instructions in older sections of this document for current implementation authorization. The old `/tekora-execute` command is retained for historical/bounded Phase 06 execution and is not the current all-roadmap entry point. `/tekora-start` remains a read-only audit command.
+
+The autonomous command is authorized to perform routine local implementation, tests, browser verification, documentation and feature-branch Git work without repeated routine approval. Production deployment, live money/provider actions, secrets, destructive changes and other irreversible external actions remain protected.
+
+**Expected final handoff:** a reproducible local start command, a real integrated browser preview URL (normally `http://localhost:3000`), actual browser-tested workflows, CI/test evidence, exact branch/commit and explicit remaining external activation blockers.
