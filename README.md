@@ -236,3 +236,14 @@ See [Phase 01 Master Service Catalog & Gap Register](docs/PHASE_01_MASTER_SERVIC
 - **OpenCode readiness report:** [15 December 2026 review](docs/reports/2026-12-15-OPENCODE-READINESS-REVIEW.md).
 
 The repository is ready for controlled Phase 06 implementation. The duplicate-index migration failure has been corrected and verified by CI; the next tasks are dependency vulnerability review, catalog data/filter/pagination completion, and security/idempotency hardening. It is not production-ready. Keep WP-06-04 Billing/Finance unextended until its inclusion is separately approved; do not expose unauthenticated mutations or enable live integrations.
+
+
+---
+
+## Current autonomous implementation workflow (23 December 2026)
+
+The current owner-authorized OpenCode entry point is `/tekora-build` using the Build agent. Read `docs/OPENCODE_AUTONOMOUS_EXECUTION.md` for the end-to-end implementation contract. This current authorization supersedes the historical Phase 06-only status and bootstrap instructions above; those dated records are preserved as historical context.
+
+The execution target is a working, integrated TEKORA application that can be started locally and inspected in a browser, with real frontend/backend/database integration, tests, CI evidence and reproducible setup instructions. The normal web preview URL is `http://localhost:3000`, subject to the actual app configuration.
+
+The current implementation branch is `codex/phase-05-platform-foundation`. It must be reconciled safely with `main`; do not assume all feature-branch work is already merged. Production deployment and live external activations remain separately gated.

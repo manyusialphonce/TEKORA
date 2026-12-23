@@ -279,3 +279,127 @@ ALTER TABLE resource
 -- Note: resource_organization_idx already created at line 168 (V4 equivalent).
 -- Note: invoice_organization_idx already created at line 220 (V5 equivalent).
 -- Duplicate index creation removed to match V6 and avoid redundancy.
+
+-- V9: Internal Operations Platform tables
+CREATE TABLE IF NOT EXISTS operation_queue (
+    id              UUID PRIMARY KEY,
+    organization_id UUID NOT NULL,
+    queue_type      VARCHAR(40) NOT NULL DEFAULT 'provisioning',
+    priority        VARCHAR(20) NOT NULL DEFAULT 'medium',
+    status          VARCHAR(20) NOT NULL DEFAULT 'pending',
+    title           VARCHAR(200) NOT NULL,
+    description     TEXT,
+    resource_id     UUID,
+    correlation_id  VARCHAR(200),
+    assigned_to     VARCHAR(255),
+    created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    completed_at    TIMESTAMP,
+    CONSTRAINT fk_queue_organization FOREIGN KEY (organization_id) REFERENCES organization (id) ON DELETE RESTRICT
+);
+
+CREATE TABLE IF NOT EXISTS approval_request (
+    id              UUID PRIMARY KEY,
+    organization_id UUID NOT NULL,
+    requester_id    VARCHAR(255) NOT NULL,
+    approver_id     VARCHAR(255),
+    request_type    VARCHAR(40) NOT NULL,
+    title           VARCHAR(200) NOT NULL,
+    description     TEXT,
+    status          VARCHAR(20) NOT NULL DEFAULT 'pending',
+    decision_reason TEXT,
+    decided_at      TIMESTAMP,
+    created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_approval_organization FOREIGN KEY (organization_id) REFERENCES organization (id) ON DELETE RESTRICT
+);
+
+CREATE TABLE IF NOT EXISTS support_case (
+    id              UUID PRIMARY KEY,
+    organization_id UUID NOT NULL,
+    case_number     VARCHAR(64) NOT NULL,
+    subject         VARCHAR(200) NOT NULL,
+    description     TEXT,
+    priority        VARCHAR(20) NOT NULL DEFAULT 'medium',
+    status          VARCHAR(20) NOT NULL DEFAULT 'open',
+    category        VARCHAR(40),
+    assigned_to     VARCHAR(255),
+    created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    resolved_at     TIMESTAMP,
+    CONSTRAINT fk_support_organization FOREIGN KEY (organization_id) REFERENCES organization (id) ON DELETE RESTRICT,
+    CONSTRAINT support_case_number_unique UNIQUE (case_number)
+);
+
+CREATE TABLE IF NOT EXISTS provider_registry (
+    id              UUID PRIMARY KEY,
+    organization_id UUID NOT NULL,
+    provider_name   VARCHAR(200) NOT NULL,
+    provider_type   VARCHAR(40) NOT NULL,
+    status          VARCHAR(20) NOT NULL DEFAULT 'prospect',
+    region          VARCHAR(40),
+    contact_email   VARCHAR(255),
+    notes           TEXT,
+    created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_provider_organization FOREIGN KEY (organization_id) REFERENCES organization (id) ON DELETE RESTRICT
+);
+
+CREATE TABLE IF NOT EXISTS provider_capability (
+    id              UUID PRIMARY KEY,
+    provider_id     UUID NOT NULL,
+    capability_name VARCHAR(100) NOT NULL,
+    capability_type VARCHAR(40) NOT NULL,
+    supported       BOOLEAN NOT NULL DEFAULT false,
+    region          VARCHAR(40),
+    notes           TEXT,
+    created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_capability_provider FOREIGN KEY (provider_id) REFERENCES provider_registry (id) ON DELETE CASCADE,
+    CONSTRAINT capability_provider_name_unique UNIQUE (provider_id, capability_name)
+);
+
+CREATE TABLE IF NOT EXISTS operational_audit_log (
+    id              UUID PRIMARY KEY,
+    organization_id UUID NOT NULL,
+    actor_id        VARCHAR(255) NOT NULL,
+    actor_role      VARCHAR(40),
+    action          VARCHAR(100) NOT NULL,
+    target_type     VARCHAR(40) NOT NULL,
+    target_id       VARCHAR(200),
+    details         TEXT,
+    ip_address      VARCHAR(45),
+    created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_audit_organization FOREIGN KEY (organization_id) REFERENCES organization (id) ON DELETE RESTRICT
+);
+
+CREATE TABLE IF NOT EXISTS finance_reconciliation (
+    id              UUID PRIMARY KEY,
+    organization_id UUID NOT NULL,
+    invoice_id      UUID,
+    period_start    TIMESTAMP NOT NULL,
+    period_end      TIMESTAMP NOT NULL,
+    expected_amount VARCHAR(32) NOT NULL,
+    actual_amount   VARCHAR(32) NOT NULL,
+    difference      VARCHAR(32) NOT NULL,
+    currency        CHAR(3) NOT NULL DEFAULT 'TZS',
+    status          VARCHAR(20) NOT NULL DEFAULT 'open',
+    notes           TEXT,
+    created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_reconciliation_organization FOREIGN KEY (organization_id) REFERENCES organization (id) ON DELETE RESTRICT,
+    CONSTRAINT fk_reconciliation_invoice FOREIGN KEY (invoice_id) REFERENCES invoice (id) ON DELETE SET NULL
+);
+
+CREATE INDEX IF NOT EXISTS operation_queue_organization_idx ON operation_queue (organization_id);
+CREATE INDEX IF NOT EXISTS operation_queue_status_idx ON operation_queue (status);
+CREATE INDEX IF NOT EXISTS approval_request_organization_idx ON approval_request (organization_id);
+CREATE INDEX IF NOT EXISTS approval_request_status_idx ON approval_request (status);
+CREATE INDEX IF NOT EXISTS support_case_organization_idx ON support_case (organization_id);
+CREATE INDEX IF NOT EXISTS support_case_status_idx ON support_case (status);
+CREATE INDEX IF NOT EXISTS provider_registry_organization_idx ON provider_registry (organization_id);
+CREATE INDEX IF NOT EXISTS provider_capability_provider_idx ON provider_capability (provider_id);
+CREATE INDEX IF NOT EXISTS operational_audit_log_organization_idx ON operational_audit_log (organization_id);
+CREATE INDEX IF NOT EXISTS operational_audit_log_created_idx ON operational_audit_log (created_at);
+CREATE INDEX IF NOT EXISTS finance_reconciliation_organization_idx ON finance_reconciliation (organization_id);
+CREATE INDEX IF NOT EXISTS finance_reconciliation_status_idx ON finance_reconciliation (status);
