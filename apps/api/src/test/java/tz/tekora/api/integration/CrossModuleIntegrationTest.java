@@ -38,8 +38,9 @@ class CrossModuleIntegrationTest {
 
         // Step 1: Create a category and product
         UUID categoryId = UUID.randomUUID();
+        String catSlug = "compute-" + categoryId.toString().substring(0, 8);
         jdbc.update("INSERT INTO category (id, name, slug, description, created_at) " +
-                "VALUES (?, ?, ?, ?, now())", categoryId, "Compute", "compute", "Compute services");
+                "VALUES (?, ?, ?, ?, now())", categoryId, "Compute", catSlug, "Compute services");
 
         UUID productId = UUID.randomUUID();
         jdbc.update("INSERT INTO product (id, category_id, name, slug, description, delivery_model, is_published, created_at) " +

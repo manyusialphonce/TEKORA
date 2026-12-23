@@ -8,9 +8,15 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+import tz.tekora.api.security.RateLimitingFilter;
+import tz.tekora.api.security.SecurityHeadersFilter;
+import tz.tekora.api.observability.MetricsFilter;
+import tz.tekora.api.observability.TekoraMetricsEndpoint;
 
 /**
- * Phase 05 foundation security baseline.
+ * Phase 05 foundation security baseline with Phase 10 security hardening.
  *
  * <p>Only actuator health probes and explicitly permitted routes are public.
  * Every other route is denied by default. No authentication mechanism (OIDC issuer,
@@ -21,13 +27,17 @@ import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 public class SecurityConfig {
 
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    SecurityFilterChain securityFilterChain(HttpSecurity http, TekoraMetricsEndpoint metrics) throws Exception {
         http
                 .csrf(csrf -> csrf.disable())
                 .httpBasic(httpBasic -> httpBasic.disable())
                 .formLogin(form -> form.disable())
                 .logout(logout -> logout.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                // Phase 10: Add rate limiting and security headers filters
+                .addFilterBefore(new RateLimitingFilter(), UsernamePasswordAuthenticationFilter.class)
+                .addFilterBefore(new SecurityHeadersFilter(), UsernamePasswordAuthenticationFilter.class)
+                .addFilterBefore(new MetricsFilter(metrics), UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
                         // Read-only catalog discovery is public per DEC-002 MVP scope.
