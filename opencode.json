@@ -3,6 +3,7 @@
   "default_agent": "build",
   "instructions": [
     "AGENTS.md",
+    "docs/OPENCODE_AUTONOMOUS_EXECUTION.md",
     "docs/ENGINEERING_ENVIRONMENT_AND_OPENCODE_RUNBOOK.md",
     "docs/IMPLEMENTATION_EXECUTION_PLAYBOOK.md",
     "docs/TECHNICAL_DECISION_REGISTER.md",
@@ -119,6 +120,11 @@
       "action": "shell",
       "resource": "mvn deploy*",
       "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push origin codex/*",
+      "effect": "allow"
     }
   ]
 }
